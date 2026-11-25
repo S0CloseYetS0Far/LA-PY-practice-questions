@@ -1,0 +1,177 @@
+=== - #1 t=mcq d=easy key=c
+What does this code print?
+<pre><code>class Counter:
+    def __init__(self):
+        self.n = 0
+
+    def tick(self):
+        self.n = self.n + 1
+
+c = Counter()
+c.tick()
+c.tick()
+print(c.n)</code></pre>
+--- a
+0
+--- b
+1
+--- c
+2
+--- d
+An error, because <code>tick</code> returns nothing
+--- e
+<code>__init__</code> sets <code>n</code> to 0, and each <code>tick()</code> adds 1 to the object's own <code>n</code>. Output checked: <code>2</code>.
+=== - #2 t=mcq d=medium key=a
+What does this code print?
+<pre><code>class Counter:
+    def __init__(self):
+        self.n = 0
+
+    def tick(self):
+        self.n = self.n + 1
+
+a = Counter()
+b = Counter()
+a.tick()
+a.tick()
+b.tick()
+print(a.n, b.n)</code></pre>
+--- a
+2 1
+--- b
+3 3
+--- c
+1 1
+--- d
+2 2
+--- e
+Each object has its own <code>self.n</code>, so ticking <code>a</code> does not change <code>b</code>. Output checked: <code>2 1</code>.
+=== - #3 t=mcq d=hard key=d
+Which line raises an error, and which error is it?
+<pre><code>class Dog:
+    def bark():
+        return "Woof"
+
+d = Dog()
+print(d.bark())</code></pre>
+--- a
+Line 2, <code>SyntaxError</code>
+--- b
+Line 5, <code>TypeError</code>
+--- c
+Line 6, <code>AttributeError</code>
+--- d
+Line 6, <code>TypeError</code>
+--- e
+<code>d.bark()</code> passes <code>d</code> as the first argument, but <code>bark</code> has no <code>self</code> parameter to receive it: <code>TypeError: Dog.bark() takes 0 positional arguments but 1 was given</code>. Output checked.
+=== - #4 t=mcq d=medium key=b
+What does this code print?
+<pre><code>class Animal:
+    def __init__(self, name):
+        self.name = name
+
+    def speak(self):
+        return "..."
+
+class Cat(Animal):
+    def speak(self):
+        return self.name + " says meow"
+
+print(Cat("Tom").speak())</code></pre>
+--- a
+...
+--- b
+Tom says meow
+--- c
+Tom says ...
+--- d
+An error, because <code>Cat</code> has no <code>__init__</code>
+--- e
+<code>Cat</code> inherits <code>__init__</code> from <code>Animal</code>, so <code>name</code> is set, and its own <code>speak</code> overrides the parent's. Output checked: <code>Tom says meow</code>.
+=== - #5 t=mcq d=easy key=c
+What does this code print?
+<pre><code>class Playlist:
+    def __init__(self, songs):
+        self.songs = songs
+
+    def __len__(self):
+        return len(self.songs)
+
+p = Playlist(["a", "b", "c"])
+print(len(p))</code></pre>
+--- a
+1
+--- b
+An error, because objects have no length
+--- c
+3
+--- d
+0
+--- e
+<code>len(p)</code> calls <code>p.__len__()</code>, which returns the length of the song list. Output checked: <code>3</code>.
+=== - #6 t=mcq d=hard key=a
+What does this code print?
+<pre><code>class Circle:
+    def __init__(self, r):
+        self.r = r
+
+    @property
+    def diameter(self):
+        return 2 * self.r
+
+c = Circle(3)
+c.r = 5
+print(c.diameter)</code></pre>
+--- a
+10
+--- b
+6
+--- c
+An error, because <code>diameter</code> is called without brackets
+--- d
+<code>&lt;bound method …&gt;</code>
+--- e
+A property is computed each time it is read, from the current <code>r</code>, which is 5 by then. It is read without brackets. Output checked: <code>10</code>.
+=== - #7 t=tf d=easy key=a
+<code>__init__</code> runs automatically when a new object is created, as in <code>Counter()</code>.
+--- e
+True. Creating an object calls <code>__init__</code>, which sets up the object's attributes.
+=== - #8 t=tf d=medium key=b
+All objects of a class share the same values for the attributes set with <code>self.</code> in <code>__init__</code>.
+--- e
+False. <code>self.x = …</code> stores the value on that one object, so each object has its own copy: ticking one counter does not change another.
+--- run
+class C:
+    def __init__(self, v):
+        self.v = v
+a = C(1); b = C(2)
+print(a.v, b.v)
+=== - #9 t=short d=medium
+What does this code print?
+<pre><code>class Money:
+    def __init__(self, sar):
+        self.sar = sar
+
+    def __add__(self, other):
+        return Money(self.sar + other.sar)
+
+    def __str__(self):
+        return f"{self.sar} SAR"
+
+print(Money(20) + Money(15))</code></pre>
+--- ans
+<code>35 SAR</code>
+--- e
+<code>+</code> calls <code>__add__</code>, which returns a new <code>Money(35)</code>; <code>print</code> then uses <code>__str__</code>. Output checked.
+=== - #10 t=short d=hard
+What does this code print?
+<pre><code>class Temp:
+    @staticmethod
+    def to_f(c):
+        return c * 9 / 5 + 32
+
+print(Temp.to_f(100), Temp.to_f(0))</code></pre>
+--- ans
+<code>212.0 32.0</code>
+--- e
+A static method needs no object, so it is called on the class. 100 × 9 / 5 + 32 = 212.0 and 0 × 9 / 5 + 32 = 32.0; <code>/</code> makes both floats. Output checked.

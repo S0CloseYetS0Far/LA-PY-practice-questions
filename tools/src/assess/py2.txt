@@ -1,0 +1,369 @@
+=== - #1 pg=1 key=a
+Given word = "python", which line creates the string "Jython" without an error?
+--- a
+new_word = "J" + word[1:]
+--- b
+new_word = "J" + word[2:]
+--- c
+word[0] = "J"
+--- d
+new_word = "J" + word[0:]
+=== - #2 pg=1 key=b
+What happens when this code runs?
+<pre>word = "python"
+print(word[6])</pre>
+--- a
+It prints n, the last character
+--- b
+It raises an IndexError
+--- c
+It prints p, wrapping back to the start
+--- d
+It prints an empty line
+=== - #3 pg=1 key=d
+Which expression turns 7.9 into the whole number 8?
+--- a
+float(7.9)
+--- b
+int(7.9)
+--- c
+str(7.9)
+--- d
+round(7.9)
+=== - #4 pg=1 key=d
+In the line age = 20, what does the = sign do?
+--- a
+It prints the value 20 on the screen
+--- b
+It makes age a constant that cannot change
+--- c
+It checks whether age is equal to 20
+--- d
+It stores the value 20 in the variable age
+=== - #5 pg=1 key=c
+Which of these is a rule that Python enforces, rather than just a naming convention?
+--- a
+Variable names should use snake_case
+--- b
+Constants should be written in capital letters
+--- c
+A variable name cannot start with a digit
+--- d
+Variable names should describe the value they hold
+=== - #6 pg=1 key=a
+What does Python do with the first line of this code?
+<pre># This program greets the user
+print("Welcome to Python")</pre>
+--- a
+It skips it, because the line is a note for humans
+--- b
+It stores the text so it can be used later
+--- c
+It prints it above the welcome message
+--- d
+It raises an error, because the line is not code
+=== - #7 pg=2 key=b
+What does this code print?
+<pre>print("Hello", end=" ")
+print("World")</pre>
+--- a
+HelloWorld on one line
+--- b
+Hello World on one line, with one space between
+--- c
+Hello World on one line, with two spaces between
+--- d
+Hello and World on two separate lines
+=== - #8 pg=2 key=c
+What does this code print?
+<pre>name = "Aisha"
+score = 95
+print(f"Student: {name} scored {score}")</pre>
+--- a
+Student: {name} scored {score}
+--- b
+Student: name scored score
+--- c
+Student: Aisha scored 95
+--- d
+f"Student: Aisha scored 95"
+=== - #9 pg=2 key=c
+What does the value None represent in Python?
+--- a
+The boolean False, of type bool
+--- b
+An empty string, of type str
+--- c
+No data at all, of type NoneType
+--- d
+The number zero, of type int
+=== - #10 pg=2 key=d
+What does this code print?
+<pre>word = "programming"
+print(word[0:3])</pre>
+--- a
+rog
+--- b
+prog
+--- c
+pr
+--- d
+pro
+=== - #11 pg=2 key=c
+Which assignment uses a valid variable name?
+--- a
+final-score = 88
+--- b
+student count = 88
+--- c
+final_score = 88
+--- d
+2score = 88
+=== - #12 pg=3 key=b
+Running this program shows the traceback below. Which statement is correct?
+<pre>1  price_text = "3.5"
+2  qty = 2
+3  price = int(price_text)
+4  print(price * qty)
+
+Traceback (most recent call last):
+  File "price.py", line 3, in &lt;module&gt;
+    price = int(price_text)
+ValueError: invalid literal for int() with base 10: '3.5'</pre>
+--- a
+Line 1 failed: a number cannot be stored as text
+--- b
+Line 3 failed: int() cannot convert the text "3.5"
+--- c
+Line 4 failed: a float cannot be multiplied by an int
+--- d
+Line 3 failed: price_text was never defined
+=== - #13 pg=3 key=a
+What does this code print? (The string has three spaces on each side of Ali.)
+<pre>raw = "   Ali   "
+clean = raw.strip().upper()
+print(clean, len(clean))</pre>
+--- a
+ALI 3
+--- b
+ALI 6
+--- c
+ALI 9
+--- d
+Ali 3
+=== - #14 pg=3 key=d
+Which statement is true after these two lines run?
+<pre>x = 10
+x = "ten"</pre>
+--- a
+x holds both 10 and "ten"
+--- b
+x still holds 10; the second line is ignored
+--- c
+An error is raised, because x already holds an int
+--- d
+x now holds the string "ten"
+=== - #15 pg=3 key=d
+What does this code print? (Each print gives one line of output.)
+<pre>name = "Aisha"
+print("Hi", name, "!")
+print(f"Hi {name}!")</pre>
+--- a
+Line 1: HiAisha! Line 2: Hi Aisha!
+--- b
+Line 1: Hi Aisha! Line 2: Hi Aisha!
+--- c
+Line 1: Hi Aisha ! Line 2: Hi Aisha !
+--- d
+Line 1: Hi Aisha ! Line 2: Hi Aisha!
+=== - #16 pg=4 key=c
+What happens when this code runs?
+<pre>a = 10
+b = 0
+print(a / b)</pre>
+--- a
+It prints 0, because b is 0
+--- b
+It prints 10, because b adds nothing
+--- c
+It raises a ZeroDivisionError
+--- d
+It prints 0.0, because / gives a float
+=== - #17 pg=4 key=a
+What does this code print?
+<pre>gpa = 4.0
+temperature = -5
+print(type(gpa), type(temperature))</pre>
+--- a
+&lt;class 'float'&gt; &lt;class 'int'&gt;
+--- b
+&lt;class 'float'&gt; &lt;class 'float'&gt;
+--- c
+&lt;class 'int'&gt; &lt;class 'float'&gt;
+--- d
+&lt;class 'int'&gt; &lt;class 'int'&gt;
+=== - #18 pg=4 key=c
+What kind of value does a comparison such as 75 == 75 or "Ali" != "Aisha" produce?
+--- a
+The larger of the two values
+--- b
+A string, "yes" or "no"
+--- c
+A boolean, True or False
+--- d
+A float, 1.0 or 0.0
+=== - #19 pg=4 key=b
+Given phone = "050-123-4567", which expression gives "050 123 4567"?
+--- a
+phone.replace(" ", "-")
+--- b
+phone.replace("-", " ")
+--- c
+phone.strip()
+--- d
+phone.replace("-", "")
+=== - #20 pg=4 key=d
+Given age = 20, which line prints Next year: 21?
+--- a
+print(f"Next year: {age} + 1")
+--- b
+print(f"Next year: age + 1")
+--- c
+print("Next year: {age + 1}")
+--- d
+print(f"Next year: {age + 1}")
+=== - #21 pg=4 key=c
+What does this code print?
+<pre>print("42" + "8")</pre>
+--- a
+An error, because strings cannot be added
+--- b
+50
+--- c
+428
+--- d
+42 8
+=== - #22 pg=5 key=d
+What does this code print?
+<pre>print(17 % 5, 2 ** 3)</pre>
+--- a
+3 6
+--- b
+3 8
+--- c
+2 6
+--- d
+2 8
+=== - #23 pg=5 key=d
+What does this code print?
+<pre>word = "programming"
+print(word[0:8:2])</pre>
+--- a
+pormi
+--- b
+rgam
+--- c
+pormig
+--- d
+porm
+=== - #24 pg=5 key=b
+Which line prints exactly 2026/11/03?
+--- a
+print("2026", "11", "03", end="/")
+--- b
+print("2026", "11", "03", sep="/")
+--- c
+print("2026/", "11/", "03")
+--- d
+print("2026", "/", "11", "/", "03")
+=== - #25 pg=5 key=c
+What does this code print?
+<pre>result = 10 / 2
+print(result, type(result))</pre>
+--- a
+5 &lt;class 'int'&gt;
+--- b
+5 &lt;class 'float'&gt;
+--- c
+5.0 &lt;class 'float'&gt;
+--- d
+5.0 &lt;class 'int'&gt;
+=== - #26 pg=5 key=b
+Which quotation marks let a single string run over several lines?
+--- a
+A # sign at the start of each line
+--- b
+Triple quotes, such as """..."""
+--- c
+Single quotes, such as '...'
+--- d
+Double quotes, such as "..."
+=== - #27 pg=5 key=d
+int("42") gives 42, but int("hello") raises an error. Why?
+--- a
+Words can be converted only with float()
+--- b
+int() accepts only text written in single quotes
+--- c
+The text must be stored in a variable first
+--- d
+The text "hello" is not a whole number
+=== - #28 pg=6 key=a
+What does this code print?
+<pre>print(10 / 2 == 5)</pre>
+--- a
+True
+--- b
+False
+--- c
+An error is raised
+--- d
+5.0
+=== - #29 pg=6 key=c
+What does this code print?
+<pre>score = 90
+bonus = 5
+score = score + bonus
+bonus = 10
+print(score)</pre>
+--- a
+100
+--- b
+90
+--- c
+95
+--- d
+105
+=== - #30 pg=6 key=a
+What does this code print?
+<pre>print(type("20"))</pre>
+--- a
+&lt;class 'str'&gt;
+--- b
+&lt;class 'int'&gt;
+--- c
+&lt;class 'float'&gt;
+--- d
+20
+=== - #31 pg=6 key=d
+What does this code print?
+<pre>word = "python"
+print(word[3])</pre>
+--- a
+o
+--- b
+t
+--- c
+n
+--- d
+h
+=== - #32 pg=6 key=a
+Strings in Python are immutable. What does this mean?
+--- a
+A single character inside a string cannot be changed
+--- b
+Strings cannot be joined together with +
+--- c
+A variable that holds a string can never get a new value
+--- d
+String methods such as upper() cannot be used

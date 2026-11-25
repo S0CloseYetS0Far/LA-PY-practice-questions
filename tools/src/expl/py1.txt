@@ -1,0 +1,62 @@
+=== - #1
+Colab's free tier gives you access to GPUs and TPUs. The runtime is temporary, its storage is not permanent, and the code runs in Google's cloud rather than on your laptop.
+=== - #2
+Deleting a cell does not undo what it already did. The variables it created stay in the runtime's memory until the session is restarted, so later cells still find them.
+=== - #3
+High-level languages use readable words and symbols, such as <code>print</code>, instead of the ones and zeros the CPU runs. They still have strict rules and still need translating.
+=== - #4
+Colab sends each cell to a runtime on Google's cloud machines. The output comes back to your browser, so your laptop's processor does not run the code.
+=== - #5
+Restarting clears every value from memory. Running all cells from the top then rebuilds the state in the written order, so no stale or out-of-order values remain.
+=== - #6
+Python source code lives in <code>.py</code> files. <code>.pyc</code> holds cached byte code, and <code>.ipynb</code> is a notebook.
+=== - #7
+Python is a high-level programming language: readable by people, then translated before the machine runs it. It is not a natural language and not machine code.
+=== - #8
+Inside <code>print( )</code> Python first works out <code>5 + 5</code>, which is the number 10, and then displays it. Output checked: <code>10</code>.
+=== - #9
+A script is run by giving its file name to the Python interpreter in a terminal: <code>python hello.py</code>.
+=== - #10
+An IDE combines an editor for writing code with tools to run (and debug) it. It does not provide cloud GPUs or Drive storage.
+=== - #11
+Each <code>print</code> call writes its text and then a newline, so the two messages appear on two lines, in order. Output checked: both lines, first then second.
+=== - #12
+The learning pathway moves from Colab to Visual Studio Code, an IDE that suits larger projects with many files.
+=== - #13
+The recipe is the list of instructions (the program), the ingredients are what goes in (the input), and the finished dish is what comes out (the output).
+=== - #14
+A program is a list of instructions that the computer follows. The hardware runs it, storage keeps it, and the screen shows its output.
+=== - #15
+<code>.pyc</code> files hold byte code that Python generated from a <code>.py</code> file and cached, so it does not have to translate the source again next time.
+=== - #16
+Python needs the exact form <code>print(...)</code>: a lowercase name and both parentheses. <code>Print</code> is a different (undefined) name, and the other two are syntax errors.
+=== - #17
+<code>.py</code> scripts are usually run from a terminal with the <code>python</code> command.
+=== - #18
+High-level code is easier to write and shorter, but the extra translation makes it slightly slower to run than low-level code.
+=== - #19
+A notebook runs code in steps, shows each result right below its cell, and lets you write markdown notes in between, which is exactly this workflow.
+=== - #20
+The lecture's fix for out-of-order runs and stale values is to restart the session and then run every cell from top to bottom.
+=== - #21
+The counter holds what the chef needs right now, just as memory (RAM) holds the data a running program is using. Storage is the pantry, for long-term keeping.
+=== - #22
+Notebooks are saved as <code>.ipynb</code> files (short for IPython notebook).
+=== - #23
+The notebook itself (code, outputs and markdown) is saved in Drive. Files that were written to or uploaded to the runtime disappear when the runtime shuts down.
+=== - #24
+From people to machine: natural language, then high-level language (Python), then low-level language, then machine language (bits).
+=== - #25
+A notebook has code cells, which run Python, and markdown cells, which hold formatted text.
+=== - #26
+Many Python libraries are written in fast low-level languages such as C. Python calls them, so the heavy work runs at low-level speed.
+=== - #27
+Machine language is sequences of ones and zeros (bits), which the CPU can run directly.
+=== - #28
+Colab runs in the browser with Python already set up, so there is nothing to install and you can start coding at once.
+=== - #29
+Python compiles the source to byte code; the Python Virtual Machine then runs that byte code, using the libraries it needs, and produces the output.
+=== - #30
+A notebook is split into cells that you can run one at a time in any order. A script runs from top to bottom in one go.
+=== - #31
+Colab runs in a web browser and needs no local installation. Uploaded runtime files are not kept, and it needs an internet connection.

@@ -1,0 +1,56 @@
+=== - #1
+A name with two leading underscores is "mangled": inside the class, <code>self.__secret</code> is stored as <code>_Student__secret</code>. P1 prints <code>Aisha</code>, P2 raises <code>AttributeError</code>, and P3 finds the mangled name and prints 42. Checked by running each line.
+=== - #2
+Each role becomes a class with its own <code>contact()</code> method, and a single loop calls <code>p.contact()</code> on every object. This is polymorphism replacing the <code>if</code>/<code>elif</code> chain.
+=== - #3
+<code>+</code> calls <code>__add__</code>, which returns <code>Duration(135)</code>. <code>print</code> then calls <code>__str__</code>: 135 // 60 = 2 and 135 % 60 = 15. Output checked: <code>2h 15m</code>.
+=== - #4
+<code>__str__</code> prints the name and then returns <code>None</code>, but <code>print(a)</code> needs a string back. Output checked: <code>Aisha</code>, then <code>TypeError: __str__ returned non-string (type NoneType)</code>.
+=== - #5
+A docstring is a triple-quoted string placed first in the class (or function) body. <code>help(Student)</code> shows it, and it is also stored in <code>Student.__doc__</code>.
+=== - #6
+<code>print</code> and <code>str()</code> use <code>__str__</code> and fall back to <code>__repr__</code> if <code>__str__</code> is missing. <code>__str__</code> is the readable form for users; <code>__repr__</code> is the precise one for developers.
+=== - #7
+A class earns its place when it bundles data with behaviour. A <code>Calculator</code> with no data and one method is better written as a plain function.
+=== - #8
+<code>print(a)</code> calls <code>a.__str__()</code>. The others are mismatched: <code>==</code> calls <code>__eq__</code>, <code>+</code> calls <code>__add__</code>, and <code>len()</code> calls <code>__len__</code>.
+=== - #9
+With duck typing nothing is checked until <code>area()</code> is called, and then the call fails with <code>AttributeError</code>. A subclass of an ABC that leaves an <code>@abstractmethod</code> unimplemented cannot even be created: that raises <code>TypeError</code>.
+=== - #10
+Encapsulation: the scores and the method that averages them live together in the object, so you ask the object for its average.
+=== - #11
+<code>a.greet()</code> is shorthand for <code>Student.greet(a)</code>: Python passes the object as <code>self</code>.
+=== - #12
+<code>average</code> reads <code>self.scores</code>, so it needs no extra argument: 259 / 3 = 86.33…, rounded to one decimal. Output checked: <code>86.3</code>.
+=== - #13
+Inside a method, another method must be called through <code>self</code>, as <code>self.average()</code>. A bare <code>average()</code> looks for a global function that does not exist, so Python raises <code>NameError: name 'average' is not defined</code>.
+=== - #14
+<code>Student.__init__</code> replaces <code>Person.__init__</code> and never calls <code>super().__init__(name)</code>, so <code>self.name</code> is never set. Output checked: <code>[88]</code>, then <code>AttributeError: 'Student' object has no attribute 'name'</code>.
+=== - #15
+With dictionaries, nothing stops one student from using the key <code>"grade"</code> and another <code>"scores"</code>. A class sets the same attributes on every object in <code>__init__</code>.
+=== - #16
+<code>from math import sqrt</code> brings in only the name <code>sqrt</code>, not <code>math</code>. Output checked: <code>4.0</code>, then <code>NameError: name 'math' is not defined</code>.
+=== - #17
+<code>print(a)</code> calls <code>__str__</code>, which returns a string built from the name and <code>len(self.scores)</code>. Output checked: <code>Aisha (3 scores)</code>.
+=== - #18
+<code>add_score</code> changes the list but has no <code>return</code>, so <code>result</code> is <code>None</code>. Output checked: <code>None [88, 92, 79]</code>.
+=== - #19
+<code>==</code> calls <code>__eq__</code>, which compares only the names. a and b are both named "Aisha", and the score is ignored. Output checked: <code>True False</code>.
+=== - #20
+The first call returns 88, which is printed. The second call raises <code>ValueError</code>, which nothing catches, so the program stops and <code>done</code> never prints.
+=== - #21
+Without <code>__str__</code> or <code>__repr__</code>, Python uses the default form, which shows the class and a memory address, for example <code>&lt;__main__.Student object at 0x…&gt;</code>. The address changes from run to run.
+=== - #22
+<code>year</code> has the default value 1, so <code>Student("Aisha")</code> gets 1. The others pass 2, and 3 by keyword. Output checked: <code>[1, 2, 3]</code>.
+=== - #23
+<code>Student</code> inherits <code>contact</code> from <code>Person</code>; <code>Instructor</code> overrides it. Each object runs its own class's version. Output checked: <code>Aisha</code>, then <code>Prof. Omar</code>.
+=== - #24
+A <code>@property</code> without a setter is read-only, so assigning to it fails. Output checked: <code>AttributeError: property 'area' of 'Rectangle' object has no setter</code>.
+=== - #25
+The method uses neither the object (<code>self</code>) nor the class (<code>cls</code>), so a <code>@staticmethod</code> fits: it is a plain function kept inside the class.
+=== - #26
+Inheritance means "is a". A course is not a list; it has a list of students. Inheriting would also give <code>Course</code> every list method, such as <code>sort</code> and <code>pop</code>, whether or not they make sense.
+=== - #27
+A <code>@classmethod</code> receives the class as <code>cls</code>, and <code>cls(...)</code> creates a new object from the cleaned text. Output checked: <code>AISHA!</code>.
+=== - #28
+Without <code>__eq__</code>, <code>==</code> on objects checks whether they are the same object; a and b are two separate objects. Their names are equal strings. Output checked: <code>False True</code>.

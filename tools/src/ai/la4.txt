@@ -1,0 +1,276 @@
+=== 4.1 #1 t=mcq d=easy key=b
+What is the rank of \(\begin{bmatrix}1 & 2\\ 2 & 4\\ 3 & 6\end{bmatrix}\)?
+--- a
+0
+--- b
+1
+--- c
+2
+--- d
+3
+--- e
+Column 2 is twice column 1, so only one column is independent and the rank is 1. Checked with NumPy.
+=== 4.1 #2 t=mcq d=medium key=a
+Let <b>A</b> = \(\begin{bmatrix}1 & 0\\ 0 & 1\\ 1 & 1\end{bmatrix}\). Which vector is in Col(<b>A</b>)?
+--- a
+(2, 3, 5)
+--- b
+(1, 1, 1)
+--- c
+(2, 3, 6)
+--- d
+(0, 1, 0)
+--- e
+<b>A</b><b>x</b> = (<i>x</i><sub>1</sub>, <i>x</i><sub>2</sub>, <i>x</i><sub>1</sub> + <i>x</i><sub>2</sub>), so the third entry must be the sum of the first two. Only (2, 3, 5) passes. Checked with NumPy.
+=== 4.1 #3 t=mcq d=medium key=c
+Exactly one of these sets of three vectors is linearly independent. Which one?
+--- a
+(1, 2, 3), (2, 4, 6), (0, 1, 0)
+--- b
+(1, 0, 1), (0, 1, 1), (1, 1, 2)
+--- c
+(1, 2, 3), (0, 1, 4), (0, 0, 2)
+--- d
+(1, 1, 1), (2, 2, 2), (3, 3, 3)
+--- e
+In option c, put the vectors in the rows of a matrix: it is triangular with three nonzero pivots, so the rank is 3. In a, (2, 4, 6) = 2(1, 2, 3); in b, the third vector is the sum of the first two; in d, all are multiples of (1, 1, 1). Checked with NumPy.
+=== 4.1 #4 t=mcq d=easy key=b
+What is the largest possible rank of a 4 × 2 matrix?
+--- a
+1
+--- b
+2
+--- c
+4
+--- d
+8
+--- e
+The rank is at most the number of columns and at most the number of rows. With only 2 columns, it is at most 2.
+=== 4.1 #5 t=mcq d=hard key=d
+For which values of <i>k</i> are (1, <i>k</i>) and (<i>k</i>, 4) linearly dependent?
+--- a
+Only <i>k</i> = 2
+--- b
+<i>k</i> = 4
+--- c
+No value of <i>k</i>
+--- d
+<i>k</i> = 2 or <i>k</i> = −2
+--- e
+Dependent means one is a multiple of the other, which happens exactly when 1·4 − <i>k</i>·<i>k</i> = 0, so <i>k</i><sup>2</sup> = 4. For <i>k</i> = −2: (−2, 4) = −2(1, −2). Checked with NumPy.
+=== 4.1 #6 t=mcq d=medium key=a
+Which set is a basis for Col(<b>A</b>), where <b>A</b> = \(\begin{bmatrix}1 & 2 & 3\\ 2 & 4 & 6\end{bmatrix}\)?
+--- a
+{(1, 2)}
+--- b
+{(1, 2, 3)}
+--- c
+{(1, 2), (2, 4)}
+--- d
+{(1, 0), (0, 1)}
+--- e
+Every column is a multiple of (1, 2), so Col(<b>A</b>) is a line in ℝ<sup>2</sup>, and one nonzero vector on it is a basis. (1, 2, 3) is a row; (1, 2), (2, 4) are dependent; d spans all of ℝ<sup>2</sup>.
+=== 4.1 #7 t=tf d=easy key=a
+Any four vectors in ℝ<sup>3</sup> are linearly dependent.
+--- e
+True. ℝ<sup>3</sup> has dimension 3, so a 3 × 4 matrix of these vectors has rank at most 3, fewer than the 4 vectors.
+=== 4.1 #8 t=tf d=medium key=a
+If rank(<b>A</b>) equals the number of columns of <b>A</b>, then the columns of <b>A</b> are linearly independent.
+--- e
+True. The rank is the number of independent columns, so if it equals the number of columns, none of them depends on the others.
+=== 4.1 #9 t=short d=medium
+Use elimination to find the rank of \(\begin{bmatrix}1 & 2 & 1\\ 2 & 4 & 3\\ 3 & 6 & 4\end{bmatrix}\).
+--- ans
+2
+--- e
+R<sub>2</sub> − 2R<sub>1</sub> and R<sub>3</sub> − 3R<sub>1</sub> both give (0, 0, 1), and then R<sub>3</sub> − R<sub>2</sub> gives a zero row. Two pivots, so the rank is 2 (column 2 is twice column 1). Checked with NumPy.
+=== 4.1 #10 t=short d=hard
+Write <b>b</b> = (5, 4, 7) as a combination of <b>a</b><sub>1</sub> = (1, 0, 1) and <b>a</b><sub>2</sub> = (2, 2, 3).
+--- ans
+<b>b</b> = <b>a</b><sub>1</sub> + 2<b>a</b><sub>2</sub>
+--- e
+The second entries give 2<i>d</i> = 4, so <i>d</i> = 2; the first give <i>c</i> + 4 = 5, so <i>c</i> = 1. The third entry checks: 1 + 6 = 7. Checked with NumPy.
+=== 4.2 #1 t=mcq d=easy key=c
+For <b>a</b> = (1, 2) and <b>b</b> = (3, 4), what is <i>x̂</i> for the projection of <b>b</b> onto the line through <b>a</b>?
+--- a
+5/11
+--- b
+11/25
+--- c
+11/5
+--- d
+1
+--- e
+<i>x̂</i> = <b>a</b><sup>T</sup><b>b</b> / <b>a</b><sup>T</sup><b>a</b> = (3 + 8)/(1 + 4) = 11/5. Checked with NumPy.
+=== 4.2 #2 t=mcq d=medium key=a
+Project <b>b</b> = (1, 3) onto the line through <b>a</b> = (2, 1). What is <b>p</b>?
+--- a
+(2, 1)
+--- b
+(1, 3)
+--- c
+(1, 1/2)
+--- d
+(−1, 2)
+--- e
+<b>a</b><sup>T</sup><b>b</b> = 2 + 3 = 5 and <b>a</b><sup>T</sup><b>a</b> = 5, so <i>x̂</i> = 1 and <b>p</b> = <b>a</b> = (2, 1). Option d is the error <b>e</b>. Checked with NumPy.
+=== 4.2 #3 t=mcq d=medium key=d
+With <b>a</b> = (2, 1), <b>b</b> = (1, 3) and <b>p</b> = (2, 1), what is the error <b>e</b>, and why is it correct?
+--- a
+(1, −2), since <b>a</b><sup>T</sup><b>e</b> = 0
+--- b
+(3, 4), since <b>e</b> = <b>b</b> + <b>p</b>
+--- c
+(−1, 2), since <b>b</b><sup>T</sup><b>e</b> = 0
+--- d
+(−1, 2), since <b>a</b><sup>T</sup><b>e</b> = 0
+--- e
+<b>e</b> = <b>b</b> − <b>p</b> = (−1, 2), and <b>a</b><sup>T</sup><b>e</b> = −2 + 2 = 0: the error is perpendicular to the line. <b>b</b><sup>T</sup><b>e</b> = 5 ≠ 0.
+=== 4.2 #4 t=mcq d=medium key=b
+What is the projection matrix onto the line through <b>a</b> = (1, 2)?
+--- a
+\(\begin{bmatrix}1 & 2\\ 2 & 4\end{bmatrix}\)
+--- b
+\(\tfrac{1}{5}\begin{bmatrix}1 & 2\\ 2 & 4\end{bmatrix}\)
+--- c
+\(\tfrac{1}{\sqrt{5}}\begin{bmatrix}1 & 2\\ 2 & 4\end{bmatrix}\)
+--- d
+\(\tfrac{1}{5}\begin{bmatrix}1 & 0\\ 0 & 2\end{bmatrix}\)
+--- e
+<b>P</b> = <b>a</b><b>a</b><sup>T</sup> / <b>a</b><sup>T</sup><b>a</b>: the outer product \(\begin{bmatrix}1 & 2\\ 2 & 4\end{bmatrix}\) divided by 1 + 4 = 5. Checked with NumPy.
+=== 4.2 #5 t=mcq d=hard key=a
+What is the projection matrix onto the line through <b>a</b> = (0, 0, 3)?
+--- a
+\(\begin{bmatrix}0 & 0 & 0\\ 0 & 0 & 0\\ 0 & 0 & 1\end{bmatrix}\)
+--- b
+\(\begin{bmatrix}0 & 0 & 0\\ 0 & 0 & 0\\ 0 & 0 & 3\end{bmatrix}\)
+--- c
+\(\begin{bmatrix}0 & 0 & 0\\ 0 & 0 & 0\\ 0 & 0 & 9\end{bmatrix}\)
+--- d
+\(\tfrac{1}{3}\begin{bmatrix}0 & 0 & 0\\ 0 & 0 & 0\\ 0 & 0 & 1\end{bmatrix}\)
+--- e
+<b>a</b><b>a</b><sup>T</sup> has a single 9 in the corner, and <b>a</b><sup>T</sup><b>a</b> = 9, so <b>P</b> has a 1 there. <b>a</b> spans the <i>z</i>-axis, and <b>P</b> depends only on the line, not on the length of <b>a</b>. Checked with NumPy.
+=== 4.2 #6 t=mcq d=medium key=c
+<b>a</b> is a nonzero vector in ℝ<sup>3</sup>. What is the rank of <b>P</b> = <b>a</b><b>a</b><sup>T</sup> / <b>a</b><sup>T</sup><b>a</b>?
+--- a
+0
+--- b
+3
+--- c
+1
+--- d
+It depends on the entries of <b>a</b>
+--- e
+Every column of <b>a</b><b>a</b><sup>T</sup> is a multiple of <b>a</b>, so Col(<b>P</b>) is the line through <b>a</b> and the rank is 1.
+=== 4.2 #7 t=tf d=easy key=a
+For the projection matrix <b>P</b> onto a line, <b>P</b><sup>2</sup> = <b>P</b>.
+--- e
+True. <b>P</b><b>b</b> is already on the line, and projecting it again changes nothing.
+=== 4.2 #8 t=tf d=medium key=b
+If <b>b</b> is perpendicular to <b>a</b>, then the projection of <b>b</b> onto the line through <b>a</b> is <b>b</b> itself.
+--- e
+False. <b>a</b><sup>T</sup><b>b</b> = 0 gives <i>x̂</i> = 0, so the projection is the zero vector and the error is all of <b>b</b>.
+=== 4.2 #9 t=short d=medium
+Project <b>b</b> = (2, 0, 4) onto the line through <b>a</b> = (1, 1, 1). Give <i>x̂</i>, <b>p</b> and <b>e</b>.
+--- ans
+<i>x̂</i> = 2, <b>p</b> = (2, 2, 2), <b>e</b> = (0, −2, 2)
+--- e
+<b>a</b><sup>T</sup><b>b</b> = 6 and <b>a</b><sup>T</sup><b>a</b> = 3, so <i>x̂</i> = 2 and <b>p</b> = 2<b>a</b>. <b>e</b> = <b>b</b> − <b>p</b> = (0, −2, 2), and <b>a</b><sup>T</sup><b>e</b> = 0 checks it. Checked with NumPy.
+=== 4.2 #10 t=short d=hard
+Project <b>b</b> = (4, 0) onto the line through <b>a</b> = (1, 1). What is ‖<b>e</b>‖<sup>2</sup>?
+--- ans
+8
+--- e
+<i>x̂</i> = 4/2 = 2, so <b>p</b> = (2, 2) and <b>e</b> = (2, −2), with ‖<b>e</b>‖<sup>2</sup> = 8. Check: ‖<b>b</b>‖<sup>2</sup> = 16 = ‖<b>p</b>‖<sup>2</sup> + ‖<b>e</b>‖<sup>2</sup> = 8 + 8. Checked with NumPy.
+=== 4.3 #1 t=mcq d=easy key=b
+For <b>A</b> = \(\begin{bmatrix}1 & 0\\ 0 & 1\\ 1 & 1\end{bmatrix}\), what is <b>A</b><sup>T</sup><b>A</b>?
+--- a
+\(\begin{bmatrix}1 & 0\\ 0 & 1\end{bmatrix}\)
+--- b
+\(\begin{bmatrix}2 & 1\\ 1 & 2\end{bmatrix}\)
+--- c
+\(\begin{bmatrix}1 & 0 & 1\\ 0 & 1 & 1\\ 1 & 1 & 2\end{bmatrix}\)
+--- d
+\(\begin{bmatrix}2 & 0\\ 0 & 2\end{bmatrix}\)
+--- e
+The entries are the columns dotted with each other: 1 + 0 + 1 = 2, 0 + 0 + 1 = 1 and 0 + 1 + 1 = 2. Option c is <b>A</b><b>A</b><sup>T</sup>, which is 3 × 3. Checked with NumPy.
+=== 4.3 #2 t=mcq d=easy key=a
+For <b>A</b> = \(\begin{bmatrix}1 & 0\\ 0 & 1\\ 1 & 1\end{bmatrix}\) and <b>b</b> = (1, 2, 0), what is <b>A</b><sup>T</sup><b>b</b>?
+--- a
+(1, 2)
+--- b
+(1, 2, 0)
+--- c
+(3, 2)
+--- d
+(1, 3)
+--- e
+<b>A</b><sup>T</sup><b>b</b> dots <b>b</b> with each column of <b>A</b>: (1, 0, 1)·(1, 2, 0) = 1 and (0, 1, 1)·(1, 2, 0) = 2. Checked with NumPy.
+=== 4.3 #3 t=mcq d=medium key=c
+Solve the normal equations \(\begin{bmatrix}2 & 1\\ 1 & 2\end{bmatrix}\)<b>x̂</b> = (1, 2).
+--- a
+<b>x̂</b> = (1, 0)
+--- b
+<b>x̂</b> = (1/3, 2/3)
+--- c
+<b>x̂</b> = (0, 1)
+--- d
+<b>x̂</b> = (1, 2)
+--- e
+The determinant is 3. Subtracting twice the second equation from the first gives −3<i>x̂</i><sub>2</sub> = −3, so <i>x̂</i><sub>2</sub> = 1 and <i>x̂</i><sub>1</sub> = 0. Checked with NumPy.
+=== 4.3 #4 t=mcq d=easy key=d
+<b>A</b> is a 5 × 2 matrix with independent columns. What is the size of <b>P</b> = <b>A</b>(<b>A</b><sup>T</sup><b>A</b>)<sup>−1</sup><b>A</b><sup>T</sup>?
+--- a
+2 × 2
+--- b
+2 × 5
+--- c
+5 × 2
+--- d
+5 × 5
+--- e
+(5 × 2)(2 × 2)(2 × 5) = 5 × 5. <b>P</b> acts on vectors <b>b</b> in ℝ<sup>5</sup>.
+=== 4.3 #5 t=mcq d=hard key=b
+The columns of <b>A</b> = \(\begin{bmatrix}1 & 0\\ 0 & 0\\ 0 & 1\end{bmatrix}\) span the <i>xz</i>-plane. What is <b>P</b> = <b>A</b>(<b>A</b><sup>T</sup><b>A</b>)<sup>−1</sup><b>A</b><sup>T</sup>?
+--- a
+\(\begin{bmatrix}1 & 0 & 0\\ 0 & 1 & 0\\ 0 & 0 & 0\end{bmatrix}\)
+--- b
+\(\begin{bmatrix}1 & 0 & 0\\ 0 & 0 & 0\\ 0 & 0 & 1\end{bmatrix}\)
+--- c
+\(\begin{bmatrix}1 & 0\\ 0 & 1\end{bmatrix}\)
+--- d
+\(\begin{bmatrix}0 & 0 & 0\\ 0 & 1 & 0\\ 0 & 0 & 0\end{bmatrix}\)
+--- e
+<b>A</b><sup>T</sup><b>A</b> = <b>I</b><sub>2</sub>, so <b>P</b> = <b>A</b><b>A</b><sup>T</sup> = diag(1, 0, 1): it keeps <i>x</i> and <i>z</i> and sets <i>y</i> to 0. Option d projects onto the <i>y</i>-axis instead. Checked with NumPy.
+=== 4.3 #6 t=mcq d=medium key=a
+Which condition determines <b>x̂</b> when <b>b</b> is projected onto Col(<b>A</b>)?
+--- a
+<b>A</b><sup>T</sup>(<b>b</b> − <b>A</b><b>x̂</b>) = <b>0</b>
+--- b
+<b>A</b>(<b>b</b> − <b>A</b><b>x̂</b>) = <b>0</b>
+--- c
+<b>b</b><sup>T</sup>(<b>b</b> − <b>A</b><b>x̂</b>) = 0
+--- d
+<b>A</b><b>x̂</b> = <b>b</b>
+--- e
+The error <b>b</b> − <b>A</b><b>x̂</b> must be perpendicular to every column of <b>A</b>, which is what <b>A</b><sup>T</sup><b>e</b> = <b>0</b> says. <b>A</b><b>x̂</b> = <b>b</b> usually has no solution.
+=== 4.3 #7 t=tf d=easy key=a
+If <b>b</b> is already in Col(<b>A</b>), then its projection <b>p</b> onto Col(<b>A</b>) is <b>b</b> itself.
+--- e
+True. The closest vector of Col(<b>A</b>) to <b>b</b> is <b>b</b>, so <b>p</b> = <b>b</b> and <b>e</b> = <b>0</b>.
+=== 4.3 #8 t=tf d=medium key=b
+<b>P</b> = <b>A</b>(<b>A</b><sup>T</sup><b>A</b>)<sup>−1</sup><b>A</b><sup>T</sup> equals <b>I</b> for every 3 × 2 matrix <b>A</b> with independent columns.
+--- e
+False. <b>P</b> projects onto a plane in ℝ<sup>3</sup>, so it changes every vector that is not in that plane. The "simplification" to <b>I</b> would need <b>A</b><sup>−1</sup>, which does not exist for a 3 × 2 matrix.
+=== 4.3 #9 t=short d=hard
+For <b>A</b> = \(\begin{bmatrix}1 & 0\\ 0 & 1\\ 1 & 1\end{bmatrix}\) and <b>b</b> = (1, 2, 0), find the projection <b>p</b> and the error <b>e</b>.
+--- ans
+<b>p</b> = (0, 1, 1), <b>e</b> = (1, 1, −1)
+--- e
+The normal equations \(\begin{bmatrix}2 & 1\\ 1 & 2\end{bmatrix}\)<b>x̂</b> = (1, 2) give <b>x̂</b> = (0, 1), so <b>p</b> = <b>A</b><b>x̂</b> = (0, 1, 1) and <b>e</b> = <b>b</b> − <b>p</b> = (1, 1, −1). Check: <b>A</b><sup>T</sup><b>e</b> = (1 − 1, 1 − 1) = (0, 0). Checked with NumPy.
+=== 4.3 #10 t=short d=medium
+Find the inverse of <b>A</b><sup>T</sup><b>A</b> = \(\begin{bmatrix}2 & 1\\ 1 & 2\end{bmatrix}\).
+--- ans
+\(\tfrac{1}{3}\begin{bmatrix}2 & -1\\ -1 & 2\end{bmatrix}\)
+--- e
+<i>ad</i> − <i>bc</i> = 4 − 1 = 3. Swap the diagonal entries, negate the others and divide by 3. Checked with NumPy.

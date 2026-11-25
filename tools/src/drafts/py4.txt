@@ -1,0 +1,390 @@
+=== - #1 pg=1 key=c
+To validate input, the lecture’s pattern checks each invalid case first with <code>if</code> and <code>elif</code>. Where does the real work on the valid data go?
+--- a
+Inside each <code>elif</code>, repeated once for each invalid case
+--- b
+In the first <code>if</code>, before any of the checks run
+--- c
+In the final <code>else</code>, after every invalid case is ruled out
+--- d
+After the chain, unindented, so that it runs in every case
+=== - #2 pg=1 key=a
+What happens when this code runs?
+<pre>x = 5
+if x = 5:
+    print("five")</pre>
+--- a
+It raises a SyntaxError
+--- b
+It prints <code>five</code>
+--- c
+It raises a NameError
+--- d
+It prints nothing
+=== - #3 pg=1 key=b
+For which value does <code>if value:</code> skip its indented block?
+--- a
+<code>value = "0"</code>
+--- b
+<code>value = {}</code>
+--- c
+<code>value = [0]</code>
+--- d
+<code>value = -1</code>
+=== - #4 pg=1 key=d
+What does short-circuit evaluation mean for <code>and</code> and <code>or</code>?
+--- a
+Python always evaluates every part and then combines them
+--- b
+Python checks the parts of the condition from right to left
+--- c
+Python evaluates the shortest part of the condition first
+--- d
+Python goes left to right and stops once the result is certain
+=== - #5 pg=1 key=d
+<code>results</code> is a list. Which condition is True exactly when <code>results</code> has at least one item?
+--- a
+<code>if results == True:</code>
+--- b
+<code>if not results:</code>
+--- c
+<code>if results != None:</code>
+--- d
+<code>if results:</code>
+=== - #6 pg=2 key=d
+What does this code print?
+<pre>x = 5
+if 1 &lt; x &lt; 3:
+    print("In range")
+else:
+    print("Out of range")</pre>
+--- a
+A TypeError is raised
+--- b
+<code>In range</code>
+--- c
+A SyntaxError is raised
+--- d
+<code>Out of range</code>
+=== - #7 pg=2 key=c
+Which indentation habit follows the lecture’s advice and works in Python?
+--- a
+Mix tabs and spaces, since Python treats them as equal
+--- b
+Indent the first body line by four spaces and the next by two
+--- c
+Use four spaces per level, the same way throughout the code
+--- d
+Leave one-line bodies unindented; Python indents them for you
+=== - #8 pg=2 key=a
+What does this code print?
+<pre>age = 20
+has_card = False
+if age &gt;= 18 and has_card:
+    print("Can borrow books")
+else:
+    print("Cannot borrow books")</pre>
+--- a
+<code>Cannot borrow books</code>
+--- b
+<code>Can borrow books</code>
+--- c
+A TypeError is raised
+--- d
+<code>Can borrow books</code> and then <code>Cannot borrow books</code>
+=== - #9 pg=2 key=b
+What does this code print?
+<pre>age = 12
+if age &lt; 12 or age &gt; 65:
+    print("Reduced fee")
+else:
+    print("Full fee")</pre>
+--- a
+Nothing is printed
+--- b
+<code>Full fee</code>
+--- c
+<code>Reduced fee</code> and then <code>Full fee</code>
+--- d
+<code>Reduced fee</code>
+=== - #10 pg=3 key=d
+Which condition means the same as <code>score &gt;= 0 and score &lt;= 100</code>?
+--- a
+<code>score &lt;= 0 &lt;= 100</code>
+--- b
+<code>0 &lt;= score &gt;= 100</code>
+--- c
+<code>0 &gt;= score &lt;= 100</code>
+--- d
+<code>0 &lt;= score &lt;= 100</code>
+=== - #11 pg=3 key=b
+What does this code print?
+<pre>is_member = True
+age = 30
+has_card = False
+if is_member or age &gt; 65 and has_card:
+    print("Discount")
+else:
+    print("No discount")</pre>
+--- a
+<code>Discount</code> and then <code>No discount</code>
+--- b
+<code>Discount</code>
+--- c
+A TypeError is raised
+--- d
+<code>No discount</code>
+=== - #12 pg=3 key=c
+What does this code print?
+<pre>result = None
+if result:
+    print("Got a result")
+else:
+    print("No result yet")</pre>
+--- a
+A TypeError is raised
+--- b
+<code>Got a result</code>
+--- c
+<code>No result yet</code>
+--- d
+Nothing is printed
+=== - #13 pg=3 key=a
+The user types <code>20</code> and presses Enter. What does this code print?
+<pre>age = input("Enter your age: ")
+if age == 20:
+    print("Twenty")
+else:
+    print("Not twenty")</pre>
+--- a
+<code>Not twenty</code>
+--- b
+A TypeError is raised
+--- c
+Nothing is printed
+--- d
+<code>Twenty</code>
+=== - #14 pg=4 key=d
+A program needs a third outcome between <code>if</code> and <code>else</code>. Which line is valid Python?
+--- a
+<code>elseif score &gt;= 70:</code>
+--- b
+<code>else if score &gt;= 70:</code>
+--- c
+<code>elsif score &gt;= 70:</code>
+--- d
+<code>elif score &gt;= 70:</code>
+=== - #15 pg=4 key=b
+<code>a</code> and <code>b</code> are each True or False. Which statement is correct?
+--- a
+<code>a or b</code> is False when at least one of them is False
+--- b
+<code>a or b</code> is False only when both of them are False
+--- c
+<code>a and b</code> is False only when both of them are False
+--- d
+<code>a and b</code> is True when at least one of them is True
+=== - #16 pg=4 key=a
+<code>score</code> holds a number. Which message can never be printed, whatever the value of <code>score</code>?
+<pre>if score &gt;= 50:
+    print("Pass")
+elif score &gt;= 90:
+    print("Excellent")
+elif score &gt;= 30:
+    print("Retake")
+else:
+    print("Fail")</pre>
+--- a
+<code>Excellent</code>
+--- b
+<code>Pass</code>
+--- c
+<code>Retake</code>
+--- d
+<code>Fail</code>
+=== - #17 pg=4 key=c
+An if/elif chain has overlapping conditions in the wrong order: a looser condition comes before a stricter one. What happens when it runs?
+--- a
+Every branch whose condition is True runs, one after another
+--- b
+Python reorders the conditions so the strictest is checked first
+--- c
+It runs with no error, but some values land in the wrong branch
+--- d
+Python raises a SyntaxError that points at the misplaced elif
+=== - #18 pg=5 key=d
+What does this code print?
+<pre>magnitude = 7.1
+if magnitude &gt; 4.5:
+    print("Light")
+elif magnitude &gt;= 7:
+    print("Major")
+elif magnitude &gt;= 8:
+    print("Severe")</pre>
+--- a
+<code>Light</code> and then <code>Major</code>
+--- b
+<code>Major</code>
+--- c
+<code>Severe</code>
+--- d
+<code>Light</code>
+=== - #19 pg=5 key=a
+In a flowchart of an if/else, what does the diamond shape stand for?
+--- a
+The condition, with a True path and a False path
+--- b
+A print statement that shows output on the screen
+--- c
+A variable being given a new value by assignment
+--- d
+The point where the program starts or where it ends
+=== - #20 pg=5 key=a
+A student earns one badge for attendance of at least 90 and another badge for a score of at least 90, and can earn both. Which structure prints every badge the student earns?
+--- a
+Two separate <code>if</code> statements, one for each badge
+--- b
+An <code>if</code> for attendance and an <code>elif</code> for the score
+--- c
+An <code>if</code> for attendance and an <code>else</code> for the score
+--- d
+One <code>if</code> that joins both checks with <code>and</code>
+=== - #21 pg=5 key=b
+Which statement about <code>else</code> in an if/else is correct?
+--- a
+It needs its own condition, as in <code>else score &lt; 60:</code>
+--- b
+It has no condition and runs only when the if condition is False
+--- c
+It is indented one level deeper than its matching <code>if</code>
+--- d
+Its block also runs after the if block when the condition is True
+=== - #22 pg=5 key=c
+In this version the two sides of the <code>and</code> are swapped. The user again presses Enter without typing anything. What happens?
+<pre>name = input("Name: ")
+if name[0] == "A" and len(name) &gt; 0:
+    print("Starts with A")
+else:
+    print("Does not start with A")</pre>
+--- a
+It raises a ValueError
+--- b
+It prints <code>Does not start with A</code>
+--- c
+It raises an IndexError
+--- d
+It prints <code>Starts with A</code>
+=== - #23 pg=6 key=c
+The user types <code>25</code> and presses Enter. What happens?
+<pre>age = input("Enter your age: ")
+if age &gt;= 18:
+    print("Adult")
+else:
+    print("Minor")</pre>
+--- a
+It raises a ValueError
+--- b
+It prints <code>Adult</code>
+--- c
+It raises a TypeError
+--- d
+It prints <code>Minor</code>
+=== - #24 pg=6 key=b
+What does this code print?
+<pre>score = 95
+if score &gt;= 90:
+    print("A")
+if score &gt;= 70:
+    print("B")
+if score &gt;= 50:
+    print("C")</pre>
+--- a
+Only <code>C</code>
+--- b
+<code>A</code>, then <code>B</code>, then <code>C</code>
+--- c
+Only <code>A</code>
+--- d
+<code>A</code> and then <code>B</code>
+=== - #25 pg=6 key=c
+In a condition with no brackets, in what order does Python apply <code>not</code>, <code>and</code> and <code>or</code>?
+--- a
+<code>and</code> first, then <code>or</code>, then <code>not</code>
+--- b
+<code>or</code> first, then <code>and</code>, then <code>not</code>
+--- c
+<code>not</code> first, then <code>and</code>, then <code>or</code>
+--- d
+Strictly left to right, all with the same priority
+=== - #26 pg=6 key=a
+Which condition is True exactly when <code>day</code> is <code>"Friday"</code> or <code>"Saturday"</code>?
+--- a
+<code>day == "Friday" or day == "Saturday"</code>
+--- b
+<code>day == "Friday" or "Saturday"</code>
+--- c
+<code>day == "Friday" and day == "Saturday"</code>
+--- d
+<code>day == ("Friday" or "Saturday")</code>
+=== - #27 pg=7 key=d
+What does this code print?
+<pre>age = 25
+has_card = False
+if age &gt;= 18:
+    if has_card:
+        print("Full membership")
+    else:
+        print("Register for a card")
+else:
+    print("Junior membership")</pre>
+--- a
+<code>Junior membership</code>
+--- b
+<code>Register for a card</code> and then <code>Junior membership</code>
+--- c
+<code>Full membership</code>
+--- d
+<code>Register for a card</code>
+=== - #28 pg=7 key=d
+The rule: under 18 gets junior membership; 18 or older without a card is asked to register; 18 or older with a card gets full membership. <code>has_card</code> is True or False. Which condition goes in the blank?
+<pre>if age &lt; 18:
+    print("Junior membership")
+elif ____:
+    print("Register for a card")
+else:
+    print("Full membership")</pre>
+--- a
+<code>age &lt; 18 and not has_card</code>
+--- b
+<code>age &gt;= 18 and has_card</code>
+--- c
+<code>has_card</code>
+--- d
+<code>not has_card</code>
+=== - #29 pg=7 key=a
+The user presses Enter without typing anything, so <code>name</code> is an empty string. What does this code print?
+<pre>name = input("Name: ")
+if len(name) &gt; 0 and name[0] == "A":
+    print("Starts with A")
+else:
+    print("Does not start with A")</pre>
+--- a
+<code>Does not start with A</code>
+--- b
+<code>Starts with A</code>
+--- c
+An IndexError is raised
+--- d
+Nothing is printed
+=== - #30 pg=8 key=a
+The user types <code>20</code> and presses Enter. What does this code print?
+<pre>age = input("Enter your age: ")
+print(type(age))</pre>
+--- a
+<code>&lt;class 'str'&gt;</code>
+--- b
+<code>&lt;class 'bool'&gt;</code>
+--- c
+<code>&lt;class 'int'&gt;</code>
+--- d
+<code>&lt;class 'float'&gt;</code>

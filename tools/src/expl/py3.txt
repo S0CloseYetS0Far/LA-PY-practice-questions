@@ -1,0 +1,62 @@
+=== - #1
+<code>sort(reverse=True)</code> sorts the list itself from largest to smallest. Option a stores the return value of <code>sort()</code>, which is <code>None</code>; <code>sorted()</code> makes a new list and leaves <code>scores</code> unchanged.
+=== - #2
+Unpacking needs exactly one name per value. The tuple has 3 values and there are only 2 names, so Python raises <code>ValueError: too many values to unpack</code>.
+=== - #3
+<code>discard</code> does nothing when the item is missing, but <code>remove</code> raises <code>KeyError: 'Oman'</code>. So line 4 fails.
+=== - #4
+Both methods change the list in place and return <code>None</code>. That is why <code>x = scores.append(1)</code> leaves <code>None</code> in <code>x</code>.
+=== - #5
+<code>items()</code> gives the key–value pairs as tuples: <code>('Aisha', 88)</code> and <code>('Omar', 92)</code>.
+=== - #6
+Line 2 removes <code>"Aisha"</code>. Line 3 asks to delete a key that does not exist, so <code>del</code> raises <code>KeyError: 'Sara'</code> and the print never runs.
+=== - #7
+<code>scores[3]</code> is the fourth item, 96, and <code>scores[-1]</code> is the last item, 81. Output checked: <code>96 81</code>.
+=== - #8
+<code>append(75)</code> adds at the end, giving <code>[88, 92, 75]</code>. <code>insert(0, 100)</code> puts 100 at index 0. Output checked: <code>[100, 88, 92, 75]</code>.
+=== - #9
+Both remove the key and its value. <code>pop</code> also returns the removed value, so you can use it; <code>del</code> is a statement and returns nothing.
+=== - #10
+<code>a | b</code> is <code>{1, 2, 3, 4, 5}</code>, which has 5 items; <code>a &amp; b</code> is <code>{3}</code>; <code>a - b</code> is what is in <code>a</code> but not in <code>b</code>, <code>{1, 2}</code>. Output checked: <code>5 {3} {1, 2}</code>.
+=== - #11
+<code>pop()</code> removes and returns the last item, 9. <code>pop(0)</code> removes and returns the first item, 3. Only 5 is left. Output checked: <code>9 3 [5]</code>.
+=== - #12
+<code>[0:3]</code> takes indexes 0, 1 and 2; the end index is not included. Output checked: <code>[88, 92, 75]</code>.
+=== - #13
+Tuples can be indexed and measured, so line 2 prints <code>3 2</code>. They cannot be changed, so line 3 raises <code>TypeError: 'tuple' object does not support item assignment</code>.
+=== - #14
+Dictionary keys must be immutable (hashable). Strings, numbers and tuples are fine, but a list is not, so line 5 raises a <code>TypeError</code> (unhashable type: 'list').
+=== - #15
+<code>grid[2]</code> is the third row, <code>[7, 8, 9]</code>, and <code>[0]</code> takes its first item. Output checked: <code>7</code>.
+=== - #16
+You add or update a dictionary entry by assigning to its key: <code>grades["Sara"] = 81</code>. Dictionaries have no <code>append</code>, <code>add</code> or <code>insert</code> method.
+=== - #17
+A dictionary maps keys to values, so you can look up a grade directly by the student's name.
+=== - #18
+The list has indexes 0, 1 and 2. Index 3 is out of range, so Python raises <code>IndexError: list index out of range</code>.
+=== - #19
+A dictionary is looked up by key, not by position. <code>0</code> is not a key, so Python raises <code>KeyError: 0</code>.
+=== - #20
+A list can hold values of different types, and <code>None</code> is a value like any other. The list has 5 items.
+=== - #21
+Tuples are immutable, so <code>append</code>, <code>sort</code> and item assignment all fail. Slicing builds a new tuple, so <code>t[1:]</code> works and gives <code>(7, 9)</code>.
+=== - #22
+<code>sort()</code> sorts in place and returns <code>None</code>. The line <code>scores = scores.sort()</code> therefore replaces the list with <code>None</code>. Output checked: <code>None</code>.
+=== - #23
+<code>sorted(scores)</code> returns a new sorted list and leaves <code>scores</code> unchanged. <code>scores.sort()</code> sorts <code>scores</code> itself and returns <code>None</code>.
+=== - #24
+A set keeps each item once, has no order, and checks membership with <code>in</code> very quickly, which fits a banned-ID list.
+=== - #25
+<code>[0:5:2]</code> takes every second item from index 0 up to 4: indexes 0, 2 and 4. Output checked: <code>[10, 30, 50]</code>.
+=== - #26
+<code>"Omar"</code> is in the list, so the first test is <code>True</code>. <code>"Sara"</code> is not, so <code>not in</code> is also <code>True</code>. Output checked: <code>True True</code>.
+=== - #27
+Keys are unique. Assigning to an existing key replaces its value, so <code>"Aisha"</code> now maps to 95.
+=== - #28
+A tuple is fixed: it cannot be changed after it is created, which protects the two coordinates.
+=== - #29
+<code>set()</code> creates an empty set. <code>{}</code> is an empty dictionary, <code>[]</code> an empty list and <code>()</code> an empty tuple.
+=== - #30
+Sorting only <code>grades</code> reorders the numbers but not the names, so the positions no longer match. A dictionary keeps each grade attached to its name.
+=== - #31
+7 is not in the list, so <code>count(7)</code> prints 0. <code>index(7)</code> raises <code>ValueError</code> when the item is missing; it does not return -1 or <code>None</code>.

@@ -1,0 +1,511 @@
+=== 3.1 #4 pg=2 key=a
+The system <i>x</i><sub>1</sub> + 2<i>x</i><sub>2</sub> = 5, 3<i>x</i><sub>1</sub> − <i>x</i><sub>2</sub> = 1 is written as <i>Ax</i> = <i>b</i> with <i>x</i> = (<i>x</i><sub>1</sub>, <i>x</i><sub>2</sub>) and <i>b</i> = (5, 1). What is <i>A</i>?
+--- a
+\(\begin{bmatrix}1 & 2\\ 3 & -1\end{bmatrix}\)
+--- b
+\(\begin{bmatrix}1 & 2\\ 3 & 1\end{bmatrix}\)
+--- c
+\(\begin{bmatrix}1 & 2\\ -1 & 3\end{bmatrix}\)
+--- d
+\(\begin{bmatrix}1 & 3\\ 2 & -1\end{bmatrix}\)
+=== 3.1 #5 pg=2 key=a
+Which of the following equations is not linear?
+--- a
+sin(<i>x</i><sub>1</sub>) + <i>x</i><sub>2</sub> = 1
+--- b
+\(\tfrac{1}{2}\)<i>x</i><sub>1</sub> + 0<i>x</i><sub>2</sub> = 3
+--- c
+<i>x</i><sub>1</sub> − 4<i>x</i><sub>2</sub> + <i>x</i><sub>3</sub> = 0
+--- d
+\(\sqrt{2}\,\)<i>x</i><sub>1</sub> − <i>x</i><sub>2</sub> = π
+=== 3.1 #11 pg=3 key=b
+Which vector equation says the same thing as the system <i>x</i> − <i>y</i> = 0, <i>x</i> + <i>y</i> = 1?
+--- a
+\(x\begin{bmatrix}1\\ -1\end{bmatrix} + y\begin{bmatrix}1\\ 1\end{bmatrix} = \begin{bmatrix}0\\ 1\end{bmatrix}\)
+--- b
+\(x\begin{bmatrix}1\\ 1\end{bmatrix} + y\begin{bmatrix}-1\\ 1\end{bmatrix} = \begin{bmatrix}0\\ 1\end{bmatrix}\)
+--- c
+\(x\begin{bmatrix}1\\ 1\end{bmatrix} + y\begin{bmatrix}1\\ -1\end{bmatrix} = \begin{bmatrix}0\\ 1\end{bmatrix}\)
+--- d
+\(x\begin{bmatrix}1\\ 1\end{bmatrix} + y\begin{bmatrix}-1\\ 1\end{bmatrix} = \begin{bmatrix}1\\ 0\end{bmatrix}\)
+=== 3.1 #20 pg=5 key=c
+The system <i>x</i><sub>1</sub> + <i>x</i><sub>2</sub> = 1, <i>x</i><sub>2</sub> + <i>x</i><sub>3</sub> = 2 is written as <i>Ax</i> = <i>b</i> with <i>x</i> = (<i>x</i><sub>1</sub>, <i>x</i><sub>2</sub>, <i>x</i><sub>3</sub>) and <i>b</i> = (1, 2). What is <i>A</i>?
+--- a
+\(\begin{bmatrix}1 & 1\\ 1 & 1\end{bmatrix}\)
+--- b
+\(\begin{bmatrix}1 & 1 & 0\\ 1 & 1 & 0\end{bmatrix}\)
+--- c
+\(\begin{bmatrix}1 & 1 & 0\\ 0 & 1 & 1\end{bmatrix}\)
+--- d
+\(\begin{bmatrix}1 & 0\\ 1 & 1\\ 0 & 1\end{bmatrix}\)
+=== 3.1 #22 pg=6 key=c
+A system with more equations than unknowns is called _____, and its coefficient matrix is _____.
+--- a
+underdetermined; tall
+--- b
+overdetermined; wide
+--- c
+overdetermined; tall
+--- d
+underdetermined; wide
+=== 3.1 #23 pg=6 key=d
+For the system below, what is the coefficient <i>a</i><sub>21</sub>?<br>2<i>x</i><sub>1</sub> − <i>x</i><sub>2</sub> = 4<br><i>x</i><sub>1</sub> + 5<i>x</i><sub>2</sub> = −3
+--- a
+2
+--- b
+−1
+--- c
+5
+--- d
+1
+=== 3.1 #25 pg=6 key=d
+After simplifying, which equation is linear in <i>x</i><sub>1</sub>, <i>x</i><sub>2</sub>, <i>x</i><sub>3</sub>?
+--- a
+<i>x</i><sub>1</sub> + \(\sqrt{x_2}\) = 4
+--- b
+(<i>x</i><sub>1</sub> + <i>x</i><sub>2</sub>)<sup>2</sup> = 9
+--- c
+<i>e</i><sup><i>x</i><sub>1</sub></sup> − <i>x</i><sub>3</sub> = 0
+--- d
+2(<i>x</i><sub>1</sub> − 3<i>x</i><sub>2</sub>) = <i>x</i><sub>3</sub> + 5
+=== 3.1 #27 pg=6 key=b
+For the system below, what is the coefficient <i>a</i><sub>23</sub>?<br><i>x</i><sub>1</sub> + 4<i>x</i><sub>2</sub> − 2<i>x</i><sub>3</sub> = 0<br>3<i>x</i><sub>1</sub> − <i>x</i><sub>3</sub> = 5<br>2<i>x</i><sub>2</sub> + 7<i>x</i><sub>3</sub> = 1
+--- a
+2
+--- b
+−1
+--- c
+0
+--- d
+5
+=== 3.2 & 3.3 #1 pg=8 key=b
+Solve \(\left[\begin{array}{cc|c}2 & 3 & 7\\ 3 & 1 & 0\end{array}\right]\) by elimination and back substitution.
+--- a
+(<i>x</i><sub>1</sub>, <i>x</i><sub>2</sub>) = (2, 1)
+--- b
+(<i>x</i><sub>1</sub>, <i>x</i><sub>2</sub>) = (−1, 3)
+--- c
+(<i>x</i><sub>1</sub>, <i>x</i><sub>2</sub>) = (1, −3)
+--- d
+(<i>x</i><sub>1</sub>, <i>x</i><sub>2</sub>) = (7/2, 0)
+=== 3.2 & 3.3 #2 pg=8 key=a
+Which matrix is upper triangular?
+--- a
+\(\begin{bmatrix}2 & 1 & 3\\ 0 & -1 & 4\\ 0 & 0 & 5\end{bmatrix}\)
+--- b
+\(\begin{bmatrix}2 & 0 & 0\\ 1 & -1 & 0\\ 3 & 4 & 5\end{bmatrix}\)
+--- c
+\(\begin{bmatrix}0 & 0 & 2\\ 0 & -1 & 4\\ 5 & 3 & 1\end{bmatrix}\)
+--- d
+\(\begin{bmatrix}2 & 1 & 3\\ 0 & -1 & 4\\ 1 & 0 & 5\end{bmatrix}\)
+=== 3.2 & 3.3 #3 pg=8 key=c
+During back substitution you have found <i>x</i><sub>3</sub> = 2. The next equation up is 3<i>x</i><sub>2</sub> − 2<i>x</i><sub>3</sub> = 5. What is <i>x</i><sub>2</sub>?
+--- a
+9
+--- b
+1/3
+--- c
+3
+--- d
+5/3
+=== 3.2 & 3.3 #4 pg=8 key=d
+Elimination reached \(\left[\begin{array}{ccc|c}1 & 2 & 1 & 2\\ 0 & -1 & -1 & 1\\ 0 & 0 & 3 & -12\end{array}\right]\) and then <i>R</i><sub>3</sub> ← \(\tfrac{1}{3}\)<i>R</i><sub>3</sub> was applied. Was that last step needed?
+--- a
+Yes; an upper triangular matrix must have a 1 in every diagonal position
+--- b
+Yes; without it, back substitution would give a different solution
+--- c
+No; and in fact scaling a row by \(\tfrac{1}{3}\) would change the solution
+--- d
+No; the matrix was already upper triangular, and scaling just simplifies
+=== 3.2 & 3.3 #6 pg=9 key=c
+In Gaussian elimination, what is a pivot?
+--- a
+a zero entry of a row that has to be removed by a row operation
+--- b
+the largest entry of a row, used to make zeros above it
+--- c
+the first nonzero entry of a row, used to make zeros below it
+--- d
+the last entry of a row, the one in the right-hand side column
+=== 3.2 & 3.3 #7 pg=9 key=d
+Solve the system with augmented matrix \(\left[\begin{array}{ccc|c}1 & -1 & 2 & 3\\ 0 & 2 & 1 & 5\\ 0 & 0 & -1 & 1\end{array}\right]\).
+--- a
+(<i>x</i><sub>1</sub>, <i>x</i><sub>2</sub>, <i>x</i><sub>3</sub>) = (−2, 3, −1)
+--- b
+(<i>x</i><sub>1</sub>, <i>x</i><sub>2</sub>, <i>x</i><sub>3</sub>) = (3, 2, 1)
+--- c
+(<i>x</i><sub>1</sub>, <i>x</i><sub>2</sub>, <i>x</i><sub>3</sub>) = (7, 2, −1)
+--- d
+(<i>x</i><sub>1</sub>, <i>x</i><sub>2</sub>, <i>x</i><sub>3</sub>) = (8, 3, −1)
+=== 3.2 & 3.3 #8 pg=9 key=d
+Solve \(\left[\begin{array}{cc|c}2 & 1 & 5\\ 4 & -1 & 1\end{array}\right]\) by elimination and back substitution.
+--- a
+(<i>x</i><sub>1</sub>, <i>x</i><sub>2</sub>) = (4, −3)
+--- b
+(<i>x</i><sub>1</sub>, <i>x</i><sub>2</sub>) = (3, 1)
+--- c
+(<i>x</i><sub>1</sub>, <i>x</i><sub>2</sub>) = (2, 1)
+--- d
+(<i>x</i><sub>1</sub>, <i>x</i><sub>2</sub>) = (1, 3)
+=== 3.2 & 3.3 #9 pg=9 key=d
+Elimination has turned [<i>A</i> | <i>b</i>] into [<i>U</i> | <i>c</i>]. Which system is then solved by back substitution?
+--- a
+<i>Ax</i> = <i>c</i>
+--- b
+<i>Ux</i> = <i>b</i>
+--- c
+<i>U</i><sup><i>T</i></sup><i>x</i> = <i>c</i>
+--- d
+<i>Ux</i> = <i>c</i>
+=== 3.2 & 3.3 #10 pg=10 key=a
+For \(\left[\begin{array}{cc|c}2 & 1 & 5\\ 4 & -1 & 1\end{array}\right]\), the operation <i>R</i><sub>2</sub> ← <i>R</i><sub>2</sub> − <i>mR</i><sub>1</sub> makes the 4 zero. What is <i>m</i>?
+--- a
+2
+--- b
+4
+--- c
+1/2
+--- d
+−2
+=== 3.2 & 3.3 #12 pg=10 key=c
+Solve by back substitution:<br><i>x</i><sub>1</sub> + <i>x</i><sub>2</sub> − <i>x</i><sub>3</sub> + 2<i>x</i><sub>4</sub> = 5<br><i>x</i><sub>2</sub> + 2<i>x</i><sub>3</sub> − <i>x</i><sub>4</sub> = 1<br>2<i>x</i><sub>3</sub> + <i>x</i><sub>4</sub> = 7<br>3<i>x</i><sub>4</sub> = 9
+--- a
+(<i>x</i><sub>1</sub>, <i>x</i><sub>2</sub>, <i>x</i><sub>3</sub>, <i>x</i><sub>4</sub>) = (10, −6, 5, 3)
+--- b
+(<i>x</i><sub>1</sub>, <i>x</i><sub>2</sub>, <i>x</i><sub>3</sub>, <i>x</i><sub>4</sub>) = (3, 2, 0, 1)
+--- c
+(<i>x</i><sub>1</sub>, <i>x</i><sub>2</sub>, <i>x</i><sub>3</sub>, <i>x</i><sub>4</sub>) = (1, 0, 2, 3)
+--- d
+(<i>x</i><sub>1</sub>, <i>x</i><sub>2</sub>, <i>x</i><sub>3</sub>, <i>x</i><sub>4</sub>) = (7, −6, 2, 3)
+=== 3.2 & 3.3 #13 pg=10 key=b
+Apply <i>R</i><sub>2</sub> ← <i>R</i><sub>2</sub> − 2<i>R</i><sub>1</sub> to \(\left[\begin{array}{cc|c}3 & 1 & 5\\ 6 & 5 & 16\end{array}\right]\). What is the new row 2?
+--- a
+\(\left[\begin{array}{cc|c}0 & 3 & 16\end{array}\right]\)
+--- b
+\(\left[\begin{array}{cc|c}0 & 3 & 6\end{array}\right]\)
+--- c
+\(\left[\begin{array}{cc|c}12 & 7 & 26\end{array}\right]\)
+--- d
+\(\left[\begin{array}{cc|c}0 & 3 & 11\end{array}\right]\)
+=== 3.2 & 3.3 #14 pg=10 key=c
+Which row operation undoes <i>R</i><sub>2</sub> ← <i>R</i><sub>2</sub> − 3<i>R</i><sub>1</sub>?
+--- a
+<i>R</i><sub>1</sub> ← <i>R</i><sub>1</sub> + 3<i>R</i><sub>2</sub>
+--- b
+<i>R</i><sub>2</sub> ← −\(\tfrac{1}{3}\)<i>R</i><sub>2</sub>
+--- c
+<i>R</i><sub>2</sub> ← <i>R</i><sub>2</sub> + 3<i>R</i><sub>1</sub>
+--- d
+<i>R</i><sub>2</sub> ← <i>R</i><sub>2</sub> − 3<i>R</i><sub>1</sub>, applied a second time
+=== 3.2 & 3.3 #15 pg=11 key=a
+Solve by back substitution:<br>2<i>x</i><sub>1</sub> − <i>x</i><sub>2</sub> + 3<i>x</i><sub>3</sub> = 9<br>4<i>x</i><sub>2</sub> − <i>x</i><sub>3</sub> = 7<br>3<i>x</i><sub>3</sub> = 3
+--- a
+(<i>x</i><sub>1</sub>, <i>x</i><sub>2</sub>, <i>x</i><sub>3</sub>) = (4, 2, 1)
+--- b
+(<i>x</i><sub>1</sub>, <i>x</i><sub>2</sub>, <i>x</i><sub>3</sub>) = (2, −2, 1)
+--- c
+(<i>x</i><sub>1</sub>, <i>x</i><sub>2</sub>, <i>x</i><sub>3</sub>) = (1, 2, 4)
+--- d
+(<i>x</i><sub>1</sub>, <i>x</i><sub>2</sub>, <i>x</i><sub>3</sub>) = (8, 2, 1)
+=== 3.2 & 3.3 #16 pg=11 key=a
+In \(\left[\begin{array}{ccc|c}1 & 2 & 1 & 2\\ 0 & -1 & -1 & 1\\ 0 & -8 & -5 & -4\end{array}\right]\), why is the −8 cleared with a multiple of row 2 and not of row 1?
+--- a
+Row 1 would bring back a nonzero entry in column 1 of row 3
+--- b
+Row 2 has a larger pivot than row 1, so it gives smaller numbers
+--- c
+Adding a multiple of row 1 to row 3 would change the solution
+--- d
+Each row may be used only once as the source in elimination
+=== 3.2 & 3.3 #18 pg=11 key=c
+Which of the following is not an elementary row operation?
+--- a
+interchanging rows 1 and 3
+--- b
+adding 3 times row 1 to row 2
+--- c
+multiplying a row by 0
+--- d
+multiplying a row by −\(\tfrac{1}{2}\)
+=== 3.2 & 3.3 #20 pg=12 key=a
+In the row \(\begin{bmatrix}0 & -1 & -1 & 1\end{bmatrix}\) of an augmented matrix, what is the pivot?
+--- a
+−1, in the second column
+--- b
+−1, in the third column
+--- c
+1, in the last column
+--- d
+there is none, since the row starts with 0
+=== 3.2 & 3.3 #21 pg=12 key=b
+Solve \(\left[\begin{array}{ccc|c}2 & 1 & 1 & 3\\ 4 & 3 & 3 & 7\\ 8 & 7 & 9 & 19\end{array}\right]\) by elimination (no row swaps are needed). What is <i>x</i><sub>3</sub>?
+--- a
+7/2
+--- b
+2
+--- c
+8
+--- d
+4
+=== 3.2 & 3.3 #22 pg=12 key=a
+Elimination is to start on \(\left[\begin{array}{cc|c}0 & 2 & 4\\ 3 & 1 & 5\end{array}\right]\), whose top-left entry is 0. What should be done first?
+--- a
+interchange rows 1 and 2
+--- b
+divide row 1 by its top-left entry
+--- c
+multiply row 1 by 0
+--- d
+stop, because the system has no solution
+=== 3.2 & 3.3 #23 pg=12 key=b
+Which sequence of row operations reduces \(\left[\begin{array}{ccc|c}2 & 1 & -1 & -1\\ -4 & 1 & 3 & 1\\ 2 & 4 & 1 & 0\end{array}\right]\) to upper triangular form?
+--- a
+<i>R</i><sub>2</sub> ← <i>R</i><sub>2</sub> − 2<i>R</i><sub>1</sub>, then <i>R</i><sub>3</sub> ← <i>R</i><sub>3</sub> − <i>R</i><sub>1</sub>, then <i>R</i><sub>3</sub> ← <i>R</i><sub>3</sub> − <i>R</i><sub>2</sub>
+--- b
+<i>R</i><sub>2</sub> ← <i>R</i><sub>2</sub> + 2<i>R</i><sub>1</sub>, then <i>R</i><sub>3</sub> ← <i>R</i><sub>3</sub> − <i>R</i><sub>1</sub>, then <i>R</i><sub>3</sub> ← <i>R</i><sub>3</sub> − <i>R</i><sub>2</sub>
+--- c
+<i>R</i><sub>2</sub> ← <i>R</i><sub>2</sub> + 2<i>R</i><sub>1</sub>, then <i>R</i><sub>3</sub> ← <i>R</i><sub>3</sub> − <i>R</i><sub>1</sub>, then <i>R</i><sub>3</sub> ← <i>R</i><sub>3</sub> − <i>R</i><sub>1</sub>
+--- d
+<i>R</i><sub>2</sub> ← <i>R</i><sub>2</sub> + 2<i>R</i><sub>1</sub>, then <i>R</i><sub>3</sub> ← <i>R</i><sub>3</sub> + <i>R</i><sub>1</sub>, then <i>R</i><sub>3</sub> ← <i>R</i><sub>3</sub> + <i>R</i><sub>2</sub>
+=== 3.2 & 3.3 #24 pg=12 key=c
+Apply <i>R</i><sub>2</sub> ← <i>R</i><sub>2</sub> − 2<i>R</i><sub>1</sub> to \(\left[\begin{array}{ccc|c}1 & 2 & 1 & 2\\ 2 & 3 & 1 & 5\\ 6 & 4 & 1 & 8\end{array}\right]\). What is the new row 2?
+--- a
+\(\begin{bmatrix}4 & 7 & 3 & 9\end{bmatrix}\)
+--- b
+\(\begin{bmatrix}0 & -1 & -1 & 5\end{bmatrix}\)
+--- c
+\(\begin{bmatrix}0 & -1 & -1 & 1\end{bmatrix}\)
+--- d
+\(\begin{bmatrix}0 & 1 & -1 & 1\end{bmatrix}\)
+=== 3.2 & 3.3 #25 pg=13 key=b
+Apply <i>R</i><sub>2</sub> ← <i>R</i><sub>2</sub> + 2<i>R</i><sub>1</sub> to \(\left[\begin{array}{cc|c}1 & -1 & 3\\ -2 & 5 & 1\end{array}\right]\).
+--- a
+\(\left[\begin{array}{cc|c}-3 & 9 & 5\\ -2 & 5 & 1\end{array}\right]\)
+--- b
+\(\left[\begin{array}{cc|c}1 & -1 & 3\\ 0 & 3 & 7\end{array}\right]\)
+--- c
+\(\left[\begin{array}{cc|c}1 & -1 & 3\\ 0 & 3 & 1\end{array}\right]\)
+--- d
+\(\left[\begin{array}{cc|c}1 & -1 & 3\\ -4 & 7 & -5\end{array}\right]\)
+=== 3.2 & 3.3 #26 pg=13 key=a
+In \(\left[\begin{array}{ccc|c}1 & 2 & 1 & 2\\ 2 & 3 & 1 & 5\\ 6 & 4 & 1 & 8\end{array}\right]\), which row operation uses the pivot 1 of row 1 to make the 2 below it zero?
+--- a
+<i>R</i><sub>2</sub> ← <i>R</i><sub>2</sub> − 2<i>R</i><sub>1</sub>
+--- b
+<i>R</i><sub>1</sub> ← <i>R</i><sub>1</sub> − 2<i>R</i><sub>2</sub>
+--- c
+<i>R</i><sub>2</sub> ← <i>R</i><sub>2</sub> − \(\tfrac{1}{2}\)<i>R</i><sub>1</sub>
+--- d
+<i>R</i><sub>2</sub> ← <i>R</i><sub>2</sub> + 2<i>R</i><sub>1</sub>
+=== 3.2 & 3.3 #30 pg=14 key=d
+Let <i>R</i><sub>1</sub> = \(\begin{bmatrix}1 & 1 & 1 & 4\end{bmatrix}\) and <i>R</i><sub>2</sub> = \(\begin{bmatrix}-1 & -1 & 1 & -2\end{bmatrix}\). What is the new <i>R</i><sub>2</sub> after <i>R</i><sub>2</sub> ← <i>R</i><sub>2</sub> + <i>R</i><sub>1</sub>?
+--- a
+\(\begin{bmatrix}0 & 0 & 2 & -2\end{bmatrix}\)
+--- b
+\(\begin{bmatrix}-2 & -2 & 0 & -6\end{bmatrix}\)
+--- c
+\(\begin{bmatrix}0 & 0 & 0 & 2\end{bmatrix}\)
+--- d
+\(\left[\begin{array}{ccc|c}0 & 0 & 2 & 2\end{array}\right]\)
+=== 3.2 & 3.3 #31 pg=14 key=a
+Solve the system by elimination:<br>2<i>x</i> + <i>y</i> = 5<br>4<i>x</i> + 3<i>y</i> = 13
+--- a
+<i>x</i> = 1, <i>y</i> = 3
+--- b
+<i>x</i> = 2, <i>y</i> = 1
+--- c
+<i>x</i> = −4, <i>y</i> = 13
+--- d
+<i>x</i> = 3, <i>y</i> = −1
+=== 3.2 & 3.3 #32 pg=14 key=c
+How many solutions does this system have?<br><i>x</i> + 2<i>y</i> = 3<br>2<i>x</i> + 4<i>y</i> = 7
+--- a
+Exactly one: <i>x</i> = 1, <i>y</i> = 1
+--- b
+Infinitely many: elimination gives 0 = 0
+--- c
+None: elimination gives 0 = 1
+--- d
+Exactly one: <i>x</i> = 3, <i>y</i> = 0
+=== 3.2 & 3.3 #34 pg=14 key=b
+During elimination, the row \(\begin{bmatrix}0 & -3 & 0 & -6\end{bmatrix}\) is multiplied by −\(\tfrac{1}{3}\) to give \(\begin{bmatrix}0 & 1 & 0 & 2\end{bmatrix}\). Which statement is correct?
+--- a
+Multiplying a row by 0 would be allowed too, since it only drops an equation
+--- b
+The solutions do not change, since a nonzero scaling can be undone
+--- c
+The value of <i>x</i><sub>2</sub> found later must be multiplied by −3
+--- d
+The solutions change, but the positions of the pivots stay the same
+=== 3.2 & 3.3 #35 pg=15 key=b
+Elimination produces the row \(\begin{bmatrix}0 & 0 & 0 & 5\end{bmatrix}\). What does it tell you?
+--- a
+It is redundant and can simply be deleted
+--- b
+It reads 0 = 5, so the system has no solution
+--- c
+It has no pivot, so there are infinitely many solutions
+--- d
+It reads <i>x</i><sub>3</sub> = 5 so back substitution can start
+=== 3.2 & 3.3 #36 pg=15 key=d
+Which statement describes the solutions of this system?<br><i>x</i><sub>1</sub> + <i>x</i><sub>2</sub> + <i>x</i><sub>3</sub> = 1<br><i>x</i><sub>1</sub> + 2<i>x</i><sub>2</sub> + 3<i>x</i><sub>3</sub> = 2<br><i>x</i><sub>1</sub> + 3<i>x</i><sub>2</sub> + <i>kx</i><sub>3</sub> = 4
+--- a
+No solution if <i>k</i> = 5; infinitely many otherwise
+--- b
+No solution if <i>k</i> = 1; exactly one otherwise
+--- c
+Infinitely many if <i>k</i> = 5; exactly one otherwise
+--- d
+No solution if <i>k</i> = 5; exactly one otherwise
+=== 3.2 & 3.3 #38 pg=15 key=b
+For which value of <i>h</i> does this system have infinitely many solutions?<br><i>x</i> + <i>y</i> = 2<br>3<i>x</i> + 3<i>y</i> = <i>h</i>
+--- a
+<i>h</i> = 2
+--- b
+<i>h</i> = 6
+--- c
+Every value of <i>h</i>
+--- d
+<i>h</i> = 3
+=== 3.2 & 3.3 #40 pg=16 key=d
+Elimination on the system<br><i>x</i><sub>1</sub> + 2<i>x</i><sub>2</sub> + 2<i>x</i><sub>3</sub> = 2<br>2<i>x</i><sub>1</sub> + 4<i>x</i><sub>2</sub> + 6<i>x</i><sub>3</sub> = 8<br>3<i>x</i><sub>1</sub> + 6<i>x</i><sub>2</sub> + 8<i>x</i><sub>3</sub> = 10<br>turns both the second and the third row into \(\left[\begin{array}{ccc|c}0 & 0 & 2 & 4\end{array}\right]\). Then <i>R</i><sub>3</sub> ← <i>R</i><sub>3</sub> − <i>R</i><sub>2</sub> gives the row \(\begin{bmatrix}0 & 0 & 0 & 0\end{bmatrix}\). What does this row tell you?
+--- a
+It reads 0 = 0 so the system has no solution
+--- b
+It reads 0 = 0, so all three variables are free
+--- c
+It forces <i>x</i><sub>3</sub> = 0 so the system has exactly one solution
+--- d
+It reads 0 = 0, so it adds no information
+=== 3.2 & 3.3 #41 pg=16 key=b
+What is the right first step for eliminating this system?
+\[\left[\begin{array}{ccc|c}0 & 2 & 1 & 4\\ 1 & 1 & 1 & 6\\ 2 & 1 & 3 & 13\end{array}\right]\]
+--- a
+Stop: a zero first pivot means there is no solution
+--- b
+Swap <i>R</i><sub>1</sub> and <i>R</i><sub>2</sub>, so that the first pivot is nonzero
+--- c
+Set <i>x</i><sub>1</sub> = 0 since it is missing from the first equation
+--- d
+Apply <i>R</i><sub>2</sub> ← <i>R</i><sub>2</sub> − <i>R</i><sub>1</sub> to clear the first column
+=== 3.2 & 3.3 #42 pg=16 key=d
+How many solutions does this system of three equations in two unknowns have?<br><i>x</i> + <i>y</i> = 2<br><i>x</i> − <i>y</i> = 0<br>2<i>x</i> + 3<i>y</i> = 6
+--- a
+Exactly one: <i>x</i> = 0, <i>y</i> = 2
+--- b
+Exactly one: <i>x</i> = 1, <i>y</i> = 1
+--- c
+Infinitely many solutions
+--- d
+No solution
+=== 3.2 & 3.3 #43 pg=16 key=d
+Solve the system<br>3<i>y</i> = 6<br>2<i>x</i> + <i>y</i> = 8
+--- a
+<i>x</i> = 0, <i>y</i> = 2
+--- b
+<i>x</i> = 4, <i>y</i> = 2
+--- c
+<i>x</i> = 2, <i>y</i> = 3
+--- d
+<i>x</i> = 3, <i>y</i> = 2
+=== 3.2 & 3.3 #44 pg=17 key=a
+Classify the solutions of the system<br><i>x</i><sub>1</sub> − <i>x</i><sub>2</sub> + 2<i>x</i><sub>3</sub> = 1<br>2<i>x</i><sub>1</sub> − 2<i>x</i><sub>2</sub> + 5<i>x</i><sub>3</sub> = 4<br>−<i>x</i><sub>1</sub> + <i>x</i><sub>2</sub> + <i>x</i><sub>3</sub> = 2
+--- a
+No solution: the last row becomes 0 = −3
+--- b
+Exactly one: three equations fix three unknowns
+--- c
+Infinitely many: the last row becomes 0 = 0
+--- d
+Infinitely many: <i>x</i><sub>2</sub> has no pivot, so it is free
+=== 3.2 & 3.3 #45 pg=17 key=d
+For which value of <i>k</i> does this system have infinitely many solutions?<br><i>x</i> + 2<i>y</i> = 3<br>2<i>x</i> + <i>ky</i> = 6
+--- a
+<i>k</i> = 2
+--- b
+<i>k</i> = 6
+--- c
+<i>k</i> = 0
+--- d
+<i>k</i> = 4
+=== 3.2 & 3.3 #46 pg=17 key=a
+For which value of <i>k</i> does this system have no solution?<br><i>x</i> + 2<i>y</i> = 3<br>2<i>x</i> + <i>ky</i> = 5
+--- a
+<i>k</i> = 4
+--- b
+<i>k</i> = −4
+--- c
+<i>k</i> = 5
+--- d
+<i>k</i> = 2
+=== 3.2 & 3.3 #49 pg=18 key=b
+For which values of <i>k</i> does this system have exactly one solution?<br><i>x</i> + 3<i>y</i> = 1<br>2<i>x</i> + <i>ky</i> = 2
+--- a
+Every <i>k</i> ≠ 3
+--- b
+Every <i>k</i> ≠ 6
+--- c
+Only <i>k</i> = 6
+--- d
+Every <i>k</i> ≠ −6
+=== 3.2 & 3.3 #50 pg=18 key=d
+Which list gives the steps for solving a linear system by Gaussian elimination, in the correct order?
+--- a
+Write the augmented matrix, back substitute, then reduce it to upper triangular form with row operations
+--- b
+Back substitute, write the augmented matrix, then reduce it to upper triangular form with row operations
+--- c
+Reduce the coefficient matrix with row operations, then back substitute using the original right-hand side
+--- d
+Write the augmented matrix, reduce it to upper triangular form with row operations, then back substitute
+=== 3.2 & 3.3 #51 pg=18 key=b
+For ŷ = <i>w</i><sub>0</sub> + <i>w</i><sub>1</sub><i>x</i> to pass through (1, 4) and (3, 10), the parameters must satisfy<br><i>w</i><sub>0</sub> + <i>w</i><sub>1</sub> = 4<br><i>w</i><sub>0</sub> + 3<i>w</i><sub>1</sub> = 10<br>Solve for <i>w</i><sub>0</sub> and <i>w</i><sub>1</sub>.
+--- a
+<i>w</i><sub>0</sub> = 2, <i>w</i><sub>1</sub> = 2
+--- b
+<i>w</i><sub>0</sub> = 1, <i>w</i><sub>1</sub> = 3
+--- c
+<i>w</i><sub>0</sub> = −2, <i>w</i><sub>1</sub> = 6
+--- d
+<i>w</i><sub>0</sub> = 3, <i>w</i><sub>1</sub> = 1
+=== 3.2 & 3.3 #52 pg=18 key=a
+For which value of <i>k</i> does this system have no solution?<br><i>x</i> + <i>ky</i> = 1<br><i>kx</i> + <i>y</i> = 1
+--- a
+<i>k</i> = −1
+--- b
+<i>k</i> = 1
+--- c
+<i>k</i> = 0
+--- d
+<i>k</i> = 1 or <i>k</i> = −1
+=== 3.2 & 3.3 #53 pg=19 key=c
+Solve the system<br>2<i>x</i><sub>2</sub> + <i>x</i><sub>3</sub> = 4<br><i>x</i><sub>1</sub> + <i>x</i><sub>2</sub> + <i>x</i><sub>3</sub> = 6<br>2<i>x</i><sub>1</sub> + <i>x</i><sub>2</sub> + 3<i>x</i><sub>3</sub> = 13
+--- a
+(<i>x</i><sub>1</sub>, <i>x</i><sub>2</sub>, <i>x</i><sub>3</sub>) = (1, 3, 2)
+--- b
+(<i>x</i><sub>1</sub>, <i>x</i><sub>2</sub>, <i>x</i><sub>3</sub>) = (4, 2, 0)
+--- c
+(<i>x</i><sub>1</sub>, <i>x</i><sub>2</sub>, <i>x</i><sub>3</sub>) = (3, 1, 2)
+--- d
+(<i>x</i><sub>1</sub>, <i>x</i><sub>2</sub>, <i>x</i><sub>3</sub>) = (2, 0, 4)
+=== 3.2 & 3.3 #54 pg=19 key=b
+Which vector (<i>x</i><sub>1</sub>, <i>x</i><sub>2</sub>, <i>x</i><sub>3</sub>) is a solution of the system below?<br><i>x</i><sub>1</sub> + 2<i>x</i><sub>2</sub> + 2<i>x</i><sub>3</sub> = 2<br>2<i>x</i><sub>1</sub> + 4<i>x</i><sub>2</sub> + 6<i>x</i><sub>3</sub> = 8<br>3<i>x</i><sub>1</sub> + 6<i>x</i><sub>2</sub> + 8<i>x</i><sub>3</sub> = 10
+--- a
+(4, −1, 0)
+--- b
+(0, −1, 2)
+--- c
+(0, 1, 0)
+--- d
+(2, 0, 0)
+=== 3.2 & 3.3 #55 pg=19 key=d
+After elimination, a system in <i>x</i><sub>1</sub>, <i>x</i><sub>2</sub>, <i>x</i><sub>3</sub> becomes \(\left[\begin{array}{ccc|c}1 & 2 & 2 & 2\\ 0 & 0 & 1 & 2\\ 0 & 0 & 0 & 0\end{array}\right]\). Which variable is free?
+--- a
+No variable is free; the solution is unique
+--- b
+<i>x</i><sub>3</sub>, because it is the last variable
+--- c
+<i>x</i><sub>1</sub>, because it has the first pivot
+--- d
+<i>x</i><sub>2</sub>, because its column has no pivot

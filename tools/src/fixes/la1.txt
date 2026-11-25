@@ -1,0 +1,40 @@
+=== 1.2 #1 pg=5 key=a
+Which formula gives cos <i>θ</i>, where <i>θ</i> is the angle between nonzero vectors <b>u</b> and <b>v</b>?
+--- a
+\(\dfrac{\mathbf{u}^{\mathsf T}\mathbf{v}}{\lVert\mathbf{u}\rVert\,\lVert\mathbf{v}\rVert}\)
+--- b
+\(\dfrac{\mathbf{u}^{\mathsf T}\mathbf{v}}{\lVert\mathbf{u}\rVert + \lVert\mathbf{v}\rVert}\)
+--- c
+\(\dfrac{\lVert\mathbf{u}\rVert\,\lVert\mathbf{v}\rVert}{\mathbf{u}^{\mathsf T}\mathbf{v}}\)
+--- d
+\(\dfrac{\mathbf{u}^{\mathsf T}\mathbf{v}}{\lVert\mathbf{u}\rVert^{2}}\)
+=== 1.2 #5 pg=5 key=a
+Which statement holds for <i>all</i> vectors <b>u</b> and <b>v</b> in ℝ<sup><i>n</i></sup>?
+--- a
+<b>u</b> ⋅ <b>v</b> = <b>v</b> ⋅ <b>u</b>
+--- b
+<b>u</b> ⋅ <b>v</b> ≥ 0
+--- c
+<b>u</b> ⋅ <b>v</b> = 0 only if <b>u</b> = 0 or <b>v</b> = 0
+--- d
+<b>u</b> ⋅ <b>v</b> = (<i>u</i><sub>1</sub> + ··· + <i>u</i><sub><i>n</i></sub>)(<i>v</i><sub>1</sub> + ··· + <i>v</i><sub><i>n</i></sub>)
+=== 1.2 #6 pg=6 key=b
+For \(\mathbf{u} = \begin{bmatrix}-1\\4\\2\end{bmatrix}\) and \(\mathbf{v} = \begin{bmatrix}3\\1\\-2\end{bmatrix}\), what is <b>u</b><sup>T</sup><b>v</b>?
+--- a
+3
+--- b
+−3
+--- c
+11
+--- d
+\(\begin{bmatrix}-3 & 4 & -4\end{bmatrix}\)
+=== 1.2 #12 pg=7 key=a
+Why does the rule for scaling a norm read ‖<i>c</i><b>u</b>‖ = |<i>c</i>|‖<b>u</b>‖, with |<i>c</i>| rather than <i>c</i>?
+--- a
+Because ‖<i>c</i><b>u</b>‖ = \(\sqrt{c^{2}\,\mathbf{u}\cdot\mathbf{u}}\) and \(\sqrt{c^{2}}\) = |<i>c</i>|
+--- b
+Because the entries of <i>c</i><b>u</b> are always positive
+--- c
+Because ‖<i>c</i><b>u</b>‖ = \(\sqrt{c\,\mathbf{u}\cdot\mathbf{u}}\) and \(\sqrt{c}\) = |<i>c</i>|
+--- d
+Because scaling by a negative <i>c</i> keeps the direction of <b>u</b>

@@ -1,0 +1,184 @@
+=== 2.1 #1 t=mcq d=easy key=a
+Let <b>A</b> = \(\begin{bmatrix}2 & 0 & -1\\ 5 & 3 & 4\end{bmatrix}\). What is the entry <i>a</i><sub>13</sub>?
+--- a
+−1
+--- b
+5
+--- c
+4
+--- d
+0
+--- e
+<i>a</i><sub>13</sub> is in row 1, column 3: −1. (5 is <i>a</i><sub>21</sub>, in row 2, column 1.)
+=== 2.1 #2 t=mcq d=easy key=c
+<b>A</b> is a 2 × 3 matrix. What is the size of <b>A</b><sup>T</sup>?
+--- a
+2 × 3
+--- b
+2 × 2
+--- c
+3 × 2
+--- d
+3 × 3
+--- e
+Transposing turns rows into columns, so an <i>m</i> × <i>n</i> matrix becomes <i>n</i> × <i>m</i>.
+=== 2.1 #3 t=mcq d=medium key=b
+Let <b>A</b> = \(\begin{bmatrix}1 & 2\\ 0 & -1\end{bmatrix}\) and <b>B</b> = \(\begin{bmatrix}2 & 1\\ 4 & -3\end{bmatrix}\). What is 3<b>A</b> − <b>B</b>?
+--- a
+\(\begin{bmatrix}-1 & 1\\ -4 & 2\end{bmatrix}\)
+--- b
+\(\begin{bmatrix}1 & 5\\ -4 & 0\end{bmatrix}\)
+--- c
+\(\begin{bmatrix}1 & 5\\ 4 & -6\end{bmatrix}\)
+--- d
+\(\begin{bmatrix}5 & 7\\ 4 & -6\end{bmatrix}\)
+--- e
+3<b>A</b> = \(\begin{bmatrix}3 & 6\\ 0 & -3\end{bmatrix}\); subtracting <b>B</b> entry by entry gives \(\begin{bmatrix}1 & 5\\ -4 & 0\end{bmatrix}\). Checked with NumPy.
+=== 2.1 #4 t=mcq d=medium key=d
+What is the transpose of \(\begin{bmatrix}1 & 2 & 3\\ 4 & 5 & 6\end{bmatrix}\)?
+--- a
+\(\begin{bmatrix}3 & 2 & 1\\ 6 & 5 & 4\end{bmatrix}\)
+--- b
+\(\begin{bmatrix}4 & 5 & 6\\ 1 & 2 & 3\end{bmatrix}\)
+--- c
+\(\begin{bmatrix}1 & 2\\ 3 & 4\\ 5 & 6\end{bmatrix}\)
+--- d
+\(\begin{bmatrix}1 & 4\\ 2 & 5\\ 3 & 6\end{bmatrix}\)
+--- e
+Row 1, (1, 2, 3), becomes column 1, and row 2 becomes column 2. Option c keeps the reading order but is not the transpose. Checked with NumPy.
+=== 2.1 #5 t=mcq d=medium key=a
+Which matrix is symmetric?
+--- a
+\(\begin{bmatrix}1 & 7 & 0\\ 7 & 2 & -3\\ 0 & -3 & 5\end{bmatrix}\)
+--- b
+\(\begin{bmatrix}1 & 7 & 0\\ -7 & 2 & 3\\ 0 & -3 & 5\end{bmatrix}\)
+--- c
+\(\begin{bmatrix}1 & 7 & 0\\ 7 & 2 & -3\end{bmatrix}\)
+--- d
+\(\begin{bmatrix}1 & 7 & 0\\ 0 & 2 & 7\\ 7 & 0 & 5\end{bmatrix}\)
+--- e
+Symmetric means <b>A</b><sup>T</sup> = <b>A</b>: <i>a</i><sub><i>ij</i></sub> = <i>a</i><sub><i>ji</i></sub> for every pair. Option a mirrors across the diagonal; b has 7 and −7; c is not square; d has 0 and 7 in mirrored places.
+=== 2.1 #6 t=mcq d=hard key=c
+How many entries of a 5 × 5 upper triangular matrix are allowed to be nonzero?
+--- a
+5
+--- b
+10
+--- c
+15
+--- d
+25
+--- e
+Only the entries on or above the diagonal may be nonzero: 5 + 4 + 3 + 2 + 1 = 15. The other 10, below the diagonal, must be 0.
+=== 2.1 #7 t=tf d=easy key=a
+For every matrix <b>A</b>, (<b>A</b><sup>T</sup>)<sup>T</sup> = <b>A</b>.
+--- e
+True. Swapping rows and columns twice gives back the original matrix.
+=== 2.1 #8 t=tf d=medium key=b
+Every symmetric matrix is diagonal.
+--- e
+False. \(\begin{bmatrix}1 & 2\\ 2 & 1\end{bmatrix}\) is symmetric but has nonzero entries off the diagonal. (Every diagonal matrix is symmetric, though.)
+=== 2.1 #9 t=short d=medium
+Let <b>A</b> = \(\begin{bmatrix}1 & -2\\ 3 & 0\end{bmatrix}\). Compute <b>A</b> + <b>A</b><sup>T</sup>.
+--- ans
+\(\begin{bmatrix}2 & 1\\ 1 & 0\end{bmatrix}\)
+--- e
+<b>A</b><sup>T</sup> = \(\begin{bmatrix}1 & 3\\ -2 & 0\end{bmatrix}\), so the sum is \(\begin{bmatrix}2 & 1\\ 1 & 0\end{bmatrix}\). It is symmetric, as <b>A</b> + <b>A</b><sup>T</sup> always is. Checked with NumPy.
+=== 2.1 #10 t=short d=hard
+A 3 × 4 matrix has entries <i>a</i><sub><i>ij</i></sub> = <i>i</i> + <i>j</i>. What is <i>a</i><sub>34</sub>, and what is the sum of the entries in row 1?
+--- ans
+<i>a</i><sub>34</sub> = 7; row 1 adds up to 14
+--- e
+<i>a</i><sub>34</sub> = 3 + 4 = 7. Row 1 is (2, 3, 4, 5), whose sum is 14. Checked with NumPy.
+=== 2.2 #1 t=mcq d=easy key=c
+Let <b>A</b> = \(\begin{bmatrix}1 & 2\\ 3 & -1\end{bmatrix}\) and <b>x</b> = (2, 1). What is <b>A</b><b>x</b>?
+--- a
+(5, 4)
+--- b
+(2, 5)
+--- c
+(4, 5)
+--- d
+(8, 1)
+--- e
+<b>A</b><b>x</b> = 2(1, 3) + 1(2, −1) = (4, 5): row by row, 2 + 2 = 4 and 6 − 1 = 5. Checked with NumPy.
+=== 2.2 #2 t=mcq d=medium key=b
+Let <b>A</b> = \(\begin{bmatrix}1 & 0\\ 2 & 1\end{bmatrix}\) and <b>B</b> = \(\begin{bmatrix}3 & 1\\ 0 & 2\end{bmatrix}\). What is <b>A</b><b>B</b>?
+--- a
+\(\begin{bmatrix}3 & 0\\ 6 & 2\end{bmatrix}\)
+--- b
+\(\begin{bmatrix}3 & 1\\ 6 & 4\end{bmatrix}\)
+--- c
+\(\begin{bmatrix}5 & 1\\ 4 & 2\end{bmatrix}\)
+--- d
+\(\begin{bmatrix}3 & 1\\ 6 & 2\end{bmatrix}\)
+--- e
+Row 1 of <b>A</b> times <b>B</b> is (3, 1). Row 2, (2, 1), gives (6 + 0, 2 + 2) = (6, 4). Option c is <b>B</b><b>A</b>. Checked with NumPy.
+=== 2.2 #3 t=mcq d=medium key=a
+<b>A</b> is 3 × 2 and <b>B</b> is 2 × 4. Which statement is correct?
+--- a
+<b>A</b><b>B</b> is 3 × 4, and <b>B</b><b>A</b> is not defined
+--- b
+<b>A</b><b>B</b> is 2 × 2, and <b>B</b><b>A</b> is 4 × 3
+--- c
+<b>A</b><b>B</b> is not defined, and <b>B</b><b>A</b> is 2 × 2
+--- d
+Both products are defined and are 3 × 4
+--- e
+(3 × 2)(2 × 4): the inner sizes match, giving 3 × 4. For <b>B</b><b>A</b>, (2 × 4)(3 × 2) has inner sizes 4 and 3, which do not match.
+=== 2.2 #4 t=mcq d=medium key=d
+What is the inverse of \(\begin{bmatrix}5 & 3\\ 3 & 2\end{bmatrix}\)?
+--- a
+\(\begin{bmatrix}2 & 3\\ 3 & 5\end{bmatrix}\)
+--- b
+\(\begin{bmatrix}-2 & 3\\ 3 & -5\end{bmatrix}\)
+--- c
+\(\tfrac{1}{19}\begin{bmatrix}2 & -3\\ -3 & 5\end{bmatrix}\)
+--- d
+\(\begin{bmatrix}2 & -3\\ -3 & 5\end{bmatrix}\)
+--- e
+<i>ad</i> − <i>bc</i> = 10 − 9 = 1. Swap the diagonal entries, negate the others, and divide by 1. Check: \(\begin{bmatrix}5 & 3\\ 3 & 2\end{bmatrix}\begin{bmatrix}2 & -3\\ -3 & 5\end{bmatrix}\) = <b>I</b>. Checked with NumPy.
+=== 2.2 #5 t=mcq d=hard key=b
+Let <b>A</b> = \(\begin{bmatrix}1 & 1\\ 1 & 2\end{bmatrix}\) and <b>b</b> = (3, 5). Use <b>A</b><sup>−1</sup> to solve <b>A</b><b>x</b> = <b>b</b>.
+--- a
+<b>x</b> = (2, 1)
+--- b
+<b>x</b> = (1, 2)
+--- c
+<b>x</b> = (8, 13)
+--- d
+<b>x</b> = (−1, 2)
+--- e
+<i>ad</i> − <i>bc</i> = 1, so <b>A</b><sup>−1</sup> = \(\begin{bmatrix}2 & -1\\ -1 & 1\end{bmatrix}\) and <b>x</b> = <b>A</b><sup>−1</sup><b>b</b> = (6 − 5, −3 + 5) = (1, 2). Check: (1 + 2, 1 + 4) = (3, 5). Checked with NumPy.
+=== 2.2 #6 t=mcq d=medium key=c
+<b>A</b> has columns <b>a</b><sub>1</sub> = (1, 1, 0) and <b>a</b><sub>2</sub> = (0, 2, 1). What is <b>A</b><b>x</b> for <b>x</b> = (3, −1)?
+--- a
+(3, 5, 1)
+--- b
+(3, −1, 0)
+--- c
+(3, 1, −1)
+--- d
+(2, 4, −1)
+--- e
+<b>A</b><b>x</b> = 3<b>a</b><sub>1</sub> − <b>a</b><sub>2</sub> = (3, 3, 0) − (0, 2, 1) = (3, 1, −1). Checked with NumPy.
+=== 2.2 #7 t=tf d=medium key=b
+For all 2 × 2 matrices <b>A</b> and <b>B</b>, <b>A</b><b>B</b> = <b>B</b><b>A</b>.
+--- e
+False. Matrix multiplication is not commutative in general. For <b>A</b> = \(\begin{bmatrix}1 & 0\\ 2 & 1\end{bmatrix}\) and <b>B</b> = \(\begin{bmatrix}3 & 1\\ 0 & 2\end{bmatrix}\), <b>A</b><b>B</b> has rows (3, 1), (6, 4) but <b>B</b><b>A</b> has rows (5, 1), (4, 2).
+=== 2.2 #8 t=tf d=easy key=a
+If the product <b>A</b><b>B</b> is defined, then <b>A</b> has as many columns as <b>B</b> has rows.
+--- e
+True. Each entry of <b>A</b><b>B</b> is a row of <b>A</b> dotted with a column of <b>B</b>, so those must have the same length.
+=== 2.2 #9 t=short d=medium
+Compute <i>ad</i> − <i>bc</i> for \(\begin{bmatrix}6 & 4\\ 3 & 2\end{bmatrix}\). Is the matrix invertible?
+--- ans
+<i>ad</i> − <i>bc</i> = 0, so it is not invertible
+--- e
+6·2 − 4·3 = 12 − 12 = 0. Row 1 is twice row 2, and the 2 × 2 inverse formula would divide by 0. Checked with NumPy.
+=== 2.2 #10 t=short d=hard
+Let <b>u</b> = (1, −1, 2) and <b>v</b> = (3, 1). Compute <b>u</b><b>v</b><sup>T</sup>.
+--- ans
+\(\begin{bmatrix}3 & 1\\ -3 & -1\\ 6 & 2\end{bmatrix}\)
+--- e
+<b>u</b><b>v</b><sup>T</sup> is (3 × 1)(1 × 2) = 3 × 2, and its (<i>i</i>, <i>j</i>) entry is <i>u</i><sub><i>i</i></sub><i>v</i><sub><i>j</i></sub>: each row is a multiple of (3, 1). Checked with NumPy.

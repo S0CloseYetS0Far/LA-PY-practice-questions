@@ -1,0 +1,184 @@
+=== 1.1 #1 t=mcq d=easy key=a
+Let <b>u</b> = (1, −2, 3) and <b>v</b> = (4, 0, −1). What is <b>u</b> + 2<b>v</b>?
+--- a
+(9, −2, 1)
+--- b
+(5, −2, 2)
+--- c
+(9, −4, 1)
+--- d
+(6, −2, 5)
+--- e
+2<b>v</b> = (8, 0, −2), and adding <b>u</b> entry by entry gives (1 + 8, −2 + 0, 3 − 2) = (9, −2, 1). Checked with NumPy.
+=== 1.1 #2 t=mcq d=medium key=a
+Which coefficients satisfy <i>c</i>(1, 2) + <i>d</i>(3, 1) = (7, 4)?
+--- a
+<i>c</i> = 1, <i>d</i> = 2
+--- b
+<i>c</i> = 2, <i>d</i> = 1
+--- c
+<i>c</i> = 4, <i>d</i> = 1
+--- d
+<i>c</i> = 1, <i>d</i> = 1
+--- e
+The entries give <i>c</i> + 3<i>d</i> = 7 and 2<i>c</i> + <i>d</i> = 4. The second gives <i>d</i> = 4 − 2<i>c</i>; substituting, <i>c</i> + 12 − 6<i>c</i> = 7, so <i>c</i> = 1 and <i>d</i> = 2. Check: (1, 2) + (6, 2) = (7, 4). Checked with NumPy.
+=== 1.1 #3 t=mcq d=medium key=d
+Let <b>u</b> = (1, 0, 1) and <b>v</b> = (0, 1, 0). Which vector is <b>not</b> in the span of <b>u</b> and <b>v</b>?
+--- a
+(2, 5, 2)
+--- b
+(0, 3, 0)
+--- c
+(−1, 4, −1)
+--- d
+(1, 1, 2)
+--- e
+<i>c</i><b>u</b> + <i>d</i><b>v</b> = (<i>c</i>, <i>d</i>, <i>c</i>), so the first and third entries must be equal. (1, 1, 2) breaks this; the others are 2<b>u</b> + 5<b>v</b>, 3<b>v</b> and −<b>u</b> + 4<b>v</b>. Checked with NumPy.
+=== 1.1 #4 t=mcq d=easy key=b
+In ℝ<sup>3</sup>, what is 4<b>e</b><sub>1</sub> − <b>e</b><sub>3</sub>?
+--- a
+(4, −1, 0)
+--- b
+(4, 0, −1)
+--- c
+(3, 0, 0)
+--- d
+(4, 0, 1)
+--- e
+<b>e</b><sub>1</sub> = (1, 0, 0) and <b>e</b><sub>3</sub> = (0, 0, 1), so 4<b>e</b><sub>1</sub> − <b>e</b><sub>3</sub> = (4, 0, 0) − (0, 0, 1) = (4, 0, −1).
+=== 1.1 #5 t=mcq d=hard key=c
+Let <b>u</b> = (2, 1) and <b>v</b> = (4, 2). Which vector is in their span?
+--- a
+(1, 2)
+--- b
+(3, 1)
+--- c
+(6, 3)
+--- d
+(0, 1)
+--- e
+<b>v</b> = 2<b>u</b>, so every combination is a multiple of <b>u</b>, and the span is the line through (2, 1). Only (6, 3) = 3<b>u</b> is on it. Checked with NumPy.
+=== 1.1 #6 t=mcq d=medium key=a
+Find the vector <b>x</b> with 3<b>x</b> + <b>u</b> = <b>v</b>, where <b>u</b> = (1, −1, 2) and <b>v</b> = (7, 5, −4).
+--- a
+(2, 2, −2)
+--- b
+(8, 4, −2)
+--- c
+(6, 6, −6)
+--- d
+(8/3, 4/3, −2/3)
+--- e
+3<b>x</b> = <b>v</b> − <b>u</b> = (6, 6, −6), so <b>x</b> = (2, 2, −2). Check: (6, 6, −6) + (1, −1, 2) = (7, 5, −4). Option c forgets to divide by 3.
+=== 1.1 #7 t=tf d=easy key=a
+The zero vector is in the span of any set of vectors.
+--- e
+True. Choosing every coefficient equal to 0 gives the zero vector.
+=== 1.1 #8 t=tf d=medium key=b
+In ℝ<sup>3</sup>, the span of <b>e</b><sub>1</sub> and <b>e</b><sub>2</sub> is all of ℝ<sup>3</sup>.
+--- e
+False. <i>c</i><b>e</b><sub>1</sub> + <i>d</i><b>e</b><sub>2</sub> = (<i>c</i>, <i>d</i>, 0) always has third entry 0, so the span is the <i>xy</i>-plane. (0, 0, 1) is not in it.
+=== 1.1 #9 t=short d=medium
+Find α and β such that α(1, 1, 0) + β(0, 1, 1) = (2, 5, 3).
+--- ans
+α = 2, β = 3
+--- e
+The combination is (α, α + β, β), so α = 2 and β = 3, and the middle entry checks: 2 + 3 = 5. Checked with NumPy.
+=== 1.1 #10 t=short d=easy
+Compute 2<b>u</b> − 3<b>v</b> for <b>u</b> = (1, 4, −2) and <b>v</b> = (2, 1, 0).
+--- ans
+(−4, 5, −4)
+--- e
+2<b>u</b> = (2, 8, −4) and 3<b>v</b> = (6, 3, 0), so the difference is (2 − 6, 8 − 3, −4 − 0) = (−4, 5, −4). Checked with NumPy.
+=== 1.2 #1 t=mcq d=easy key=c
+For <b>u</b> = (2, −1, 3) and <b>v</b> = (1, 4, 2), what is <b>u</b><sup>T</sup><b>v</b>?
+--- a
+−4
+--- b
+12
+--- c
+4
+--- d
+(2, −4, 6)
+--- e
+2·1 + (−1)·4 + 3·2 = 2 − 4 + 6 = 4. The dot product is a number, not a vector. Checked with NumPy.
+=== 1.2 #2 t=mcq d=easy key=b
+What is ‖<b>u</b>‖ for <b>u</b> = (2, 3, 6)?
+--- a
+11
+--- b
+7
+--- c
+49
+--- d
+\(\sqrt{11}\)
+--- e
+\(\sqrt{4 + 9 + 36} = \sqrt{49}\) = 7. Checked with NumPy.
+=== 1.2 #3 t=mcq d=medium key=d
+What is the unit vector in the direction of <b>x</b> = (0, −5, 12)?
+--- a
+(0, −5/17, 12/17)
+--- b
+(0, −5/7, 12/7)
+--- c
+(0, 5/13, 12/13)
+--- d
+(0, −5/13, 12/13)
+--- e
+‖<b>x</b>‖ = \(\sqrt{25 + 144}\) = 13, so <b>x</b>/‖<b>x</b>‖ = (0, −5/13, 12/13). Dividing by a positive number keeps the signs. Checked with NumPy.
+=== 1.2 #4 t=mcq d=medium key=b
+What is the angle between <b>u</b> = (3, 0) and <b>v</b> = (2, 2)?
+--- a
+30°
+--- b
+45°
+--- c
+60°
+--- d
+90°
+--- e
+<b>u</b><sup>T</sup><b>v</b> = 6, ‖<b>u</b>‖ = 3 and ‖<b>v</b>‖ = 2\(\sqrt{2}\), so cos θ = 6/(6\(\sqrt{2}\)) = 1/\(\sqrt{2}\) and θ = 45°. Checked with NumPy.
+=== 1.2 #5 t=mcq d=medium key=a
+Which pair of vectors is orthogonal?
+--- a
+(2, −1, 1) and (1, 3, 1)
+--- b
+(1, 2, 3) and (3, 2, 1)
+--- c
+(1, 1, 0) and (1, 0, 1)
+--- d
+(2, 0, 1) and (1, 1, 1)
+--- e
+Orthogonal means the dot product is 0: 2 − 3 + 1 = 0. The other pairs give 10, 1 and 3. Checked with NumPy.
+=== 1.2 #6 t=mcq d=hard key=a
+What is the cosine similarity of (1, 2, 2) and (2, 1, −2)?
+--- a
+0
+--- b
+1
+--- c
+−1/9
+--- d
+4/9
+--- e
+The dot product is 2 + 2 − 4 = 0, so the cosine is 0 whatever the lengths are: the vectors are orthogonal. Checked with NumPy.
+=== 1.2 #7 t=tf d=medium key=b
+If ‖<b>u</b>‖ = ‖<b>v</b>‖, then <b>u</b> = <b>v</b>.
+--- e
+False. Equal lengths say nothing about direction: (1, 0) and (0, 1) both have length 1.
+=== 1.2 #8 t=tf d=easy key=a
+For every vector <b>u</b>, <b>u</b><sup>T</sup><b>u</b> = ‖<b>u</b>‖<sup>2</sup>.
+--- e
+True. <b>u</b><sup>T</sup><b>u</b> = <i>u</i><sub>1</sub><sup>2</sup> + ⋯ + <i>u</i><sub><i>n</i></sub><sup>2</sup>, which is the norm squared.
+=== 1.2 #9 t=short d=easy
+What is the distance between <b>u</b> = (1, 2, 3) and <b>v</b> = (4, 6, 3)?
+--- ans
+5
+--- e
+<b>v</b> − <b>u</b> = (3, 4, 0), and \(\sqrt{9 + 16 + 0}\) = 5. Checked with NumPy.
+=== 1.2 #10 t=short d=medium
+A model predicts <i>ŷ</i> = <b>w</b><sup>T</sup><b>x</b> + <i>b</i> with <b>w</b> = (0.5, −2, 3) and <i>b</i> = 1. What does it predict for <b>x</b> = (4, 1, 2)?
+--- ans
+7
+--- e
+<b>w</b><sup>T</sup><b>x</b> = 0.5·4 − 2·1 + 3·2 = 2 − 2 + 6 = 6, and adding <i>b</i> = 1 gives 7. Checked with NumPy.

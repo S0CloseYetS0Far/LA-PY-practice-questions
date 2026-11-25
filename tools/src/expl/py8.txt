@@ -1,0 +1,56 @@
+=== - #1
+<code>argsort</code> gives the indexes that would sort <code>avg</code> from low to high, <code>[3 1 0 2]</code>; <code>[::-1]</code> reverses that to high to low. <code>names[order][0]</code> is the top student. Output checked: <code>[2 0 1 3] Leila</code>.
+=== - #2
+A slice of an array is a view, so <code>p[:] = 0</code> also zeroes <code>a[0:2]</code>, with no message. The other three raise errors: arrays have no <code>append</code>, a chained comparison on an array raises <code>ValueError</code>, and shapes (3,) and (2,) cannot be broadcast.
+=== - #3
+<code>axis=1</code> works across each row, giving one value per row (per student), so the shape is <code>(4,)</code>. <code>axis=0</code> would give one average per subject, with shape <code>(3,)</code>.
+=== - #4
+<code>a &gt; 25</code> is a boolean mask, and <code>a[mask]</code> keeps only the elements where the mask is True. Output checked: <code>[30 40 50]</code>.
+=== - #5
+In <code>reshape</code>, <code>-1</code> means "work this dimension out from the size". It fits any batch size, while <code>reshape(32, 784)</code> fails on a smaller final batch. The total number of elements never changes.
+=== - #6
+Vectorization means writing the operation once on the whole array, such as <code>a * 2</code>. NumPy then runs the loop in compiled C code instead of in Python.
+=== - #7
+<code>a[1:4]</code> takes indexes 1, 2 and 3; <code>a[::-1]</code> reverses the array, so its first element is 50. Output checked: <code>[20 30 40] 50</code>.
+=== - #8
+<code>np.clip</code> turns −5 into 0 and 120 into 100 without any warning. Bad data then looks valid, and the real problem stays hidden.
+=== - #9
+Shapes (3,) and (2,) are not compatible for broadcasting, so NumPy raises <code>ValueError: operands could not be broadcast together with shapes (3,) (2,)</code>.
+=== - #10
+<code>best</code> is <code>[100, 40]</code>, with shape (2,). Broadcasting lines it up with the columns, not the rows, so column 0 is divided by 100 and column 1 by 40. Output checked: <code>[[0.5 2.5] [0.2 1. ]]</code>. The fix is <code>max(axis=1, keepdims=True)</code>.
+=== - #11
+An array has one dtype. Because one value is a string, NumPy converts all of them to strings. Output checked: <code>['1' '2' '3']</code>.
+=== - #12
+<code>&amp;</code> binds tighter than <code>&gt;</code> and <code>&lt;</code>, so Python reads <code>a &gt; (15 &amp; a) &lt; 45</code>, a chained comparison of arrays. That needs a single True or False, so NumPy raises <code>ValueError: The truth value of an array … is ambiguous</code>.
+=== - #13
+<code>arange(0, 10, 2)</code> is <code>[0 2 4 6 8]</code>: 5 values, ending at 8, with the stop value excluded. <code>linspace(0, 1, 5)</code> is 5 evenly spaced values that include the end, 1.0. Output checked: <code>5 8 5 1.0</code>.
+=== - #14
+A view shares the original array's memory and only records a new start, stop and step. That makes slicing fast and memory-cheap, and it is also why changing a view changes the original.
+=== - #15
+0.1 and 0.2 cannot be stored exactly in binary, so their sum is 0.30000000000000004 and <code>== 0.3</code> is False. <code>np.allclose</code> compares within a small tolerance.
+=== - #16
+<code>shape</code> is <code>(rows, columns)</code> = (2, 3); <code>ndim</code> is the number of dimensions, 2; <code>size</code> is the total number of elements, 6. Output checked: <code>(2, 3) 2 6</code>.
+=== - #17
+Any sum that includes <code>nan</code> is <code>nan</code>, while <code>nansum</code> skips it and gives 183.0. <code>nan == nan</code> is always False, so the count is 0; <code>~np.isnan</code> keeps the 2 real values. Output checked: <code>nan 183.0</code>, then <code>0 2</code>.
+=== - #18
+An array stores numbers of one type next to each other in memory, so one compiled C loop can run over them. A list holds pointers to separate Python objects, and each one is handled by Python.
+=== - #19
+Element-wise "and" on arrays is <code>&amp;</code>, and each condition needs its own brackets. Option a uses "or" and keeps every element; b and c raise <code>ValueError</code>.
+=== - #20
+uint8 holds only 0 to 255, so 255 + 1 wraps around to 0, with no error. Output checked: <code>0</code>.
+=== - #21
+A record mixes types (text and a number) and needs no maths over its elements, so a list (or a dict) fits. Arrays are for large blocks of numbers of one type.
+=== - #22
+The <code>/</code> operator always gives floats, even from int arrays. (60 + 70) / 2 = 65.0. Output checked: <code>65.0 float64</code>.
+=== - #23
+A list slice is a copy, so <code>L</code> is unchanged. An array slice is a view, so <code>a[0]</code> changes too. Output checked: <code>0 99</code>.
+=== - #24
+NumPy gives <code>inf</code> for 1.0/0.0 and only issues a <code>RuntimeWarning</code>, so one bad element does not stop a calculation over millions. Result: <code>[inf 0.5]</code>.
+=== - #25
+float32 uses 4 bytes per number instead of 8, which halves the memory, and it is the usual type on GPUs. Its precision is lower, and it holds smaller numbers, not larger ones.
+=== - #26
+<code>max()</code> is 95, <code>argmax()</code> is its index, 2, and <code>(s &gt;= 70).sum()</code> counts the True values: 88, 95 and 73. Output checked: <code>95 2 3</code>.
+=== - #27
+A sum with no axis gives a scalar, shape <code>()</code>. <code>axis=0</code> collapses the rows, leaving <code>(4,)</code>. <code>axis=1</code> with <code>keepdims=True</code> keeps the axis as size 1, giving <code>(3, 1)</code>. Output checked.
+=== - #28
+<code>a[:, 1]</code> takes column 1 of every row: <code>[12 16 20]</code>. <code>a[:]</code> is the whole array, and <code>[1]</code> then takes row 1: <code>[15 16 17 18]</code>. Output checked.

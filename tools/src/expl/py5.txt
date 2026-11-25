@@ -1,0 +1,56 @@
+=== - #1
+The loop appends <code>n * n</code> for each number in turn: 1, 4, 9, 16. Output checked: <code>[1, 4, 9, 16]</code>.
+=== - #2
+<code>enumerate</code> hands you the index and the element together, so there is no <code>items[i]</code> lookup to get wrong. It still starts at 0 unless you pass <code>start=</code>.
+=== - #3
+<code>highest</code> starts at 88. It is replaced only by 92 and then by 99, so <code>updates</code> is 2. The first element is compared with itself and is not counted. Output checked: <code>99 2</code>.
+=== - #4
+The loop variable gets the next element of <code>names</code> on each pass. It is an ordinary variable, not a keyword or a copy of the list.
+=== - #5
+The loop checks <code>"Omar"</code> (1) and then <code>"Laila"</code> (2), sets <code>found</code> and breaks, so the second <code>"Laila"</code> is never reached. Output checked: <code>True 2</code>.
+=== - #6
+<code>continue</code> skips the rest of the current pass, so the zeros are not printed. Output checked: 3, 5 and 2 on separate lines.
+=== - #7
+The question is yes or no, and you want to stop early. That is the search pattern: set a flag to <code>True</code> and <code>break</code> as soon as a match is found.
+=== - #8
+The loop variable still exists after the loop and keeps the last value it was given. Output checked: the final line is <code>Yousef</code>.
+=== - #9
+At −1 the condition is True and <code>break</code> ends the loop before anything else is printed. Output checked: 4 and 7.
+=== - #10
+Loop 1 skips negative numbers and prints everything else, which is every <code>n &gt;= 0</code>, including 0. Option d would drop the zeros.
+=== - #11
+The <code>for</code> line is missing its colon. Python checks the syntax before running anything, so it raises <code>SyntaxError: expected ':'</code> and prints nothing.
+=== - #12
+<code>range(0, 10, 2)</code> starts at 0, steps by 2, and stops before 10. Output checked: <code>[0, 2, 4, 6, 8]</code>.
+=== - #13
+<code>total = 0</code> is inside the loop, so it is reset on every pass. Only the last value survives: 0 + 30. Output checked: <code>30</code>.
+=== - #14
+Removing from a list while looping over it shifts the later elements left, so the loop skips the element right after each removal. Removing 2 makes the loop skip 4. Output checked: <code>[1, 4, 7]</code>.
+=== - #15
+A loop's <code>else</code> runs once, after the loop finishes without a <code>break</code>. No number is even, so <code>break</code> never happens. Output checked: <code>no even number</code>, once.
+=== - #16
+Comprehensions are for short, simple transformations. When the logic needs several steps or conditions, a normal loop is easier to read.
+=== - #17
+You don't know in advance how many attempts the user needs, so the loop should keep going while the condition holds: a <code>while</code> loop.
+=== - #18
+The balance goes 1300, 1600, 1900, 2200. After 4 years it is no longer below 2000, so the loop stops. Output checked: <code>4 2200</code>.
+=== - #19
+<code>break</code> exits the whole loop. <code>continue</code> skips the rest of the current pass and moves on to the next one.
+=== - #20
+A <code>for</code> loop needs something iterable: strings, lists, tuples, sets and dictionaries all are. An integer is not, so <code>for x in 5:</code> raises <code>TypeError: 'int' object is not iterable</code>.
+=== - #21
+Building a new list leaves <code>nums</code> untouched, so nothing is skipped. Removing from the list you are looping over skips elements (see the earlier example). <code>continue</code> alone does not drop anything from <code>nums</code>.
+=== - #22
+With <code>start=1</code> the positions are 1, 2, 3, 4, and only the even positions are printed. Output checked: <code>2 book</code> and <code>4 cup</code>.
+=== - #23
+No error is raised and the program finishes normally; only the result is wrong. That is what makes such a mistake "silent" and hard to spot.
+=== - #24
+The list is empty, so the loop body never runs and <code>name</code> is never created. The last line raises <code>NameError: name 'name' is not defined</code>.
+=== - #25
+<code>items()</code> gives <code>(key, value)</code> pairs, which unpack into <code>name, score</code>. Looping over the dictionary itself gives only the keys, so b and d fail to unpack. Checked with option c filled in.
+=== - #26
+<code>count</code> goes 1, 3, 5, 7. At 7 the condition <code>count &lt;= 5</code> is False, so the loop stops. Output checked: <code>7</code>.
+=== - #27
+A loop over a set visits every element exactly once, but sets have no order, so you cannot rely on the order the elements come out in.
+=== - #28
+A list comprehension has the form <code>[expression for item in iterable]</code>. Option a builds a set, and b and d are not valid syntax.

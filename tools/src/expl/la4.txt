@@ -1,0 +1,192 @@
+=== 4.1 #1
+A basis of ℝ<sup>2</sup> is exactly 2 independent vectors. (1, 2) and (3, 4) are not multiples of each other. (2, 4) = 2(1, 2) is dependent, three vectors in ℝ<sup>2</sup> are always dependent, and one vector cannot span the plane.
+=== 4.1 #2
+Col(<b>A</b>) contains every <b>A</b><b>x</b>, and <b>x</b> = <b>0</b> gives <b>A</b><b>0</b> = <b>0</b>. The other vectors depend on the particular <b>A</b>.
+=== 4.1 #3
+<b>A</b><b>x</b> is always a combination of the columns of <b>A</b>, so it is always in Col(<b>A</b>). If <b>b</b> is not there, no <b>x</b> works.
+=== 4.1 #4
+The second column is twice the first, so Col(<b>A</b>) is the line of multiples of (1, 2). Only (3, 6) = 3(1, 2) is on it. Checked with NumPy.
+=== 4.1 #5
+<b>A</b><b>x</b> = <i>x</i><sub>1</sub> times column 1 plus <i>x</i><sub>2</sub> times column 2, and the columns are (1, 3) and (2, 4). Option d has the rows and columns mixed up: it is <b>A</b><sup>T</sup><b>x</b>.
+=== 4.1 #6
+The rank is the dimension of Col(<b>A</b>): the number of vectors in a basis, which equals the number of independent columns.
+=== 4.1 #7
+Three independent columns in ℝ<sup>3</sup> form a basis of ℝ<sup>3</sup>, so their combinations reach every <b>b</b>.
+=== 4.1 #8
+Col(<b>A</b>) is the line of multiples of (1, 2). (1, <i>k</i>) is on it only when <i>k</i> = 2. Checked with NumPy.
+=== 4.1 #9
+<b>a</b><sub>1</sub> + <b>a</b><sub>2</sub> is already in the span of <b>a</b><sub>1</sub> and <b>a</b><sub>2</sub>, so Col does not grow and the rank stays 2. The columns are now dependent, but there are still 2 independent ones. Checked with NumPy on a random example.
+=== 4.1 #10
+The rank is at most the number of rows and at most the number of columns, so for 3 × 5 it is at most 3. Every column lives in ℝ<sup>3</sup>.
+=== 4.1 #11
+<b>A</b><b>x</b> = <i>x</i><sub>1</sub><b>a</b><sub>1</sub> + <i>x</i><sub>2</sub><b>a</b><sub>2</sub> + <i>x</i><sub>3</sub><b>a</b><sub>3</sub>, so the weights are 3, 0 and −1. <b>x</b> needs 3 entries, one per column.
+=== 4.1 #12
+(1, 2, 0) + (0, 1, 1) = (1, 3, 1), so the third vector depends on the first two and the three span only a plane. No vector being zero, or a multiple of another, is not enough for independence.
+=== 4.1 #13
+2(1, 3) − 1(2, 4) = (0, 2). Checked with NumPy.
+=== 4.1 #14
+Every column is a multiple of (1, 1, 1): (1, 1, 1), 2(1, 1, 1) and 5(1, 1, 1). One independent column gives rank 1. Checked with NumPy.
+=== 4.1 #15
+Col(<b>A</b><sub>3</sub>) is the line through (1, 1, 1), and (5, 5, 5) is a nonzero vector on it. (1, 2, 5) is a row, not in Col; (1, 1, 1) and (2, 2, 2) are dependent, so they are not a basis.
+=== 4.1 #16
+In option c the third entries can only cancel if the third coefficient is 0, and then the first two entries force the other coefficients to be 0, so the vectors are independent. In a, (1, 1, 1) + (1, 2, 3) = (2, 3, 4); in b, the third is the sum of the first two; in d, (2, 4, 6) = 2(1, 2, 3). Checked with NumPy (ranks 2, 2, 3, 2).
+=== 4.1 #17
+<b>a</b><sub>1</sub> and <b>a</b><sub>2</sub> both have third entry 0, so every combination of them does too, while <b>a</b><sub>3</sub> has 6. Not being a multiple of each one separately would not be enough.
+=== 4.1 #18
+The second entry gives <i>c</i><sub>1</sub> = 0, and then the first gives <i>c</i><sub>2</sub> = 0. The only solution is the zero one, so the vectors are independent.
+=== 4.1 #19
+Dependent means some nontrivial combination is zero; equivalently, one vector is a combination of the others. That need not be a single multiple: (1, 0), (0, 1), (1, 1) are dependent though no two are multiples.
+=== 4.1 #20
+A basis must do two things: be independent (no extra vectors) and span the space (no missing directions).
+=== 4.1 #21
+Option a is triangular with nonzero pivots 1, 4, 6, so it has three pivots and rank 3. Checked with NumPy: the others have rank 2, 2 and 1.
+=== 4.1 #22
+The dimension of ℝ<sup>4</sup> is 4, and every basis of a space has the same number of vectors.
+=== 4.1 #23
+<b>a</b><sub>1</sub> + <b>a</b><sub>2</sub> + <b>a</b><sub>3</sub> = (1 + 2 + 3, 0 + 4 + 5, 0 + 0 + 6) = (6, 9, 6). Checked with NumPy.
+=== 4.1 #24
+(−6, 3) = −3(2, −1), so the pair is dependent. In each of the other pairs neither vector is a multiple of the other.
+=== 4.1 #25
+R<sub>2</sub> − 2R<sub>1</sub> and R<sub>3</sub> − R<sub>1</sub> give rows (0, 1, 1) and (0, 1, 1); then R<sub>3</sub> − R<sub>2</sub> gives a zero row. Two pivots, so the rank is 2 (column 3 = column 1 + column 2). Checked with NumPy.
+=== 4.1 #26
+<b>A</b><b>x</b> = 2<b>a</b><sub>1</sub> − <b>a</b><sub>2</sub> + 0<b>a</b><sub>3</sub> = <b>b</b>, so <b>b</b> is a combination of the columns. A weight of 0 is still allowed.
+=== 4.1 #27
+<b>A</b><b>x</b> is exactly a combination of the columns, so a solution exists if and only if <b>b</b> is in Col(<b>A</b>).
+=== 4.1 #28
+The rank is the number of pivots: 1 in row 1, column 1 and 1 in row 2, column 3. Two pivots, rank 2. Checked with NumPy.
+=== 4.1 #29
+Dependent here means (2, <i>k</i>, 6) = 2(1, 2, 3) = (2, 4, 6), so <i>k</i> = 4. Checked with NumPy.
+=== 4.1 #30
+Four columns in ℝ<sup>3</sup> cannot be independent, since the rank is at most 3. The rank may be less than 3, so <b>A</b><b>x</b> = <b>b</b> need not always be solvable, and Col(<b>A</b>) lives in ℝ<sup>3</sup>, not ℝ<sup>4</sup>.
+=== 4.1 #31
+ℝ<sup>2</sup> has dimension 2, so any three vectors in it are dependent, whatever they are.
+=== 4.1 #32
+A space has many bases, for example (1, 0), (0, 1) and (1, 1), (1, −1) for ℝ<sup>2</sup>, but every basis has the same number of vectors, the dimension.
+=== 4.1 #33
+<b>a</b><sub>3</sub> = 2<b>a</b><sub>1</sub> + 2<b>a</b><sub>2</sub> = (8, 6, 2), so every combination that uses <b>a</b><sub>3</sub> can be rewritten with <b>a</b><sub>1</sub> and <b>a</b><sub>2</sub>. The column space is the plane span{<b>a</b><sub>1</sub>, <b>a</b><sub>2</sub>} (rank 2). Checked with NumPy.
+=== 4.1 #34
+Rank 1 means the second row is a multiple of the first: 3 × (1, 2) = (3, 6), so <i>k</i> = 6. Checked with NumPy.
+=== 4.2 #1
+<b>e</b> = <b>b</b> − <b>p</b> = (3 − 2, 1 − 2) = (1, −1). Check: <b>a</b><sup>T</sup><b>e</b> = 1 − 1 = 0.
+=== 4.2 #2
+<i>x̂</i> = <b>a</b><sup>T</sup><b>b</b> / <b>a</b><sup>T</sup><b>a</b> = 4/2 = 2, so <b>p</b> = 2<b>a</b> = (2, 2). Checked with NumPy.
+=== 4.2 #3
+<i>x̂</i> = <b>a</b><sup>T</sup><b>b</b> / <b>a</b><sup>T</sup><b>a</b> = (3 + 1)/(1 + 1) = 2.
+=== 4.2 #4
+<i>x̂</i> is a number, so it can move to the front: <b>p</b> = <b>a</b>(<b>a</b><sup>T</sup><b>b</b>)/(<b>a</b><sup>T</sup><b>a</b>) = (<b>a</b><b>a</b><sup>T</sup>/<b>a</b><sup>T</sup><b>a</b>)<b>b</b>. The matrix in front of <b>b</b> is <b>P</b>.
+=== 4.2 #5
+<b>P</b> = <b>a</b><b>a</b><sup>T</sup>/<b>a</b><sup>T</sup><b>a</b>: an outer product (a matrix) divided by the number <b>a</b><sup>T</sup><b>a</b> = ‖<b>a</b>‖<sup>2</sup>. Option d is <i>x̂</i>, a number, not a matrix.
+=== 4.2 #6
+<b>P</b><sub>1</sub> keeps only the <i>z</i> entry and <b>P</b><sub>2</sub> keeps only the <i>x</i> and <i>y</i> entries, so together they keep everything: <b>P</b><sub>1</sub> + <b>P</b><sub>2</sub> = <b>I</b>.
+=== 4.2 #7
+10 = 8 + 2: <b>b</b> = <b>p</b> + <b>e</b> with <b>p</b> ⊥ <b>e</b>, so the Pythagorean theorem gives ‖<b>b</b>‖<sup>2</sup> = ‖<b>p</b>‖<sup>2</sup> + ‖<b>e</b>‖<sup>2</sup>. The lengths themselves do not add: \(\sqrt{10} \ne \sqrt{8} + \sqrt{2}\).
+=== 4.2 #8
+<b>p</b> is the closest point on the line to <b>b</b> exactly when the error <b>e</b> = <b>b</b> − <i>x̂</i><b>a</b> is perpendicular to the line, so <b>a</b><sup>T</sup><b>e</b> = 0.
+=== 4.2 #9
+<b>a</b><b>a</b><sup>T</sup> is the all-ones matrix and <b>a</b><sup>T</sup><b>a</b> = 3, so <b>P</b> is the all-ones matrix divided by 3. Checked with NumPy.
+=== 4.2 #10
+The error is what is left of <b>b</b> after removing its projection: <b>e</b> = <b>b</b> − <b>p</b>, so <b>b</b> = <b>p</b> + <b>e</b>.
+=== 4.2 #11
+(2, 3, 4) − (0, 0, 4) = (2, 3, 0). It lies in the <i>xy</i>-plane, perpendicular to the <i>z</i>-axis, and it equals the projection of <b>b</b> onto that plane.
+=== 4.2 #12
+<b>P</b><b>b</b> is already on the line, and projecting a vector on the line leaves it unchanged, so <b>P</b>(<b>P</b><b>b</b>) = <b>P</b><b>b</b>. <b>P</b> is not <b>I</b> and has no inverse.
+=== 4.2 #13
+With 2<b>a</b>, <i>x̂</i> = 2<b>a</b><sup>T</sup><b>b</b>/(4<b>a</b><sup>T</sup><b>a</b>), half the old value. But <b>p</b> = <i>x̂</i>(2<b>a</b>) and <b>P</b> = 4<b>a</b><b>a</b><sup>T</sup>/(4<b>a</b><sup>T</sup><b>a</b>) do not change: they depend only on the line. Checked with NumPy.
+=== 4.2 #14
+Projecting onto the <i>xy</i>-plane keeps <i>x</i> and <i>y</i> and sets <i>z</i> to 0: (2, 3, 0).
+=== 4.2 #15
+<b>e</b> = <b>b</b> − <b>p</b> = (1 − 3, 2 − 3, 6 − 3) = (−2, −1, 3). Check: <b>a</b><sup>T</sup><b>e</b> = −2 − 1 + 3 = 0.
+=== 4.2 #16
+<b>P</b><sub>2</sub> must keep the <i>x</i> and <i>y</i> entries and zero the <i>z</i> entry, which is diag(1, 1, 0). Option b mixes <i>x</i> and <i>y</i>; c projects onto the <i>z</i>-axis; d stretches.
+=== 4.2 #17
+<b>b</b> is already on the line, so its closest point there is itself: <b>p</b> = <b>b</b>, and <b>e</b> = <b>b</b> − <b>p</b> = <b>0</b>. In numbers, <i>x̂</i> = <i>c</i><b>a</b><sup>T</sup><b>a</b>/<b>a</b><sup>T</sup><b>a</b> = <i>c</i>.
+=== 4.2 #18
+<b>P</b><b>a</b> = <b>a</b>(<b>a</b><sup>T</sup><b>a</b>)/(<b>a</b><sup>T</sup><b>a</b>) = <b>a</b>. <b>a</b> is on the line, so projecting it changes nothing.
+=== 4.2 #19
+Both columns of <b>P</b> are multiples of (1, 1), so Col(<b>P</b>) is the line through <b>a</b> and the rank is 1. Checked with NumPy.
+=== 4.2 #20
+<b>a</b><sup>T</sup><b>e</b> = 1 − 1 = 0, so <b>e</b> is perpendicular to the line. <b>b</b><sup>T</sup><b>e</b> = 3 − 1 = 2 ≠ 0, and ‖<b>e</b>‖ = \(\sqrt{2}\) while ‖<b>b</b>‖ − ‖<b>p</b>‖ = \(\sqrt{10} - \sqrt{8}\).
+=== 4.2 #21
+<b>a</b><sup>T</sup>(<b>b</b> − <i>x̂</i><b>a</b>) = <b>a</b><sup>T</sup><b>b</b> − <i>x̂</i><b>a</b><sup>T</sup><b>a</b> = 0, which gives <i>x̂</i> = <b>a</b><sup>T</sup><b>b</b>/<b>a</b><sup>T</sup><b>a</b>.
+=== 4.2 #22
+<b>a</b><sup>T</sup><b>b</b> = 9 and <b>a</b><sup>T</sup><b>a</b> = 3, so <i>x̂</i> = 3 and <b>p</b> = 3<b>a</b> = (3, 3, 3). Checked with NumPy.
+=== 4.2 #23
+The projection lies on the line through <b>a</b>, so it is a multiple of <b>a</b>. The error, not <b>p</b>, is perpendicular to <b>a</b>.
+=== 4.2 #24
+<b>p</b> = <b>0</b> when <b>a</b><sup>T</sup><b>b</b> = 0, that is <i>c</i> + 2 = 0, so <i>c</i> = −2: then <b>b</b> is perpendicular to <b>a</b>.
+=== 4.2 #25
+<b>P</b><sub>1</sub> must keep the <i>z</i> entry and zero the others: diag(0, 0, 1). Option d would multiply <i>z</i> by 4.
+=== 4.2 #26
+Projecting onto the line through <b>a</b> gives a multiple of <b>a</b>, with <b>a</b><sup>T</sup><b>a</b> in the denominator. Options a and d mix up the two vectors, and c projects <b>a</b> onto <b>b</b>.
+=== 4.2 #27
+<b>a</b><sup>T</sup><b>b</b> = 1 − 3 = −2 and <b>a</b><sup>T</sup><b>a</b> = 2, so <i>x̂</i> = −1 and <b>p</b> = (−1, −1). Checked with NumPy.
+=== 4.2 #28
+<b>a</b><sup>T</sup><b>b</b> = 15 and <b>a</b><sup>T</sup><b>a</b> = 25, so <i>x̂</i> = 3/5 and <b>p</b> = (9/5, 12/5). Checked with NumPy.
+=== 4.2 #29
+<b>p</b><sub>1</sub> keeps the <i>z</i> entry and <b>p</b><sub>2</sub> keeps the <i>x</i> and <i>y</i> entries, so their sum rebuilds <b>b</b>: <b>b</b> = <b>p</b><sub>1</sub> + <b>p</b><sub>2</sub> (as <b>P</b><sub>1</sub> + <b>P</b><sub>2</sub> = <b>I</b>).
+=== 4.3 #1
+<b>A</b><sup>T</sup><b>b</b> = (2 − 4 + 2, 0 − 4 + 4) = (0, 0), so <b>b</b> is perpendicular to both columns. Then <b>x̂</b> = <b>0</b>, <b>p</b> = <b>0</b> and <b>e</b> = <b>b</b>. Checked with NumPy.
+=== 4.3 #2
+<b>a</b><sub>1</sub> is already in the plane, so projecting it changes nothing: <b>P</b><b>a</b><sub>1</sub> = <b>a</b><sub>1</sub>. Row sums: (5 + 2 − 1)/6 = 1, (2 + 2 + 2)/6 = 1 and (−1 + 2 + 5)/6 = 1. Checked with NumPy.
+=== 4.3 #3
+If <b>A</b><b>x</b> = <b>b</b> has no solution, the best we can do is make <b>A</b><b>x</b> as close to <b>b</b> as possible. That closest vector of Col(<b>A</b>) is the projection <b>p</b> = <b>A</b><b>x̂</b>, and the error <b>e</b> is perpendicular to the columns, not parallel to them.
+=== 4.3 #4
+<b>A</b><b>x̂</b> = 5(1, 1, 1) − 3(0, 1, 2) = (5, 2, −1). Checked with NumPy.
+=== 4.3 #5
+<b>A</b><sup>T</sup><b>b</b> has one entry per column of <b>A</b>: (1, 1, 1)·(6, 0, 0) = 6 and (0, 1, 2)·(6, 0, 0) = 0. Checked with NumPy.
+=== 4.3 #6
+In the middle, (<b>A</b><sup>T</sup><b>A</b>)<sup>−1</sup> meets <b>A</b><sup>T</sup><b>A</b>, and their product is <b>I</b>. What is left is <b>A</b>(<b>A</b><sup>T</sup><b>A</b>)<sup>−1</sup><b>A</b><sup>T</sup> = <b>P</b>. <b>A</b> itself is 3 × 2 and has no inverse.
+=== 4.3 #7
+det = 4 − 1 = 3. Solving: 2<i>x̂</i><sub>1</sub> + <i>x̂</i><sub>2</sub> = 3 and <i>x̂</i><sub>1</sub> + 2<i>x̂</i><sub>2</sub> = 0 give <b>x̂</b> = (2, −1). Checked with NumPy.
+=== 4.3 #8
+<b>A</b><sup>T</sup><b>A</b> = diag(3, 2) and <b>A</b><sup>T</sup><b>b</b> = (6, 2), so <b>x̂</b> = (2, 1) and <b>p</b> = 2(1, 1, 1) + (1, −1, 0) = (3, 1, 2). Checked with NumPy.
+=== 4.3 #9
+<b>A</b><sup>T</sup><b>A</b> is 2 × 2, so <b>A</b><sup>T</sup><b>A</b><b>x̂</b> has 2 entries, while <b>b</b> is in ℝ<sup>3</sup>. The right side must be <b>A</b><sup>T</sup><b>b</b>, which also has 2 entries.
+=== 4.3 #10
+<b>A</b><sup>T</sup><b>A</b> = \(\begin{bmatrix}2 & 1\\ 1 & 2\end{bmatrix}\), <b>A</b><sup>T</sup><b>b</b> = (3, 3), so <b>x̂</b> = (1, 1) and <b>p</b> = <b>a</b><sub>1</sub> + <b>a</b><sub>2</sub> = (1, 2, 1). Check: <b>e</b> = (−1, 1, −1) is perpendicular to both. Checked with NumPy.
+=== 4.3 #11
+<b>e</b> = <b>b</b> − <b>p</b> = (6 − 5, 0 − 2, 0 + 1) = (1, −2, 1).
+=== 4.3 #12
+The column space of <b>A</b> is the set of all combinations of <b>a</b><sub>1</sub> and <b>a</b><sub>2</sub>, which is exactly that plane.
+=== 4.3 #13
+<b>A</b><sup>T</sup><b>b</b> − <b>A</b><sup>T</sup><b>A</b><b>x̂</b> = <b>0</b>, so <b>A</b><sup>T</sup><b>A</b><b>x̂</b> = <b>A</b><sup>T</sup><b>b</b>.
+=== 4.3 #14
+<b>A</b><b>x̂</b> = 2(1, 1, 1) + 1(0, 1, 2) = (2, 3, 4). Checked with NumPy.
+=== 4.3 #15
+Multiply both sides of <b>A</b><sup>T</sup><b>A</b><b>x̂</b> = <b>A</b><sup>T</sup><b>b</b> on the left by (<b>A</b><sup>T</sup><b>A</b>)<sup>−1</sup>. <b>A</b> itself is not square, so <b>A</b><sup>−1</sup> does not exist.
+=== 4.3 #16
+<b>A</b><sup>T</sup><b>e</b> = (1 − 2 + 1, 0 − 2 + 2) = (0, 0), so <b>e</b> is perpendicular to both columns. <b>e</b> is not in Col(<b>A</b>), and <b>e</b><sup>T</sup><b>b</b> = 6 ≠ 0. Checked with NumPy.
+=== 4.3 #17
+Row 1 gives <i>x</i><sub>1</sub> = 6 and row 2 gives 6 + <i>x</i><sub>2</sub> = 0, so <i>x</i><sub>2</sub> = −6. Row 3 then needs 6 − 12 = −6 to equal 0, which fails. Checked with NumPy.
+=== 4.3 #18
+<b>p</b> is in the plane, so it is a combination of the columns: <b>p</b> = <i>x̂</i><sub>1</sub><b>a</b><sub>1</sub> + <i>x̂</i><sub>2</sub><b>a</b><sub>2</sub> = <b>A</b><b>x̂</b>, with <b>x̂</b> in ℝ<sup>2</sup>.
+=== 4.3 #19
+As for a line, the error is <b>b</b> minus its projection: <b>e</b> = <b>b</b> − <b>A</b><b>x̂</b>.
+=== 4.3 #20
+<b>a</b><sup>T</sup><b>a</b> = 1 + 4 + 4 = 9, and <b>a</b><b>a</b><sup>T</sup> has rows (1, 2, 2), (2, 4, 4) and (2, 4, 4). Divide by 9. Checked with NumPy.
+=== 4.3 #21
+Each entry of <b>A</b><sup>T</sup><b>A</b> is a column dotted with a column: 1 + 1 + 1 = 3, 0 + 1 + 2 = 3 and 0 + 1 + 4 = 5. The result is 2 × 2. Checked with NumPy.
+=== 4.3 #22
+(<b>X</b><b>Y</b>)<sup>−1</sup> = <b>Y</b><sup>−1</sup><b>X</b><sup>−1</sup> needs both factors to be square and invertible. <b>A</b> is 3 × 2, so <b>A</b><sup>−1</sup> does not exist. <b>P</b> projects onto a plane, so it is not <b>I</b>.
+=== 4.3 #23
+<b>P</b><b>b</b> = 6 × (third column of <b>P</b>) = (−1, 2, 5). Checked with NumPy.
+=== 4.3 #24
+<b>P</b><b>b</b> is already in the plane, and projecting a vector of the plane leaves it alone, so <b>P</b>(<b>P</b><b>b</b>) = <b>P</b><b>b</b>.
+=== 4.3 #25
+<b>A</b><sup>T</sup><b>A</b> = <b>I</b><sub>2</sub>, so <b>P</b> = <b>A</b><b>A</b><sup>T</sup> = diag(1, 1, 0), the 3 × 3 projection onto the <i>xy</i>-plane. Checked with NumPy.
+=== 4.3 #26
+<b>e</b> = <b>b</b> − <b>p</b> = (3 − 2, 0 + 1, 0 − 1) = (1, 1, −1). Check: both columns of <b>A</b> are perpendicular to it. Checked with NumPy.
+=== 4.3 #27
+To be perpendicular to the whole plane, <b>e</b> must be perpendicular to both vectors that span it: <b>a</b><sub>1</sub><sup>T</sup><b>e</b> = 0 and <b>a</b><sub>2</sub><sup>T</sup><b>e</b> = 0, which together read <b>A</b><sup>T</sup><b>e</b> = <b>0</b>.
+=== 4.3 #28
+<b>b</b> = (1, 2, 3) = (1, 1, 1) + (0, 1, 2) is already in Col(<b>A</b>). The normal equations (3, 3; 3, 5)<b>x̂</b> = (6, 8) give <b>x̂</b> = (1, 1), and <b>e</b> = <b>0</b>. Checked with NumPy.
+=== 4.3 #29
+det = 15 − 9 = 6. Swap the diagonal entries, negate the others, and divide by 6: \(\tfrac{1}{6}\begin{bmatrix}5 & -3\\ -3 & 3\end{bmatrix}\). Checked with NumPy.
+=== 4.3 #30
+<b>P</b> = <b>A</b>(<b>A</b><sup>T</sup><b>A</b>)<sup>−1</sup><b>A</b><sup>T</sup>, because <b>p</b> = <b>A</b><b>x̂</b> and <b>x̂</b> = (<b>A</b><sup>T</sup><b>A</b>)<sup>−1</sup><b>A</b><sup>T</sup><b>b</b>. Option d is the formula for <b>x̂</b>.
+=== 4.3 #31
+Entries: 1 + 1 + 1 = 3, 2 + 2 + 2 = 6 and 4 + 4 + 4 = 12. det = 36 − 36 = 0, so <b>A</b><sup>T</sup><b>A</b> is not invertible: <b>a</b><sub>2</sub> = 2<b>a</b><sub>1</sub>, so the columns are dependent. Checked with NumPy.
+=== 4.3 #32
+<b>I</b> − <b>P</b> = diag(0, 0, 1) keeps only the <i>z</i> entry: (0, 0, 4). This is the error <b>e</b> = <b>b</b> − <b>P</b><b>b</b>, the projection onto the <i>z</i>-axis.
+=== 4.3 #33
+A plane through the origin in ℝ<sup>3</sup> is spanned by two independent vectors. Putting them as the columns of <b>A</b> makes the plane Col(<b>A</b>), so the projection is <b>A</b><b>x̂</b>.

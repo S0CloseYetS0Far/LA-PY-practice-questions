@@ -1,0 +1,14 @@
+=== #4
+Linearly independent means no vector in the set is a combination of the others; equivalently, the only combination that gives <b>0</b> uses all-zero weights. Parallel vectors are in fact dependent. (The paper has no answer key; this is my answer.)
+=== #9
+The second <code>"</code> ends the string after <code>It is a </code>, so <code>beautiful</code> is left outside it and Python raises a <code>SyntaxError</code>. Use single quotes outside (<code>'It is a "beautiful" day.'</code>) or escape the inner quotes as <code>\"</code>. Checked by running it.
+=== #13
+Gaussian elimination works only on linear equations, and <i>x</i><sup>2</sup> makes the first equation non-linear. Subtracting the equations still gives <i>x</i><sup>2</sup> − 2<i>x</i> = −1, so <i>x</i> = 1 and <i>y</i> = 3, but that is algebra, not elimination on a linear system.
+=== #14
+Multiplication and brackets come first: 2 * 4 = 8 and 5 + 1 = 6, so 3 + 8 − 6 = 5. Output checked: <code>5</code>.
+=== #20
+<code>keys()</code> is a method, so it needs brackets; <code>dict.keys</code> without them is the method itself, not its result. Strictly, it returns a <code>dict_keys</code> view, which <code>list(d.keys())</code> turns into a list. Checked in Python.
+=== #25
+"Ali" is at index 2, which from the end is index −2, so <code>del names[-2]</code> removes it. <code>names[3]</code> and <code>names[-1]</code> are "Omar", and <code>names[1]</code> is "Ahmed". Output checked: <code>['Mohamed', 'Ahmed', 'Omar']</code>.
+=== #31
+<code>data[-2]</code> is <code>['carrot']</code>, which has only index 0, so <code>[1]</code> raises <code>IndexError</code> and the <code>except</code> branch prints the message. <code>try</code>/<code>except</code> is not in the lectures, but <code>IndexError</code> is. Output checked: <code>Index out of range.</code>

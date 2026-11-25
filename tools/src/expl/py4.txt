@@ -1,0 +1,60 @@
+=== - #1
+Each <code>if</code>/<code>elif</code> catches one invalid case. Only when all of them fail does the final <code>else</code> run, so the real work goes there and only ever sees valid data.
+=== - #2
+A condition needs the comparison <code>==</code>. A single <code>=</code> is assignment, which is not allowed there, so Python raises a <code>SyntaxError</code> before anything runs.
+=== - #3
+Empty containers, <code>0</code>, <code>""</code> and <code>None</code> count as False. <code>{}</code> is an empty dictionary, so the block is skipped. <code>"0"</code>, <code>[0]</code> and <code>-1</code> are non-empty or non-zero, so they count as True.
+=== - #4
+Python reads <code>and</code>/<code>or</code> from left to right and stops as soon as the answer is known: <code>False and …</code> is False, and <code>True or …</code> is True, so the rest is skipped.
+=== - #5
+A non-empty list counts as True and an empty list as False, so <code>if results:</code> is True exactly when the list has an item. A list is never equal to <code>True</code>, and an empty list is still <code>!= None</code>.
+=== - #6
+<code>1 &lt; x &lt; 3</code> is a chained comparison, meaning <code>1 &lt; x and x &lt; 3</code>. With <code>x = 5</code> the second part is False. Output checked: <code>Out of range</code>.
+=== - #7
+Use the same indentation everywhere, normally four spaces per level. Mixing tabs and spaces, or uneven indents, causes indentation errors.
+=== - #8
+<code>age &gt;= 18</code> is True but <code>has_card</code> is False, and <code>and</code> needs both. Output checked: <code>Cannot borrow books</code>.
+=== - #9
+12 is not less than 12 and not greater than 65, so both sides of <code>or</code> are False and the <code>else</code> runs. Output checked: <code>Full fee</code>.
+=== - #10
+A chained comparison: <code>0 &lt;= score &lt;= 100</code> means <code>0 &lt;= score and score &lt;= 100</code>.
+=== - #11
+<code>and</code> binds tighter than <code>or</code>, so the condition is <code>is_member or (age &gt; 65 and has_card)</code>. <code>is_member</code> is True, so the whole condition is True. Output checked: <code>Discount</code>.
+=== - #12
+<code>None</code> counts as False in a condition, so the <code>else</code> runs. Output checked: <code>No result yet</code>.
+=== - #13
+<code>input()</code> always returns a string, so <code>age</code> is <code>"20"</code>, and <code>"20" == 20</code> is False. Output checked (typing 20): <code>Not twenty</code>.
+=== - #14
+Python's keyword is <code>elif</code>. <code>elseif</code>, <code>else if</code> and <code>elsif</code> are syntax errors (some of them are used in other languages).
+=== - #15
+<code>or</code> is True if at least one side is True, so it is False only when both are False. <code>and</code> is the opposite: it is True only when both are True.
+=== - #16
+Any score of 90 or more is also 50 or more, so the first branch, <code>Pass</code>, always catches it. The <code>Excellent</code> branch can never be reached.
+=== - #17
+Python checks the conditions in order and runs only the first True branch. A looser condition placed first catches values meant for a later branch, with no error.
+=== - #18
+7.1 &gt; 4.5 is True, so the first branch runs and the rest of the chain is skipped, even though 7.1 &gt;= 7 is also True. Output checked: <code>Light</code>.
+=== - #19
+In a flowchart, a diamond is a decision: the condition, with one exit for True and one for False.
+=== - #20
+The two badges are independent, so each needs its own <code>if</code>. With <code>elif</code> or <code>else</code>, at most one branch runs, and joining them with <code>and</code> would print one message only when both are earned.
+=== - #21
+<code>else</code> has no condition. It runs only when every condition above it was False, and it is lined up with its <code>if</code>.
+=== - #22
+The left side runs first. <code>name</code> is the empty string, so <code>name[0]</code> raises <code>IndexError: string index out of range</code> before the length check is reached. Checked by pressing Enter.
+=== - #23
+<code>input()</code> returns the string <code>"25"</code>, and comparing a string with an int using <code>&gt;=</code> raises a <code>TypeError</code>. Use <code>int(input(...))</code> to fix it.
+=== - #24
+These are three separate <code>if</code> statements, not an <code>elif</code> chain, so each one is checked. 95 passes all three. Output checked: <code>A</code>, <code>B</code>, <code>C</code> on three lines.
+=== - #25
+The priority order is <code>not</code> first, then <code>and</code>, then <code>or</code>. Use brackets when you want a different order.
+=== - #26
+Each comparison must be written in full. Option b is read as <code>(day == "Friday") or "Saturday"</code>, which is always truthy, and option d compares <code>day</code> with <code>"Friday"</code> only.
+=== - #27
+The outer condition <code>age &gt;= 18</code> is True, so Python goes into the nested <code>if</code>. <code>has_card</code> is False, so its <code>else</code> runs. Output checked: <code>Register for a card</code>.
+=== - #28
+The <code>elif</code> only runs when <code>age &lt; 18</code> is False, so the age is already 18 or more. All that is left to check is <code>not has_card</code>.
+=== - #29
+<code>len(name) &gt; 0</code> is False for the empty string, so <code>and</code> stops there and <code>name[0]</code> is never evaluated. Output checked (pressing Enter): <code>Does not start with A</code>.
+=== - #30
+<code>input()</code> always returns a string, whatever the user types. Output checked (typing 20): <code>&lt;class 'str'&gt;</code>.

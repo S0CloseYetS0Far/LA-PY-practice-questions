@@ -1,0 +1,368 @@
+=== - #1 pg=1 key=d
+What does this code print?
+<pre>numbers = [1, 2, 3, 4]
+squares = []
+for n in numbers:
+    squares.append(n * n)
+print(squares)</pre>
+--- a
+[2, 4, 6, 8]
+--- b
+[1, 2, 3, 4]
+--- c
+[16]
+--- d
+[1, 4, 9, 16]
+=== - #2 pg=1 key=b
+A student loops with for i in range(len(items)): and reads items[i] inside the loop. Why is for i, item in enumerate(items): the preferred way?
+--- a
+It makes the index start at 1 unless you say otherwise
+--- b
+It gives index and value together, so the code is clearer
+--- c
+It sorts the items first, so the indexes come out in order
+--- d
+It is the only way in Python to get the index of an element
+=== - #3 pg=1 key=c
+What does this code print?
+<pre>scores = [88, 45, 92, 67, 30, 99, 71]
+highest = scores[0]
+updates = 0
+for score in scores:
+    if score &gt; highest:
+        highest = score
+        updates += 1
+print(highest, updates)</pre>
+--- a
+99 7
+--- b
+99 3
+--- c
+99 2
+--- d
+71 2
+=== - #4 pg=1 key=a
+In the loop for name in names:, what is name?
+--- a
+A variable holding a different element of names on each pass
+--- b
+The number of elements in names, set once before the loop
+--- c
+A second copy of the whole list names, made by the loop
+--- d
+A keyword that every for loop must use in this position
+=== - #5 pg=2 key=a
+What does this code print?
+<pre>names = ["Omar", "Laila", "Sara", "Laila"]
+found = False
+checked = 0
+for name in names:
+    checked += 1
+    if name == "Laila":
+        found = True
+        break
+print(found, checked)</pre>
+--- a
+True 2
+--- b
+True 1
+--- c
+False 2
+--- d
+True 4
+=== - #6 pg=2 key=c
+What does this code print (one number per line)?
+<pre>numbers = [3, 0, 5, 0, 2]
+for n in numbers:
+    if n == 0:
+        continue
+    print(n)</pre>
+--- a
+3 only
+--- b
+0 and 0
+--- c
+3, 5 and 2
+--- d
+3, 0, 5, 0 and 2
+=== - #7 pg=2 key=c
+You want to know whether any student in a list scored exactly 100, and you want to stop looking as soon as you find one. Which loop pattern fits?
+--- a
+Sum: add every score to a total that starts at 0
+--- b
+Build a new list: append every score to an empty list
+--- c
+Search: set a flag to True and break when found
+--- d
+Count: add 1 to a counter for every score in the list
+=== - #8 pg=2 key=d
+What does the last line, print(name), print?
+<pre>names = ["Omar", "Sara", "Yousef"]
+for name in names:
+    print("Hi", name)
+print(name)</pre>
+--- a
+['Omar', 'Sara', 'Yousef']
+--- b
+An error, since name exists only inside the loop
+--- c
+Omar
+--- d
+Yousef
+=== - #9 pg=3 key=d
+What does this code print (one number per line)?
+<pre>numbers = [4, 7, -1, 3, 8]
+for n in numbers:
+    if n &lt; 0:
+        break
+    print(n)</pre>
+--- a
+4, 7, 3 and 8
+--- b
+4, 7 and -1
+--- c
+4 only
+--- d
+4 and 7
+=== - #10 pg=3 key=a
+Which condition, placed in the blank of Loop 2, makes it print exactly what Loop 1 prints, for any list numbers?
+<pre># Loop 1
+for n in numbers:
+    if n &lt; 0:
+        continue
+    print(n)
+# Loop 2
+for n in numbers:
+    if ______:
+        print(n)</pre>
+--- a
+n &gt;= 0
+--- b
+n &lt;= 0
+--- c
+n &lt; 0
+--- d
+n &gt; 0
+=== - #11 pg=3 key=b
+What happens when this code is run?
+<pre>for i in range(3)
+    print(i)</pre>
+--- a
+0 1 2 is printed, one number per line
+--- b
+A SyntaxError, and nothing is printed
+--- c
+0 1 2 3 is printed, one number per line
+--- d
+It prints 0, then stops with an error
+=== - #12 pg=3 key=d
+What does this line print?
+<pre>print(list(range(0, 10, 2)))</pre>
+--- a
+[2, 4, 6, 8, 10]
+--- b
+[1, 3, 5, 7, 9]
+--- c
+[0, 2, 4, 6, 8, 10]
+--- d
+[0, 2, 4, 6, 8]
+=== - #13 pg=4 key=b
+What does this code print?
+<pre>scores = [10, 20, 30]
+for s in scores:
+    total = 0
+    total += s
+print(total)</pre>
+--- a
+0
+--- b
+30
+--- c
+60
+--- d
+An error is raised
+=== - #14 pg=4 key=c
+This code is meant to keep only the odd numbers. What does it print?
+<pre>nums = [1, 2, 4, 6, 7]
+for n in nums:
+    if n % 2 == 0:
+        nums.remove(n)
+print(nums)</pre>
+--- a
+[1, 7]
+--- b
+[1, 2, 4, 6, 7]
+--- c
+[1, 4, 7]
+--- d
+An error is raised
+=== - #15 pg=4 key=d
+What does this code print?
+<pre>for n in [3, 5, 7]:
+    if n % 2 == 0:
+        print("even found")
+        break
+else:
+    print("no even number")</pre>
+--- a
+even found, once
+--- b
+Nothing is printed
+--- c
+no even number, three times
+--- d
+no even number, once
+=== - #16 pg=4 key=a
+When is it better to write an explicit for loop instead of a comprehension?
+--- a
+When the logic is too complex to read in one line
+--- b
+Whenever the result is a list rather than a single value
+--- c
+When the new list will have more than ten elements
+--- d
+Whenever the loop goes over a range() of numbers
+=== - #17 pg=5 key=c
+A program must keep asking for a password until the user types the correct one. Which loop fits this task best?
+--- a
+A nested for loop, one level per attempt
+--- b
+A for loop over the characters of the password
+--- c
+A while loop, since the number of tries is not known
+--- d
+A for loop over range(3), one pass per attempt
+=== - #18 pg=5 key=b
+What does this code print?
+<pre>balance = 1000
+years = 0
+while balance &lt; 2000:
+    balance = balance + 300
+    years = years + 1
+print(years, balance)</pre>
+--- a
+4 2000
+--- b
+4 2200
+--- c
+3 1900
+--- d
+3 2200
+=== - #19 pg=5 key=b
+Which statement about break and continue is correct?
+--- a
+continue leaves the loop; break skips only the current iteration
+--- b
+break leaves the loop; continue skips only the current iteration
+--- c
+Both end the loop, but continue also prints a message
+--- d
+continue goes back to the first element and starts again
+=== - #20 pg=5 key=d
+A for loop can go over many kinds of values. Which of these raises an error when it is placed after in, as in for x in ___:?
+--- a
+The dictionary {"a": 1}
+--- b
+The string "KAUST"
+--- c
+The tuple (1, 2, 3)
+--- d
+The integer 5
+=== - #21 pg=5 key=c
+You want only the odd numbers from a list nums. Which approach is the safe one?
+--- a
+Loop over nums and break right after each nums.remove(n)
+--- b
+Loop over nums and call nums.remove(n) for each even n
+--- c
+Loop over nums and append each odd n to a new empty list
+--- d
+Loop over nums and use continue to drop each even n
+=== - #22 pg=5 key=b
+What does this code print (one pair per line)?
+<pre>items = ["pen", "book", "lamp", "cup"]
+for pos, item in enumerate(items, start=1):
+    if pos % 2 == 0:
+        print(pos, item)</pre>
+--- a
+1 pen and 3 lamp
+--- b
+2 book and 4 cup
+--- c
+0 pen and 2 lamp
+--- d
+2 lamp only
+=== - #23 pg=6 key=c
+Writing total = 0 inside a loop instead of before it is called a silent mistake. Why?
+--- a
+Python fixes the line by itself, so nothing is reported
+--- b
+Python shows a small warning that is easy to miss
+--- c
+It runs with no error message, but the result is wrong
+--- d
+The error only appears when the list is very long
+=== - #24 pg=6 key=c
+This is the whole program, run on its own. What happens?
+<pre>names = []
+for name in names:
+    print(name)
+print("Last:", name)</pre>
+--- a
+It prints Last: None, as nothing was set
+--- b
+It prints Last: [], the empty list
+--- c
+An error, since name never got a value
+--- d
+It prints Last: followed by nothing
+=== - #25 pg=6 key=c
+Which line, placed in the blank, makes this code print Aisha 92 and then Omar 78?
+<pre>grades = {"Aisha": 92, "Omar": 78}
+____________
+    print(name, score)</pre>
+--- a
+for name in grades.items():
+--- b
+for name, score in grades:
+--- c
+for name, score in grades.items():
+--- d
+for name, score in grades.keys():
+=== - #26 pg=6 key=c
+What is printed by the last line?
+<pre>count = 1
+while count &lt;= 5:
+    count = count + 2
+print(count)</pre>
+--- a
+6
+--- b
+5
+--- c
+7
+--- d
+3
+=== - #27 pg=7 key=d
+A for loop goes over a set. Which statement is correct?
+--- a
+The loop raises an error, because sets have no index
+--- b
+The elements come out in the order they were typed
+--- c
+The elements always come out sorted from small to large
+--- d
+Each element is visited once, in no guaranteed order
+=== - #28 pg=7 key=c
+Which line builds the same list as this loop?
+<pre>squares = []
+for n in numbers:
+    squares.append(n * n)</pre>
+--- a
+squares = {n * n for n in numbers}
+--- b
+squares = [for n in numbers: n * n]
+--- c
+squares = [n * n for n in numbers]
+--- d
+squares = [n in numbers for n * n]

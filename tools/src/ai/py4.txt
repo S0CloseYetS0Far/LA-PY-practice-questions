@@ -1,0 +1,135 @@
+=== - #1 t=mcq d=easy key=b
+What does this code print?
+<pre><code>temp = 30
+if temp &gt; 35:
+    print("Hot")
+elif temp &gt; 25:
+    print("Warm")
+elif temp &gt; 15:
+    print("Mild")
+else:
+    print("Cold")</code></pre>
+--- a
+Hot
+--- b
+Warm
+--- c
+Warm, then Mild
+--- d
+Cold
+--- e
+30 &gt; 35 is False, and 30 &gt; 25 is True, so <code>Warm</code> prints and the rest of the chain is skipped, even though 30 &gt; 15 is also True. Output checked: <code>Warm</code>.
+=== - #2 t=mcq d=medium key=a
+What does this code print?
+<pre><code>items = [0]
+if items:
+    print("A")
+else:
+    print("B")</code></pre>
+--- a
+A
+--- b
+B
+--- c
+A, then B
+--- d
+An error, because a list cannot be a condition
+--- e
+A non-empty list counts as True, even if its only item is 0. Only the empty list <code>[]</code> counts as False. Output checked: <code>A</code>.
+=== - #3 t=mcq d=medium key=c
+Which line raises an error, and which error is it?
+<pre><code>score = 75
+if score &gt;= 50:
+print("Pass")</code></pre>
+--- a
+Line 1, <code>NameError</code>
+--- b
+Line 2, <code>SyntaxError</code>, because of the colon
+--- c
+Line 3, <code>IndentationError</code>
+--- d
+No error; it prints <code>Pass</code>
+--- e
+The body of an <code>if</code> must be indented. Python raises <code>IndentationError: expected an indented block after 'if' statement on line 2</code>, before anything runs. Output checked.
+=== - #4 t=mcq d=hard key=b
+What does this code print?
+<pre><code>print(not True or False and True)</code></pre>
+--- a
+True
+--- b
+False
+--- c
+None
+--- d
+An error, because <code>not</code> cannot be followed by <code>or</code>
+--- e
+<code>not</code> goes first: <code>not True</code> is False. Then <code>and</code>: <code>False and True</code> is False. Last, <code>False or False</code> is False. Output checked: <code>False</code>.
+=== - #5 t=mcq d=medium key=d
+What does this code print?
+<pre><code>x = 8
+if x &gt; 5:
+    if x &gt; 10:
+        print("big")
+    else:
+        print("medium")
+print("done")</code></pre>
+--- a
+big, then done
+--- b
+done
+--- c
+medium
+--- d
+medium, then done
+--- e
+The outer condition is True, so Python goes into the nested <code>if</code>. 8 &gt; 10 is False, so its <code>else</code> prints <code>medium</code>. The last line is not indented, so it always runs. Output checked.
+=== - #6 t=mcq d=medium key=c
+What does this code print?
+<pre><code>print(3 &lt; 5 &lt; 4)</code></pre>
+--- a
+True
+--- b
+5
+--- c
+False
+--- d
+An error, because two comparisons cannot be chained
+--- e
+A chained comparison means <code>3 &lt; 5 and 5 &lt; 4</code>. The second part is False, so the whole is False. Output checked.
+=== - #7 t=tf d=hard key=a
+The body of <code>if "False":</code> runs.
+--- e
+True. <code>"False"</code> is a non-empty string, and any non-empty string counts as True. Only <code>""</code> counts as False. Checked by running it.
+--- run
+if "False":
+    print("runs")
+=== - #8 t=tf d=easy key=b
+An <code>elif</code> can be used on its own, without an <code>if</code> before it.
+--- e
+False. <code>elif</code> and <code>else</code> only continue an <code>if</code> statement; on their own they are a <code>SyntaxError</code>.
+--- run
+x = 1
+elif x:
+    pass
+=== - #9 t=short d=medium
+What does this code print?
+<pre><code>n = 14
+if n % 2 == 0 and n % 7 == 0:
+    print("A")
+if n &gt; 10 or n &lt; 0:
+    print("B")
+else:
+    print("C")</code></pre>
+--- ans
+<pre><code>A
+B</code></pre>
+--- e
+14 is divisible by 2 and by 7, so <code>A</code> prints. The second <code>if</code> is a separate statement, so it is checked too: 14 &gt; 10 is True, so <code>B</code> prints and its <code>else</code> is skipped. Output checked.
+=== - #10 t=short d=hard
+The user types 7 and presses Enter. What does this code print?
+<pre><code>x = input("Number: ")
+print(x + "1")</code></pre>
+--- ans
+<code>71</code> (after the prompt <code>Number: </code>)
+--- e
+<code>input()</code> always returns a string, so <code>x</code> is <code>"7"</code>, and <code>+</code> joins the two strings into <code>"71"</code>. To add numbers, use <code>int(x) + 1</code>. Output checked (typing 7).

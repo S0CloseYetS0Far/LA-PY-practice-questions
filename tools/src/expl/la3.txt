@@ -1,0 +1,174 @@
+=== 3.1 #1
+The second equation's left side is twice the first. With <i>k</i> = 6 it is exactly twice the first equation, so the two describe the same line and there are infinitely many solutions. For any other <i>k</i> the lines are parallel and there is no solution.
+=== 3.1 #2
+From the first equation <i>x</i><sub>1</sub> = 1 − <i>s</i>, and from the second <i>x</i><sub>3</sub> = 2 − <i>s</i>. Check with <i>s</i> = 0: (1, 0, 2) satisfies both equations.
+=== 3.1 #3
+A solution must satisfy both equations at once, so it is a point on both lines: where they cross.
+=== 3.1 #4
+Each row of <b>A</b> holds one equation's coefficients, in the order <i>x</i><sub>1</sub>, <i>x</i><sub>2</sub>: (1, 2) and (3, −1).
+=== 3.1 #5
+A linear equation only adds constant multiples of the variables. sin(<i>x</i><sub>1</sub>) applies a function to a variable. Constants such as \(\sqrt{2}\), π or a coefficient of 0 are fine.
+=== 3.1 #6
+<i>x</i><sub>1</sub> = −1 is 1·<i>x</i><sub>1</sub> + 0·<i>x</i><sub>2</sub> = −1, so its row of <b>A</b> is (1, 0) and its entry of <b>b</b> is −1.
+=== 3.1 #7
+Substitute each pair: 2(−2) + 3(3) = −4 + 9 = 5. The others give 7, 0 and −1.
+=== 3.1 #8
+There are 4 equations and 3 unknowns, so <b>A</b> is 4 × 3, <b>x</b> has 3 entries (one per unknown) and <b>b</b> has 4 (one per equation).
+=== 3.1 #9
+Adding the equations gives 2<i>x</i> = 6, so <i>x</i> = 3, and then <i>y</i> = 5 − 3 = 2. Checked with NumPy.
+=== 3.1 #10
+Consistent means the system has at least one solution: one or infinitely many.
+=== 3.1 #11
+The coefficients of <i>x</i> form the first column, (1, 1), and those of <i>y</i> the second, (−1, 1). The right-hand side is (0, 1).
+=== 3.1 #12
+With <i>k</i> = 2 the first equation doubled is 2<i>x</i> + 4<i>y</i> = 2, while the second says 2<i>x</i> + 4<i>y</i> = 3. Both cannot hold, so the lines are parallel and there is no solution. Checked with NumPy.
+=== 3.1 #13
+A solution is one point that satisfies all three equations at the same time, so all three lines must pass through it. Three lines can meet in pairs at three different points and still have no common point.
+=== 3.1 #14
+In a linear equation each variable appears on its own, multiplied only by a constant. <i>x</i><sub>1</sub><i>x</i><sub>2</sub> is a product of two variables.
+=== 3.1 #15
+With <i>x</i><sub>1</sub> = −1, the first equation gives <i>x</i><sub>2</sub> = 1 − (−1) = 2, and the third, −1 − <i>x</i><sub>2</sub> = 0, gives <i>x</i><sub>2</sub> = −1. The two values disagree.
+=== 3.1 #16
+In <i>a</i><sub><i>ij</i></sub>, <i>i</i> is the equation (the row) and <i>j</i> is the variable it multiplies (the column).
+=== 3.1 #17
+There are only two equations for three unknowns. Choose <i>x</i><sub>3</sub> freely, and the equations then give <i>x</i><sub>2</sub> = 2 − <i>x</i><sub>3</sub> and <i>x</i><sub>1</sub> = 1 − <i>x</i><sub>2</sub>. The equations are not multiples of each other, and the matrix is wide, not tall.
+=== 3.1 #18
+<b>A</b><b>x</b> is a combination of the columns of <b>A</b>, with the entries of <b>x</b> as weights: <b>b</b> = 3<b>a</b><sub>1</sub> − 2<b>a</b><sub>2</sub>.
+=== 3.1 #19
+Consistent means at least one solution, and infinitely many is certainly at least one.
+=== 3.1 #20
+Row 1 is <i>x</i><sub>1</sub> + <i>x</i><sub>2</sub> + 0<i>x</i><sub>3</sub> and row 2 is 0<i>x</i><sub>1</sub> + <i>x</i><sub>2</sub> + <i>x</i><sub>3</sub>, so <b>A</b> = \(\begin{bmatrix}1 & 1 & 0\\ 0 & 1 & 1\end{bmatrix}\).
+=== 3.1 #21
+(2, 1): 2 + 2 = 4 and 6 − 1 = 5, so it is on both lines. (4, 0) and (0, −5) are each on only one line, and (1, 2) is on neither.
+=== 3.1 #22
+More equations than unknowns is overdetermined. Each equation is a row, so <b>A</b> has more rows than columns: it is tall.
+=== 3.1 #23
+<i>a</i><sub>21</sub> is the coefficient of <i>x</i><sub>1</sub> in the second equation, <i>x</i><sub>1</sub> + 5<i>x</i><sub>2</sub> = −3, which is 1.
+=== 3.1 #24
+If <b>u</b> and <b>v</b> are both solutions, then every point on the line through them, <i>t</i><b>u</b> + (1 − <i>t</i>)<b>v</b>, is a solution too. A linear system never has exactly two solutions.
+=== 3.1 #25
+2(<i>x</i><sub>1</sub> − 3<i>x</i><sub>2</sub>) = <i>x</i><sub>3</sub> + 5 simplifies to 2<i>x</i><sub>1</sub> − 6<i>x</i><sub>2</sub> − <i>x</i><sub>3</sub> = 5, which is linear. The others contain a square root, a square, or an exponential of a variable.
+=== 3.1 #26
+The first two equations force <i>x</i><sub>1</sub> = −1 and <i>x</i><sub>2</sub> = 2. The third then needs <i>c</i> = <i>x</i><sub>1</sub> − <i>x</i><sub>2</sub> = −3. Checked with NumPy.
+=== 3.1 #27
+<i>a</i><sub>23</sub> is the coefficient of <i>x</i><sub>3</sub> in the second equation, 3<i>x</i><sub>1</sub> − <i>x</i><sub>3</sub> = 5, which is −1.
+=== 3.1 #28
+The second equation gives <i>x</i><sub>2</sub> = 2 − <i>t</i>, and then <i>x</i><sub>1</sub> = 1 − <i>x</i><sub>2</sub> = <i>t</i> − 1. Check with <i>t</i> = 0: (−1, 2, 0) satisfies both equations.
+=== 3.1 #29
+The first two equations give <i>x</i> = 3, <i>y</i> = 1. Only 2<i>x</i> + <i>y</i> = 7 also holds at (3, 1); the other three would make the system inconsistent. Checked with NumPy.
+=== 3.2 & 3.3 #1
+R<sub>2</sub> ← R<sub>2</sub> − \(\tfrac{3}{2}\)R<sub>1</sub> gives −\(\tfrac{7}{2}\)<i>x</i><sub>2</sub> = −\(\tfrac{21}{2}\), so <i>x</i><sub>2</sub> = 3. Then 2<i>x</i><sub>1</sub> + 9 = 7 gives <i>x</i><sub>1</sub> = −1. Checked with NumPy.
+=== 3.2 & 3.3 #2
+Upper triangular means every entry below the main diagonal is 0. Only option a has zeros in all three places, (2, 1), (3, 1) and (3, 2).
+=== 3.2 & 3.3 #3
+3<i>x</i><sub>2</sub> − 2(2) = 5, so 3<i>x</i><sub>2</sub> = 9 and <i>x</i><sub>2</sub> = 3.
+=== 3.2 & 3.3 #4
+The matrix was already upper triangular, so back substitution could start at once: 3<i>x</i><sub>3</sub> = −12 gives <i>x</i><sub>3</sub> = −4 either way. Scaling a row by a nonzero number never changes the solutions.
+=== 3.2 & 3.3 #5
+Every row operation can be undone by another row operation, so the old and new systems imply each other and have the same solutions. The operations do change <b>A</b> and <b>b</b>.
+=== 3.2 & 3.3 #6
+The pivot is the first nonzero entry in its row. Multiples of the pivot's row are subtracted from the rows below to make zeros under it.
+=== 3.2 & 3.3 #7
+Back substitution: −<i>x</i><sub>3</sub> = 1 gives <i>x</i><sub>3</sub> = −1; 2<i>x</i><sub>2</sub> − 1 = 5 gives <i>x</i><sub>2</sub> = 3; <i>x</i><sub>1</sub> − 3 − 2 = 3 gives <i>x</i><sub>1</sub> = 8. Checked with NumPy.
+=== 3.2 & 3.3 #8
+R<sub>2</sub> ← R<sub>2</sub> − 2R<sub>1</sub> gives −3<i>x</i><sub>2</sub> = −9, so <i>x</i><sub>2</sub> = 3, and 2<i>x</i><sub>1</sub> + 3 = 5 gives <i>x</i><sub>1</sub> = 1. Checked with NumPy.
+=== 3.2 & 3.3 #9
+Row operations act on both sides, so the new system <b>U</b><b>x</b> = <b>c</b> has the same solutions as <b>A</b><b>x</b> = <b>b</b>, and it is the triangular one.
+=== 3.2 & 3.3 #10
+The multiplier is the entry to clear divided by the pivot: <i>m</i> = 4/2 = 2. Then 4 − 2·2 = 0.
+=== 3.2 & 3.3 #11
+Upper triangular means zeros below the diagonal: positions (2, 1), (3, 1) and (3, 2).
+=== 3.2 & 3.3 #12
+From the bottom: <i>x</i><sub>4</sub> = 3; 2<i>x</i><sub>3</sub> + 3 = 7 gives <i>x</i><sub>3</sub> = 2; <i>x</i><sub>2</sub> + 4 − 3 = 1 gives <i>x</i><sub>2</sub> = 0; <i>x</i><sub>1</sub> + 0 − 2 + 6 = 5 gives <i>x</i><sub>1</sub> = 1. Checked with NumPy.
+=== 3.2 & 3.3 #13
+Subtract twice row 1 from row 2, the right-hand side included: (6 − 6, 5 − 2, 16 − 10) = (0, 3, 6).
+=== 3.2 & 3.3 #14
+The operation subtracted 3R<sub>1</sub> from R<sub>2</sub>; adding 3R<sub>1</sub> back restores R<sub>2</sub>. R<sub>1</sub> itself was not changed.
+=== 3.2 & 3.3 #15
+<i>x</i><sub>3</sub> = 3/3 = 1; 4<i>x</i><sub>2</sub> − 1 = 7 gives <i>x</i><sub>2</sub> = 2; 2<i>x</i><sub>1</sub> − 2 + 3 = 9 gives <i>x</i><sub>1</sub> = 4. Checked with NumPy.
+=== 3.2 & 3.3 #16
+Row 3 already has a 0 in column 1. Row 2 also starts with 0, so R<sub>3</sub> ← R<sub>3</sub> − 8R<sub>2</sub> clears the −8 without disturbing that 0. Row 1 starts with 1, so adding a multiple of it would put a nonzero entry back in column 1.
+=== 3.2 & 3.3 #17
+Each equation, from the bottom up, reads (pivot) × (new unknown) + (known terms) = (right side), so you divide by the pivot, the diagonal entry of <b>U</b>.
+=== 3.2 & 3.3 #18
+Multiplying a row by 0 wipes out an equation and cannot be undone, so it can change the solutions. Scaling by a nonzero number, such as −\(\tfrac{1}{2}\), is allowed.
+=== 3.2 & 3.3 #19
+Each row is a whole equation, the right-hand side included. When you combine equations, their right-hand sides combine in the same way, so <b>b</b> must change along with <b>A</b>.
+=== 3.2 & 3.3 #20
+The pivot is the first nonzero entry: the −1 in column 2. The last column is the right-hand side, not a coefficient.
+=== 3.2 & 3.3 #21
+R<sub>2</sub> ← R<sub>2</sub> − 2R<sub>1</sub> and R<sub>3</sub> ← R<sub>3</sub> − 4R<sub>1</sub> give rows (0, 1, 1 | 1) and (0, 3, 5 | 7). R<sub>3</sub> ← R<sub>3</sub> − 3R<sub>2</sub> gives (0, 0, 2 | 4), so <i>x</i><sub>3</sub> = 2. Checked with NumPy: the solution is (1, −1, 2).
+=== 3.2 & 3.3 #22
+A pivot must be nonzero. Swapping the rows puts the 3 in the top-left corner. Dividing by 0 is impossible, and multiplying a row by 0 is not allowed.
+=== 3.2 & 3.3 #23
+To clear −4 below the pivot 2 you add 2R<sub>1</sub> (−4 + 4 = 0); to clear the 2 in row 3 you subtract R<sub>1</sub>. Rows 2 and 3 are then (0, 3, 1, −1) and (0, 3, 2, 1), and R<sub>3</sub> − R<sub>2</sub> clears the last 3. Checked with NumPy.
+=== 3.2 & 3.3 #24
+(2, 3, 1, 5) − 2(1, 2, 1, 2) = (0, −1, −1, 1).
+=== 3.2 & 3.3 #25
+Row 1 stays the same, and row 2 becomes (−2 + 2, 5 − 2, 1 + 6) = (0, 3, 7).
+=== 3.2 & 3.3 #26
+The multiplier is 2/1 = 2, and R<sub>2</sub> − 2R<sub>1</sub> turns the 2 into 0. The operation changes the row being cleared, R<sub>2</sub>, not the pivot's row.
+=== 3.2 & 3.3 #27
+"Add −2 times row 1 to row 2" changes row 2: R<sub>2</sub> ← R<sub>2</sub> + (−2)R<sub>1</sub> = R<sub>2</sub> − 2R<sub>1</sub>.
+=== 3.2 & 3.3 #28
+Interchanging two equations does not change the solutions, so any equation with a suitable nonzero pivot can be moved to the top. The variables keep their names, so nothing is reversed.
+=== 3.2 & 3.3 #29
+The last equation has only one unknown, so solve it first. Each equation above has just one more unknown, so working upward gives one new value per step.
+=== 3.2 & 3.3 #30
+(−1 + 1, −1 + 1, 1 + 1, −2 + 4) = (0, 0, 2, 2). The bar in option d only marks the last entry as the right-hand side.
+=== 3.2 & 3.3 #31
+R<sub>2</sub> ← R<sub>2</sub> − 2R<sub>1</sub> gives <i>y</i> = 3; then 2<i>x</i> + 3 = 5 gives <i>x</i> = 1. Checked with NumPy.
+=== 3.2 & 3.3 #32
+R<sub>2</sub> ← R<sub>2</sub> − 2R<sub>1</sub> gives 0 = 7 − 6 = 1, which is impossible, so there is no solution. The two lines are parallel.
+=== 3.2 & 3.3 #33
+The equations are <i>w</i><sub>0</sub> + <i>w</i><sub>1</sub> = 2, <i>w</i><sub>0</sub> + 2<i>w</i><sub>1</sub> = 4 and <i>w</i><sub>0</sub> + 3<i>w</i><sub>1</sub> = 7. Elimination gives <i>w</i><sub>1</sub> = 2 and then 0 = 1. The three points are not on one line (the slopes are 2 and then 3). Checked with NumPy.
+=== 3.2 & 3.3 #34
+Multiplying a row by a nonzero number is undone by dividing by the same number, so the solutions stay the same. Multiplying by 0 is not allowed.
+=== 3.2 & 3.3 #35
+The row says 0<i>x</i><sub>1</sub> + 0<i>x</i><sub>2</sub> + 0<i>x</i><sub>3</sub> = 5, so 0 = 5, which no choice of the unknowns can satisfy. The system has no solution.
+=== 3.2 & 3.3 #36
+Elimination gives rows (0, 1, 2 | 1) and (0, 2, <i>k</i> − 1 | 3), then (0, 0, <i>k</i> − 5 | 1). If <i>k</i> = 5 that row reads 0 = 1 (no solution); otherwise <i>x</i><sub>3</sub> = 1/(<i>k</i> − 5) and the solution is unique. Checked with NumPy.
+=== 3.2 & 3.3 #37
+A pivot is the first nonzero entry of a nonzero row.
+=== 3.2 & 3.3 #38
+Three times the first equation is 3<i>x</i> + 3<i>y</i> = 6. With <i>h</i> = 6 the two equations say the same thing (infinitely many solutions); for any other <i>h</i> they contradict each other.
+=== 3.2 & 3.3 #39
+Two equations can give at most two pivots, which leaves at least one of the three variables free. So if there is a solution, there are infinitely many; and the equations may also contradict each other (no solution).
+=== 3.2 & 3.3 #40
+A row of zeros says 0 = 0, which is always true, so it gives no new information: the third equation was a combination of the first two. It does not make the system inconsistent, and it does not make every variable free.
+=== 3.2 & 3.3 #41
+The first pivot must be nonzero, so swap R<sub>1</sub> with a row that has a nonzero entry in column 1. A zero there does not mean the system has no solution, and <i>x</i><sub>1</sub> still appears in the other equations.
+=== 3.2 & 3.3 #42
+The first two equations give <i>x</i> = <i>y</i> = 1, but then 2<i>x</i> + 3<i>y</i> = 5, not 6. No point satisfies all three. Checked with NumPy.
+=== 3.2 & 3.3 #43
+The first equation gives <i>y</i> = 2 directly, and 2<i>x</i> + 2 = 8 gives <i>x</i> = 3.
+=== 3.2 & 3.3 #44
+R<sub>2</sub> − 2R<sub>1</sub> gives (0, 0, 1 | 2), and R<sub>3</sub> + R<sub>1</sub> gives (0, 0, 3 | 3). Then R<sub>3</sub> − 3R<sub>2</sub> gives (0, 0, 0 | −3), which reads 0 = −3. No solution. Checked with NumPy.
+=== 3.2 & 3.3 #45
+R<sub>2</sub> ← R<sub>2</sub> − 2R<sub>1</sub> gives (<i>k</i> − 4)<i>y</i> = 0. With <i>k</i> = 4 this is 0 = 0, so <i>y</i> is free and there are infinitely many solutions. Any other <i>k</i> gives exactly one.
+=== 3.2 & 3.3 #46
+R<sub>2</sub> ← R<sub>2</sub> − 2R<sub>1</sub> gives (<i>k</i> − 4)<i>y</i> = −1. With <i>k</i> = 4 this reads 0 = −1, so there is no solution.
+=== 3.2 & 3.3 #47
+A free variable is one whose column has no pivot: you can give it any value, and back substitution finds the pivot variables from it.
+=== 3.2 & 3.3 #48
+Adding the same number to every entry of a row is not one of the three operations. It changes the equation in a way that cannot be described by combining equations, so it can change the solutions.
+=== 3.2 & 3.3 #49
+R<sub>2</sub> ← R<sub>2</sub> − 2R<sub>1</sub> gives (<i>k</i> − 6)<i>y</i> = 0. There is a second pivot, and exactly one solution, whenever <i>k</i> ≠ 6. With <i>k</i> = 6 there are infinitely many.
+=== 3.2 & 3.3 #50
+First write [<b>A</b> | <b>b</b>], then use row operations to make it upper triangular, then back substitute from the last equation upward.
+=== 3.2 & 3.3 #51
+Subtracting the first equation from the second gives 2<i>w</i><sub>1</sub> = 6, so <i>w</i><sub>1</sub> = 3 and <i>w</i><sub>0</sub> = 4 − 3 = 1. The line is <i>ŷ</i> = 1 + 3<i>x</i>. Checked with NumPy.
+=== 3.2 & 3.3 #52
+R<sub>2</sub> ← R<sub>2</sub> − <i>k</i>R<sub>1</sub> gives (1 − <i>k</i><sup>2</sup>)<i>y</i> = 1 − <i>k</i>. With <i>k</i> = −1 this is 0 = 2 (no solution). With <i>k</i> = 1 it is 0 = 0 (infinitely many: both equations are <i>x</i> + <i>y</i> = 1). Checked with NumPy.
+=== 3.2 & 3.3 #53
+Swap R<sub>1</sub> and R<sub>2</sub> first. Elimination then gives <i>x</i><sub>3</sub> = 2, <i>x</i><sub>2</sub> = 1 and <i>x</i><sub>1</sub> = 3. Check: 2 + 2 = 4, 3 + 1 + 2 = 6 and 6 + 1 + 6 = 13. Checked with NumPy.
+=== 3.2 & 3.3 #54
+(0, −1, 2) gives −2 + 4 = 2, −4 + 12 = 8 and −6 + 16 = 10. Each of the other three fails at least one equation. Checked with NumPy.
+=== 3.2 & 3.3 #55
+The pivots are in columns 1 and 3, and column 2 has none, so <i>x</i><sub>2</sub> is free. Then <i>x</i><sub>3</sub> = 2 and <i>x</i><sub>1</sub> = −2 − 2<i>x</i><sub>2</sub>.
+=== 3.2 & 3.3 #56
+(0, 1) gives <i>w</i><sub>0</sub> = 1, and (2, 7) gives 1 + 2<i>w</i><sub>1</sub> = 7, so <i>w</i><sub>1</sub> = 3. At <i>x</i> = 3: <i>ŷ</i> = 1 + 9 = 10.
+=== 3.2 & 3.3 #57
+Both points give the same left side, <i>w</i><sub>0</sub> + 2<i>w</i><sub>1</sub>, but the right sides are 5 and 7. Elimination gives 0 = 2, so no line works: a function cannot take two values at <i>x</i> = 2.
+=== 3.2 & 3.3 #58
+Swap the current row with a lower row that has a nonzero entry in that column, and continue. A zero in the pivot position does not by itself say anything about the number of solutions.

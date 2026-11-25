@@ -1,0 +1,112 @@
+=== - #1 t=mcq d=easy key=d
+What does this code print?
+<pre><code>price = 4
+qty = 3
+print(f"{qty} x {price} = {qty * price}")</code></pre>
+--- a
+{qty} x {price} = {qty * price}
+--- b
+3 x 4 = qty * price
+--- c
+3 x 4 = 34
+--- d
+3 x 4 = 12
+--- e
+In an f-string, each <code>{…}</code> is replaced by the value of the expression inside it, so <code>{qty * price}</code> becomes 12. Output checked: <code>3 x 4 = 12</code>.
+=== - #2 t=mcq d=medium key=c
+Which line raises an error, and which error is it?
+<pre><code>count = 3
+label = "Items: "
+print(label + count)</code></pre>
+--- a
+Line 1, <code>SyntaxError</code>
+--- b
+Line 2, <code>NameError</code>
+--- c
+Line 3, <code>TypeError</code>
+--- d
+No line; it prints <code>Items: 3</code>
+--- e
+<code>+</code> cannot join a string and an int. Python raises <code>TypeError: can only concatenate str (not "int") to str</code>. Use <code>label + str(count)</code> or an f-string. Output checked.
+=== - #3 t=mcq d=easy key=a
+What does this code print?
+<pre><code>greeting = "  Hi  "
+print(len(greeting), len(greeting.strip()))</code></pre>
+--- a
+6 2
+--- b
+2 2
+--- c
+6 6
+--- d
+4 2
+--- e
+The string has two spaces, <code>Hi</code>, and two more spaces: 6 characters. <code>strip()</code> removes the spaces at both ends and leaves <code>"Hi"</code>, with 2. Output checked: <code>6 2</code>.
+=== - #4 t=mcq d=hard key=b
+What does this code print?
+<pre><code>print(int(float("3.7")))</code></pre>
+--- a
+4
+--- b
+3
+--- c
+3.7
+--- d
+An error, because a string cannot be converted to a number
+--- e
+<code>float("3.7")</code> gives 3.7, and <code>int()</code> then drops the decimal part instead of rounding, giving 3. (<code>int("3.7")</code> on its own would raise a <code>ValueError</code>.) Output checked: <code>3</code>.
+=== - #5 t=mcq d=easy key=c
+Which variable name follows Python's snake_case naming convention?
+--- a
+<code>MaxSpeed</code>
+--- b
+<code>maxSpeed</code>
+--- c
+<code>max_speed</code>
+--- d
+<code>max-speed</code>
+--- e
+snake_case uses lowercase words joined by underscores. <code>max-speed</code> is not even a valid name: Python reads the <code>-</code> as subtraction.
+=== - #6 t=mcq d=medium key=d
+What does this code print?
+<pre><code>word = "notebook"
+print(word[-3:], len(word))</code></pre>
+--- a
+boo 8
+--- b
+ook 7
+--- c
+noteb 8
+--- d
+ook 8
+--- e
+<code>word[-3:]</code> takes the last three characters, and the word has 8 characters. Output checked: <code>ook 8</code>.
+=== - #7 t=tf d=easy key=b
+The comparison <code>"Ali" == "ali"</code> gives <code>True</code>.
+--- e
+False. String comparison is case-sensitive: <code>"A"</code> and <code>"a"</code> are different characters. Output checked: <code>False</code>.
+--- run
+print("Ali" == "ali")
+=== - #8 t=tf d=medium key=a
+<code>print(type(None))</code> displays <code>&lt;class 'NoneType'&gt;</code>.
+--- e
+True. <code>None</code> means "no value", and it has its own type, <code>NoneType</code>. Output checked.
+--- run
+print(type(None))
+=== - #9 t=short d=hard
+What does this code print?
+<pre><code>print(10 - 2 * 3 ** 2)</code></pre>
+--- ans
+<code>-8</code>
+--- e
+<code>**</code> comes first: <code>3 ** 2</code> = 9. Then <code>*</code>: <code>2 * 9</code> = 18. Last, 10 − 18 = −8. Output checked.
+=== - #10 t=short d=medium
+What does this code print?
+<pre><code>x = 5
+y = x
+x = x + 1
+print(x, y)</code></pre>
+--- ans
+<code>6 5</code>
+--- e
+<code>y = x</code> copies the value 5 into <code>y</code> at that moment. Changing <code>x</code> afterwards does not change <code>y</code>. Output checked: <code>6 5</code>.

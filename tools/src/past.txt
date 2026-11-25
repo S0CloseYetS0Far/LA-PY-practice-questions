@@ -1,0 +1,83 @@
+# Selected past questions, from 'Kaust 2025_pastpapers.pdf' (page images, no answer key).
+# Header: === <chapter> <subsection or -> #<question number in the paper> pg=<PDF page> key=<my answer>
+# Only questions covered by the lectures are kept. Wording is as in the paper; Q31's code, which the
+# screenshot shows run together on one line, is laid out on separate lines with the same tokens.
+=== la4 4.1 #4 pg=1 key=b
+What does it mean for a set of vectors to be linearly independent?
+--- a
+The vectors are parallel.
+--- b
+None of the vectors can be written as a combination of the others.
+--- c
+The vectors all have the same magnitude.
+--- d
+The vectors intersect at the origin.
+=== py2 - #9 pg=3 key=d
+Would the following Python code raise an error?
+<pre><code>print("It is a "beautiful" day.")</code></pre>
+--- a
+Yes, due to a missing closing parenthesis
+--- b
+No, the code would work correctly
+--- c
+Yes, because the print function is incorrectly used
+--- d
+Yes, due to incorrect use of double quotes inside the string
+=== la3 3.1 #13 pg=4 key=d
+Consider the following system of equations:<br><i>x</i><sup>2</sup> + <i>y</i> = 4<br>2<i>x</i> + <i>y</i> = 5<br>Can this system be solved using echelon form (Gaussian elimination)?
+--- a
+Yes, because both equations are linear.
+--- b
+Yes, because quadratic equations can be converted to linear equations.
+--- c
+No, because the second equation has no quadratic term.
+--- d
+No, because echelon form can only be applied to linear systems.
+=== py2 - #14 pg=4 key=c
+What is the result of the following expression in Python?
+<pre><code>3 + 2 * 4 - (5 + 1)</code></pre>
+--- a
+6
+--- b
+14
+--- c
+5
+--- d
+-1
+=== py3 - #20 pg=6 key=d
+Which command returns a list of all the keys in a dictionary?
+--- a
+<code>dict.keys</code>
+--- b
+<code>dict.values()</code>
+--- c
+<code>dict.items()</code>
+--- d
+<code>dict.keys()</code>
+=== py3 - #25 pg=7 key=b
+Which Python code correctly deletes "Ali" from the list?
+<pre><code>names = ["Mohamed", "Ahmed", "Ali", "Omar"]</code></pre>
+--- a
+<code>del names[3]</code>
+--- b
+<code>del names[-2]</code>
+--- c
+<code>del names[1]</code>
+--- d
+<code>del names[-1]</code>
+=== py3 - #31 pg=8 key=c
+What will the following code output?
+<pre><code>data = [['apple', 'banana'], ['carrot'], ['date', 'eggplant', 'fig']]
+try:
+    fruit = data[-2][1]
+    print(fruit)
+except IndexError:
+    print("Index out of range.")</code></pre>
+--- a
+'carrot'
+--- b
+'banana'
+--- c
+'Index out of range.'
+--- d
+'apple'

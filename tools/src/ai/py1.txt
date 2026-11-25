@@ -1,0 +1,112 @@
+# AI-made questions for Lecture 1. Header: === <sub> #n t=<mcq|tf|short> d=<easy|medium|hard> [key=x]
+# tf: key=a means True, key=b means False (no option blocks). short: the answer is in the "--- ans" block.
+# Every snippet was run (tools/run_ai.py) and the output checked against the key.
+=== - #1 t=mcq d=easy key=c
+A classmate shares a file named <code>analysis.ipynb</code>. What kind of file is it?
+--- a
+A Python script that you run from a terminal
+--- b
+Python byte code that Python saved as a cache
+--- c
+An interactive Python notebook, like the ones used in Google Colab
+--- d
+A program written in machine language
+--- e
+<code>.ipynb</code> is the notebook format. A script ends in <code>.py</code> and cached byte code in <code>.pyc</code>.
+=== - #2 t=mcq d=easy key=b
+What does this line display when Python runs it?
+<pre><code>print("5 + 5")</code></pre>
+--- a
+10
+--- b
+5 + 5
+--- c
+"5 + 5"
+--- d
+An error, because text cannot contain a + sign
+--- e
+The quotes make <code>5 + 5</code> a piece of text, so <code>print</code> shows it exactly as written, without the quotes. Without the quotes it would compute 10. Output checked: <code>5 + 5</code>.
+=== - #3 t=mcq d=medium key=a
+Which statement about low-level languages, compared with Python, is true?
+--- a
+They are closer to what the machine understands, and harder for people to write
+--- b
+They are closer to how people talk, so they are easier to write
+--- c
+They are made of English words such as print and input
+--- d
+They cannot be run by a computer until they are turned into Python
+--- e
+The levels go from natural language, through high-level languages such as Python, to low-level languages and finally machine language (bits). The lower the level, the closer to the machine and the harder to write.
+=== - #4 t=mcq d=medium key=d
+In the lecture's description of how Python runs a script, which order is correct?
+--- a
+Python Virtual Machine → source code → byte code → output
+--- b
+Byte code → source code → Python Virtual Machine → output
+--- c
+Source code → Python Virtual Machine → byte code → output
+--- d
+Source code → byte code → Python Virtual Machine → output
+--- e
+Your <code>.py</code> source code is first turned into byte code (which Python may cache as a <code>.pyc</code> file). The Python Virtual Machine then runs the byte code, together with the libraries it needs, and produces the output.
+=== - #5 t=mcq d=hard key=b
+In a notebook, cell 1 creates a variable and cell 3 prints it. The runtime is restarted, and then you run only cell 3. What happens?
+--- a
+It prints the old value, because notebooks save variables with the file
+--- b
+It fails, because restarting cleared memory and cell 1 has not run again
+--- c
+It prints nothing and gives no error
+--- d
+Colab runs cells 1 and 2 first automatically, so it prints the value
+--- e
+Variables live in the runtime's memory, not in the notebook file. Restarting clears that memory, so the variable no longer exists until cell 1 is run again; Python stops with a <code>NameError</code>.
+=== - #6 t=mcq d=medium key=c
+Which task fits a <code>.py</code> script better than an interactive notebook?
+--- a
+Exploring a new dataset step by step and looking at each result
+--- b
+Writing notes in markdown between short pieces of code
+--- c
+A finished program that you run from start to finish from a terminal every day
+--- d
+Trying out one line of code at a time to see what it does
+--- e
+A script runs from top to bottom with one command, such as <code>python report.py</code>. Notebooks suit step-by-step exploration with notes between the steps.
+=== - #7 t=tf d=easy key=b
+A <code>.pyc</code> file contains Python source code that you normally open and edit by hand.
+--- e
+False. A <code>.pyc</code> file holds byte code that Python saved as a cache. You edit the <code>.py</code> source file.
+=== - #8 t=tf d=medium key=b
+When you run a cell in Google Colab, the code runs on your own laptop's processor, and the browser only displays it.
+--- e
+False. The code runs on a cloud runtime, which sends the output back to your browser. That is why you need no local installation.
+=== - #9 t=short d=medium
+A notebook has three cells:
+<pre><code># cell 1
+x = 2
+# cell 2
+print(x * 10)
+# cell 3
+x = 7</code></pre>
+You run cell 1, then cell 3, then cell 2. What does cell 2 print?
+--- ans
+<code>70</code>
+--- e
+Cells run in the order you run them, not the order on the page. When cell 2 runs, the last value stored in <code>x</code> is 7 (from cell 3), so it prints 7 × 10 = 70. Checked by running the cells in that order.
+--- run
+x = 2
+x = 7
+print(x * 10)
+=== - #10 t=short d=medium
+The file <code>demo.py</code> contains the three lines below. Write exactly what appears after you run <code>python demo.py</code> in a terminal.
+<pre><code>print("one")
+print(2 + 2)
+print("2 + 2")</code></pre>
+--- ans
+<pre><code>one
+4
+2 + 2</code></pre>
+--- e
+Each <code>print</code> shows one line, in order. <code>2 + 2</code> without quotes is computed (4); with quotes it is text and is shown as written. Output checked.

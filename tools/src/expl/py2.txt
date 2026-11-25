@@ -1,0 +1,64 @@
+=== - #1
+Strings cannot be changed in place, so build a new one: <code>word[1:]</code> is <code>"ython"</code>, and <code>"J" + "ython"</code> is <code>"Jython"</code>. Option c raises a <code>TypeError</code>; b and d give <code>"Jthon"</code> and <code>"Jpython"</code>.
+=== - #2
+<code>"python"</code> has 6 characters, at indexes 0 to 5. Index 6 is past the end, so Python raises <code>IndexError: string index out of range</code>.
+=== - #3
+<code>round(7.9)</code> rounds to the nearest whole number, 8. <code>int(7.9)</code> cuts off the decimals and gives 7; <code>float</code> and <code>str</code> do not make a whole number.
+=== - #4
+<code>=</code> is assignment: it stores the value on the right in the variable on the left. Checking equality is <code>==</code>.
+=== - #5
+A name that starts with a digit is a <code>SyntaxError</code>, so Python enforces that rule. snake_case, capitals for constants and descriptive names are conventions that Python does not check.
+=== - #6
+A line that starts with <code>#</code> is a comment. Python ignores it, so only <code>Welcome to Python</code> is printed.
+=== - #7
+<code>end=" "</code> replaces the usual newline with one space, so the next <code>print</code> continues on the same line. Output checked: <code>Hello World</code>.
+=== - #8
+In an f-string, each <code>{...}</code> is replaced by the value of the expression inside. Output checked: <code>Student: Aisha scored 95</code>.
+=== - #9
+<code>None</code> means "no value at all". It is the only value of type <code>NoneType</code>, and it is not equal to <code>False</code>, <code>""</code> or <code>0</code>.
+=== - #10
+A slice <code>[0:3]</code> takes indexes 0, 1 and 2; the end index is not included. Output checked: <code>pro</code>.
+=== - #11
+Names may contain letters, digits and underscores but must not start with a digit. <code>final-score</code> is read as a subtraction and <code>student count</code> has a space, so only <code>final_score</code> is valid.
+=== - #12
+The traceback points to line 3 and reports a <code>ValueError</code>: <code>int()</code> only converts text that is a whole number, and <code>"3.5"</code> is not one (<code>float("3.5")</code> would work). Line 4 never runs.
+=== - #13
+<code>strip()</code> removes the spaces at both ends, giving <code>"Ali"</code>, and <code>upper()</code> makes it <code>"ALI"</code>, which has 3 characters. Output checked: <code>ALI 3</code>.
+=== - #14
+A variable can be given a new value of any type at any time. The second line replaces 10, so <code>x</code> now holds the string <code>"ten"</code>.
+=== - #15
+<code>print</code> puts a space between its arguments, so line 1 is <code>Hi Aisha !</code>. The f-string has no space before <code>!</code>, so line 2 is <code>Hi Aisha!</code>. Output checked.
+=== - #16
+Dividing by zero is not allowed, so <code>10 / 0</code> raises <code>ZeroDivisionError: division by zero</code> and nothing is printed.
+=== - #17
+<code>4.0</code> has a decimal point, so it is a <code>float</code>; <code>-5</code> is a whole number, so it is an <code>int</code>. Output checked: <code>&lt;class 'float'&gt; &lt;class 'int'&gt;</code>.
+=== - #18
+Comparisons such as <code>==</code> and <code>!=</code> give a boolean: <code>True</code> or <code>False</code>.
+=== - #19
+<code>replace("-", " ")</code> swaps every dash for a space, giving <code>"050 123 4567"</code>. Option d removes the dashes completely, and a looks for spaces that are not there.
+=== - #20
+Only an f-string evaluates expressions in braces, and the <code>+ 1</code> must be inside the braces: <code>f"Next year: {age + 1}"</code> gives <code>Next year: 21</code>. Option c has no <code>f</code>, so the braces are printed as they are.
+=== - #21
+<code>"42"</code> and <code>"8"</code> are strings, so <code>+</code> joins them instead of adding numbers. Output checked: <code>428</code>.
+=== - #22
+<code>17 % 5</code> is the remainder of 17 ÷ 5, which is 2, and <code>2 ** 3</code> is 2 to the power 3, which is 8. Output checked: <code>2 8</code>.
+=== - #23
+<code>[0:8:2]</code> takes every second character from index 0 up to 7: indexes 0, 2, 4, 6, which are p, o, r, m. Output checked: <code>porm</code>.
+=== - #24
+<code>sep="/"</code> puts <code>/</code> between the arguments instead of a space, giving <code>2026/11/03</code>. <code>end="/"</code> only changes what comes after the last argument.
+=== - #25
+The <code>/</code> operator always gives a float, even when the division is exact. Output checked: <code>5.0 &lt;class 'float'&gt;</code>.
+=== - #26
+Triple quotes (<code>"""..."""</code> or <code>'''...'''</code>) let a string run over several lines. Ordinary single or double quotes must close on the same line.
+=== - #27
+<code>int()</code> can convert text only when the text is a whole number. <code>"hello"</code> is not, so it raises a <code>ValueError</code>.
+=== - #28
+<code>10 / 2</code> is <code>5.0</code>, and <code>5.0 == 5</code> is <code>True</code> because the values are equal even though the types differ. Output checked: <code>True</code>.
+=== - #29
+<code>score</code> becomes 90 + 5 = 95 at the moment of assignment. Changing <code>bonus</code> afterwards does not change <code>score</code>. Output checked: <code>95</code>.
+=== - #30
+The quotes make <code>"20"</code> a string, even though it looks like a number. Output checked: <code>&lt;class 'str'&gt;</code>.
+=== - #31
+Indexes start at 0: p is 0, y is 1, t is 2 and h is 3. Output checked: <code>h</code>.
+=== - #32
+Immutable means a string cannot be changed after it is created: <code>word[0] = "J"</code> fails. The variable can still be given a new string, and methods such as <code>upper()</code> return new strings.

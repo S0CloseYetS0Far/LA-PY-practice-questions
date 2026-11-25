@@ -1,0 +1,313 @@
+=== - #1 pg=1 key=b
+Which hardware does the lecture say you can use on Google Colab’s free tier?
+--- a
+A private server that never shuts down
+--- b
+GPUs and TPUs
+--- c
+Unlimited permanent storage on the runtime
+--- d
+Only your own laptop’s processor
+=== - #2 pg=1 key=d
+A student runs a cell that creates some data and then deletes that cell. A later cell that uses the data still runs without an error. What is the most likely reason?
+--- a
+Colab rebuilds the deleted data from Google Drive by itself
+--- b
+Python saved the deleted cell in a <code>.pyc</code> file and re-ran it
+--- c
+Deleting a cell moves its code into the cell below it
+--- d
+The data is still in memory from when the deleted cell ran
+=== - #3 pg=1 key=d
+Why is a high-level language such as Python described as being close to how humans communicate?
+--- a
+It can understand any English sentence that you type into it
+--- b
+It is the language that the CPU runs directly, without translation
+--- c
+It has no fixed rules, so you can write instructions in any form
+--- d
+Its instructions use readable words such as <code>print</code> instead of bits
+=== - #4 pg=1 key=d
+When you run a code cell in Google Colab, where does the code actually run?
+--- a
+In a terminal on your own laptop, as if it were a <code>.py</code> script
+--- b
+Inside your web browser, using your laptop’s own processor
+--- c
+Inside Google Drive, where the notebook file is stored
+--- d
+On a cloud runtime, which sends the output back to your browser
+=== - #5 pg=1 key=a
+Why does restarting the session and then running all cells from the top fix problems caused by running cells out of order?
+--- a
+Old values are cleared, and then every cell runs once, in order
+--- b
+It moves the notebook to a faster GPU, which runs cells in the right order
+--- c
+It deletes any cell that produced an error during the last session
+--- d
+It converts the notebook into a <code>.py</code> script, which cannot go out of order
+=== - #6 pg=1 key=c
+Python source code is usually saved in a file with which extension?
+--- a
+<code>.pyc</code>
+--- b
+<code>.ipynb</code>
+--- c
+<code>.py</code>
+--- d
+<code>.exe</code>
+=== - #7 pg=2 key=b
+Python is an example of which kind of language?
+--- a
+Natural language
+--- b
+A high-level programming language
+--- c
+Machine language
+--- d
+A low-level programming language
+=== - #8 pg=2 key=c
+What does this line display when Python runs it?
+<pre>print(5 + 5)</pre>
+--- a
+<code>55</code>
+--- b
+<code>print(5 + 5)</code>
+--- c
+<code>10</code>
+--- d
+<code>5 + 5</code>
+=== - #9 pg=2 key=c
+You saved your program as <code>hello.py</code>. Which command, typed in a terminal, runs it?
+--- a
+<code>print(hello.py)</code>
+--- b
+<code>run hello</code>
+--- c
+<code>python hello.py</code>
+--- d
+<code>python run hello.py</code>
+=== - #10 pg=2 key=c
+When you work with script files, what does an integrated development environment (IDE) give you?
+--- a
+Free cloud GPUs for training large models
+--- b
+A permanent copy of every file in Google Drive
+--- c
+A place to write code, plus tools to run that code
+--- d
+Automatic translation of English requests into code
+=== - #11 pg=2 key=b
+The file <code>hello.py</code> contains the two lines below. What appears after you run <code>python hello.py</code> in a terminal?
+<pre>print("Hello from a Python script")
+print("This program can be saved and reused")</pre>
+--- a
+Both messages joined together on a single line
+--- b
+Both messages, each on its own line, in the order written
+--- c
+Nothing, because scripts show output only inside a notebook
+--- d
+Only the first message, because a script stops after one print
+=== - #12 pg=3 key=c
+According to the course’s learning pathway, which tool will you move to later in the course for larger projects?
+--- a
+A markdown cell
+--- b
+Google Drive
+--- c
+Visual Studio Code
+--- d
+A spreadsheet program
+=== - #13 pg=3 key=b
+Which pairing matches the chef analogy?
+--- a
+Recipe = input, ingredients = program, finished dish = output
+--- b
+Recipe = program, ingredients = input, finished dish = output
+--- c
+Recipe = program, ingredients = output, finished dish = input
+--- d
+Recipe = output, ingredients = input, finished dish = program
+=== - #14 pg=3 key=c
+In this lecture, what is a program?
+--- a
+The place where the computer keeps files for the long term
+--- b
+A piece of hardware inside the computer that processes data
+--- c
+A list of instructions that the computer has to follow
+--- d
+The finished result that appears on the computer’s screen
+=== - #15 pg=3 key=d
+You notice a file whose name ends in <code>.pyc</code>. What does it contain?
+--- a
+Python source code that you can read and edit
+--- b
+Machine language written by hand by the programmer
+--- c
+A notebook’s markdown text and saved outputs
+--- d
+Python byte code that Python has saved as a cache
+=== - #16 pg=3 key=d
+Python only understands an instruction that follows its exact structure. Which line correctly tells Python to add 5 and 5 and display the result?
+--- a
+<code>print(5 + 5</code>
+--- b
+<code>print 5 + 5</code>
+--- c
+<code>Print(5 + 5)</code>
+--- d
+<code>print(5 + 5)</code>
+=== - #17 pg=3 key=c
+According to the lecture, what is usually used to run a <code>.py</code> script file?
+--- a
+A markdown cell
+--- b
+Google Drive
+--- c
+A terminal
+--- d
+A word processor
+=== - #18 pg=4 key=d
+Compared with low-level languages, high-level programming languages are usually:
+--- a
+harder to write, with shorter code, and also slower to run
+--- b
+easier to write, with shorter code, and also faster to run
+--- c
+harder to write, with longer code, but slightly faster to run
+--- d
+easier to write, with shorter code, but slightly slower to run
+=== - #19 pg=4 key=d
+A student wants to explore a dataset step by step, see each result right below the code that produced it, and write notes between the steps. Which format fits this best?
+--- a
+A <code>.pyc</code> file of cached byte code
+--- b
+A <code>.py</code> script run from a terminal
+--- c
+A markdown file with no code in it
+--- d
+An interactive Python notebook
+=== - #20 pg=4 key=d
+Your notebook gives results that do not make sense, and you suspect that cells were run out of order or that old values are still in memory. What does the lecture recommend?
+--- a
+Run the cells again starting from the bottom of the notebook
+--- b
+Delete the markdown cells, since they can interfere with code
+--- c
+Re-run only the cell whose output looks wrong
+--- d
+Restart the session and run all cells from top to bottom
+=== - #21 pg=4 key=c
+In the chef analogy, the kitchen counter, where the chef sets out the ingredients needed right now, stands for which part of the computer?
+--- a
+The output
+--- b
+Storage
+--- c
+Memory (RAM)
+--- d
+The CPU
+=== - #22 pg=4 key=b
+Interactive Python notebooks, such as the ones used in Google Colab, are saved with which file extension?
+--- a
+<code>.pyc</code>
+--- b
+<code>.ipynb</code>
+--- c
+<code>.py</code>
+--- d
+<code>.md</code>
+=== - #23 pg=4 key=b
+Your Colab runtime times out and is shut down. Which of these is still there when you reopen the notebook later?
+--- a
+Model weights you trained and saved on the runtime
+--- b
+The notebook’s code, outputs and markdown text
+--- c
+An image file your code saved on the runtime
+--- d
+A CSV file you uploaded to the runtime
+=== - #24 pg=5 key=d
+Which list orders the levels of language from closest to how humans communicate to closest to what the machine understands?
+--- a
+Natural language, low-level language, high-level language, machine language
+--- b
+Machine language, low-level language, high-level language, natural language
+--- c
+High-level language, natural language, low-level language, machine language
+--- d
+Natural language, high-level language, low-level language, machine language
+=== - #25 pg=5 key=a
+Which two types of cells does an interactive Python notebook have?
+--- a
+Code cells and markdown cells
+--- b
+Input cells and output cells
+--- c
+Source cells and byte-code cells
+--- d
+Script cells and terminal cells
+=== - #26 pg=5 key=d
+Python is a high-level language, yet many AI programs written in Python run fast. What explanation does the lecture give?
+--- a
+Python programs only run on GPUs, which are always fast
+--- b
+Python code is short, and shorter code always runs faster
+--- c
+Python runs the <code>.py</code> file as it is, with no translation step
+--- d
+Python uses libraries written in fast low-level languages
+=== - #27 pg=5 key=a
+Machine language, the language the machine itself understands, is made of:
+--- a
+Sequences of ones and zeros, called bits
+--- b
+Python source code saved in <code>.py</code> files
+--- c
+The decimal digits 0 to 9 arranged in rows
+--- d
+Keywords such as <code>print</code>, written in plain English
+=== - #28 pg=5 key=d
+Why does the course start with Google Colab instead of installing tools on your own computer?
+--- a
+Python code can only be run inside Google Colab notebooks
+--- b
+Code in Colab always runs faster than code anywhere else
+--- c
+Colab is the best tool for large projects with many files
+--- d
+It removes setup barriers, so you can start on Python at once
+=== - #29 pg=5 key=b
+In the lecture’s description of how Python runs, which part runs the byte code, together with the libraries the code needs, to produce the output?
+--- a
+The text editor of the IDE
+--- b
+The Python Virtual Machine
+--- c
+The computer’s long-term storage
+--- d
+The markdown cells of a notebook
+=== - #30 pg=6 key=b
+What is the main difference between a <code>.py</code> script file and an interactive Python notebook?
+--- a
+A notebook runs without Python, while a script needs Python to run
+--- b
+A notebook lets you run sections one at a time, in the order you choose
+--- c
+A script shows explanations and images beside its output; a notebook does not
+--- d
+A script can hold only one line of code, while a notebook can hold many
+=== - #31 pg=6 key=a
+Which is a benefit of Google Colab mentioned in the lecture?
+--- a
+It runs in a web browser, with no local installation
+--- b
+It turns notebooks into machine language for sharing
+--- c
+It keeps uploaded files on the runtime forever
+--- d
+It runs fully offline, using only your laptop’s processor

@@ -1,0 +1,392 @@
+=== - #1 pg=1 key=c
+What does this code print?
+<pre>def factorial(n):
+    if n == 1:
+        return 1
+    return n * factorial(n - 1)
+print(factorial(4))</pre>
+--- a
+<code>10</code>
+--- b
+<code>4</code>
+--- c
+<code>24</code>
+--- d
+<code>12</code>
+=== - #2 pg=1 key=a
+Which definition makes <code>result = greet("Aisha")</code> store the string <code>"Hello Aisha"</code> in <code>result</code>?
+--- a
+<pre>def greet(name):
+    return "Hello " + name</pre>
+--- b
+<pre>def greet(name):
+    print("Hello " + name)</pre>
+--- c
+<pre>def greet(name):
+    print("Hello " + name)
+    return</pre>
+--- d
+<pre>def greet(name):
+    "Hello " + name</pre>
+=== - #3 pg=1 key=d
+This function is meant to add up a list. What does the code print?
+<pre>def total(nums):
+    s = 0
+    for n in nums:
+        s = s + n
+        return s
+print(total([1, 2, 3]))</pre>
+--- a
+<code>6</code>
+--- b
+<code>None</code>
+--- c
+<code>3</code>
+--- d
+<code>1</code>
+=== - #4 pg=2 key=b
+What does a function return when its body has no <code>return</code> statement?
+--- a
+The value of the last line in its body
+--- b
+The value <code>None</code>
+--- c
+The number <code>0</code>
+--- d
+An empty string <code>""</code>
+=== - #5 pg=2 key=a
+What does this code print?
+<pre>def first_negative(nums):
+    for n in nums:
+        if n &lt; 0:
+            return n
+    return 0
+print(first_negative([3, -1, -5]))</pre>
+--- a
+<code>-1</code>
+--- b
+<code>[-1, -5]</code>
+--- c
+<code>-5</code>
+--- d
+<code>0</code>
+=== - #6 pg=2 key=c
+Variables created inside a function are local to that function. Why is this useful?
+--- a
+It lets Python call the function before it is defined
+--- b
+It lets the function change any variable in the program
+--- c
+Its names cannot clash with names in the calling code
+--- d
+Local variables keep their values from one call to the next
+=== - #7 pg=2 key=b
+What does this code print?
+<pre>def show_add(a, b):
+    print(a + b)
+total = show_add(2, 3)
+print(total)</pre>
+--- a
+<code>5</code> only
+--- b
+<code>5</code>, then <code>None</code> on the next line
+--- c
+<code>5</code>, then <code>5</code> on the next line
+--- d
+<code>None</code> only
+=== - #8 pg=2 key=a
+In a Colab notebook, cell 1 defines a function <code>total</code> and cell 2 calls it. In a fresh session, a student runs only cell 2. What happens?
+--- a
+Cell 2 raises a <code>NameError</code>
+--- b
+Cell 2 runs but prints <code>None</code>
+--- c
+Colab runs cell 1 first on its own, then cell 2
+--- d
+Cell 2 works, because cell 1 is above it in the notebook
+=== - #9 pg=3 key=b
+Which definition does the same job as <code>double = lambda n: n * 2</code>?
+--- a
+<pre>def double():
+    return n * 2</pre>
+--- b
+<pre>def double(n):
+    return n * 2</pre>
+--- c
+<pre>def double(n):
+    print(n * 2)</pre>
+--- d
+<pre>def double(n):
+    n * 2</pre>
+=== - #10 pg=3 key=a
+What does this code print?
+<pre>def total(scores):
+    s = 0
+    for x in scores:
+        s = s + x
+    return s
+def average(scores):
+    return total(scores) / len(scores)
+def main():
+    print("Average:", average([80, 90, 100]))
+main()</pre>
+--- a
+<code>Average: 90.0</code>
+--- b
+It raises a <code>NameError</code>
+--- c
+Nothing is printed
+--- d
+<code>Average: 270</code>
+=== - #11 pg=3 key=a
+What does this code print? (Each option lists the printed lines in order.)
+<pre>message = "global message"
+def show():
+    message = "local message"
+    print(message)
+show()
+print(message)</pre>
+--- a
+<code>local message</code> and <code>global message</code>
+--- b
+<code>local message</code> and <code>local message</code>
+--- c
+<code>global message</code> and <code>global message</code>
+--- d
+<code>global message</code> and <code>local message</code>
+=== - #12 pg=4 key=a
+What does this code print?
+<pre>def average(a, b, c):
+    return (a + b + c) / 3
+print(round(average(88, 92, 79), 1))</pre>
+--- a
+<code>86.3</code>
+--- b
+<code>259</code>
+--- c
+<code>86.33</code>
+--- d
+<code>86</code>
+=== - #13 pg=4 key=d
+What does this code print?
+<pre>def add_score(scores, new):
+    scores.append(new)
+my_scores = [88, 92]
+add_score(my_scores, 75)
+print(my_scores)</pre>
+--- a
+<code>[75, 88, 92]</code>
+--- b
+<code>[88, 92]</code>
+--- c
+<code>None</code>
+--- d
+<code>[88, 92, 75]</code>
+=== - #14 pg=4 key=a
+What happens when this code runs?
+<pre>def introduce(name, city):
+    print(name, "lives in", city)
+introduce("Aisha")</pre>
+--- a
+It raises a <code>TypeError</code>
+--- b
+It prints <code>Aisha lives in</code>
+--- c
+It prints <code>Aisha lives in None</code>
+--- d
+It raises a <code>NameError</code>
+=== - #15 pg=4 key=a
+What happens when this code runs?
+<pre>def low_high(nums):
+    return min(nums), max(nums)
+a, b, c = low_high([4, 9, 2])
+print(c)</pre>
+--- a
+It raises a <code>ValueError</code>
+--- b
+It prints <code>(2, 9)</code>
+--- c
+It prints <code>9</code>
+--- d
+It prints <code>None</code>
+=== - #16 pg=5 key=d
+Which line correctly starts the definition of a function named <code>cube_volume</code> with one parameter called <code>side</code>?
+--- a
+<code>def cube_volume(side)</code>
+--- b
+<code>define cube_volume(side):</code>
+--- c
+<code>def cube_volume side:</code>
+--- d
+<code>def cube_volume(side):</code>
+=== - #17 pg=5 key=d
+A program finds the average of three numbers by copying the same lines for every new group of numbers, and one copy divides by 2 instead of 3 by mistake. What is the main benefit of moving this calculation into a function?
+--- a
+Code inside a function always runs faster than copied code
+--- b
+The program no longer needs variables to hold the numbers
+--- c
+Python checks that the function divides by the correct number
+--- d
+The steps are written once, so a bug is fixed in one place
+=== - #18 pg=5 key=d
+What does this code print?
+<pre>def low_high(nums):
+    return min(nums), max(nums)
+pair = low_high([4, 9, 2])
+print(pair)</pre>
+--- a
+<code>[2, 9]</code>
+--- b
+<code>2</code>
+--- c
+<code>2 9</code>
+--- d
+<code>(2, 9)</code>
+=== - #19 pg=5 key=d
+In <code>print</code>, <code>sep</code> and <code>end</code> are keyword arguments. What does this code print?
+<pre>print("A", "B", sep="-", end="!")
+print("C")</pre>
+--- a
+<code>A-B!</code>, then <code>C</code> on the next line
+--- b
+<code>A B!C</code>
+--- c
+<code>A-B-C!</code>
+--- d
+<code>A-B!C</code>
+=== - #20 pg=5 key=a
+What does this code print?
+<pre>def introduce(name, city):
+    print(name, "lives in", city)
+introduce("Thuwal", "Aisha")</pre>
+--- a
+<code>Thuwal lives in Aisha</code>
+--- b
+<code>Aisha lives in Thuwal</code>
+--- c
+It raises a <code>TypeError</code>
+--- d
+<code>Thuwal, lives in, Aisha</code>
+=== - #21 pg=6 key=d
+What does this code print?
+<pre>def low_high(nums):
+    return min(nums), max(nums)
+low, high = low_high([4, 9, 2])
+print(high - low)</pre>
+--- a
+<code>5</code>
+--- b
+It raises an error
+--- c
+<code>-7</code>
+--- d
+<code>7</code>
+=== - #22 pg=6 key=c
+What does this code print?
+<pre>scores = [88, 75, 92]
+scores = scores.sort()
+print(scores)</pre>
+--- a
+<code>[75, 88, 92]</code>
+--- b
+It raises an error
+--- c
+<code>None</code>
+--- d
+<code>[88, 75, 92]</code>
+=== - #23 pg=6 key=c
+A function is defined as <code>def introduce(name, city):</code>. Which call causes an error?
+--- a
+<code>introduce("Aisha", "Thuwal")</code>
+--- b
+<code>introduce(city="Thuwal", name="Aisha")</code>
+--- c
+<code>introduce(name="Aisha", "Thuwal")</code>
+--- d
+<code>introduce("Aisha", city="Thuwal")</code>
+=== - #24 pg=6 key=c
+What happens when this script runs?
+<pre>greet()
+def greet():
+    print("Hello")</pre>
+--- a
+It prints <code>Hello</code>
+--- b
+It runs and prints nothing
+--- c
+It raises a <code>NameError</code>
+--- d
+It raises a <code>SyntaxError</code>
+=== - #25 pg=6 key=a
+What does this code print?
+<pre>def add_score(scores, new):
+    return scores + [new]
+my_scores = [88, 92]
+updated = add_score(my_scores, 75)
+print(my_scores, updated)</pre>
+--- a
+<code>[88, 92] [88, 92, 75]</code>
+--- b
+<code>[88, 92] None</code>
+--- c
+<code>[88, 92, 75] [88, 92, 75]</code>
+--- d
+<code>[88, 92, 75] None</code>
+=== - #26 pg=7 key=a
+What happens when this code runs?
+<pre>def calculate():
+    result = 42
+    return result
+print(calculate())
+print(result)</pre>
+--- a
+It prints <code>42</code>, then raises a <code>NameError</code>
+--- b
+It prints <code>42</code>, then <code>42</code> on the next line
+--- c
+It prints <code>42</code>, then <code>None</code> on the next line
+--- d
+It raises a <code>NameError</code> before printing anything
+=== - #27 pg=7 key=a
+One function named <code>process</code> computes the average of a list of marks, picks a letter grade, and prints a full report. What is the recommended improvement?
+--- a
+Split it into smaller functions that each do one job
+--- b
+Add more parameters so it can handle every case
+--- c
+Rename it <code>process_all</code> so the name covers each job
+--- d
+Keep one function, so all the code stays in one place
+=== - #28 pg=7 key=c
+Which definition has a correctly placed docstring?
+--- a
+<pre>def count_items(items):
+    # Return how many items the list has.
+    return len(items)</pre>
+--- b
+<pre>"""Return how many items the list has."""
+def count_items(items):
+    return len(items)</pre>
+--- c
+<pre>def count_items(items):
+    """Return how many items the list has."""
+    return len(items)</pre>
+--- d
+<pre>def count_items(items):
+    return len(items)
+    """Return how many items the list has."""</pre>
+=== - #29 pg=8 key=b
+In this recursive function, what is the job of the lines <code>if n == 1:</code> and <code>return 1</code>?
+<pre>def factorial(n):
+    if n == 1:
+        return 1
+    return n * factorial(n - 1)</pre>
+--- a
+They are optional and only make the function run faster
+--- b
+They stop the function from calling itself forever
+--- c
+They make the function return <code>1</code> for every value of <code>n</code>
+--- d
+They check that <code>n</code> is a valid number before it is used

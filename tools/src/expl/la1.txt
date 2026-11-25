@@ -1,0 +1,84 @@
+=== 1.1 #1
+α<b>y</b> + β<b>w</b> = (α + β, α + β, β). The third entry gives β = 0.3, and α + β = 0.8 gives α = 0.5. Checked with NumPy.
+=== 1.1 #2
+Plain <i>u</i><sub>3</sub> is a number, the third entry of <b>u</b>. Bold <b>u</b><sub>3</sub> is a whole vector, the third one in a list <b>u</b><sub>1</sub>, <b>u</b><sub>2</sub>, <b>u</b><sub>3</sub>, ….
+=== 1.1 #3
+Every combination <i>c</i><b>r</b> + <i>d</i><b>g</b> = (<i>c</i>, <i>d</i>, 0) has a 0 in the blue entry. (0.5, 0.5, 0.5) has blue 0.5, so it cannot be made; the other three all end in 0.
+=== 1.1 #4
+Multiply every entry by 3, signs included: (3·2, 3·(−1), 3·4) = (6, −3, 12).
+=== 1.1 #5
+2<b>x</b> = <b>u</b> + <b>v</b> = (6, 2), so <b>x</b> = (3, 1). Check: 2(3, 1) − (1, 3) = (5, −1).
+=== 1.1 #6
+<i>c</i><b>u</b> + <i>d</i><b>v</b> = (<i>c</i>, <i>c</i> + <i>d</i>, <i>d</i>), so the middle entry must equal the sum of the outer two. Only (2, 5, 3) passes: 2 + 3 = 5 (it is 2<b>u</b> + 3<b>v</b>).
+=== 1.1 #7
+Two vectors not on one line span a plane, and that plane always contains the origin (take <i>c</i> = <i>d</i> = 0). Two vectors are not enough to fill ℝ<sup>3</sup>.
+=== 1.1 #8
+The multiples <i>c</i><b>u</b> run along the direction of <b>u</b> in both directions, and <i>c</i> = 0 gives the origin: a whole line through the origin.
+=== 1.1 #9
+The first two entries of <i>c</i><b>u</b> + <i>d</i><b>v</b> = (<i>c</i>, <i>d</i>, <i>c</i> + 2<i>d</i>) force <i>c</i> = 3 and <i>d</i> = 1; the third entry, 3 + 2 = 5, then matches. So <b>w</b> = 3<b>u</b> + <b>v</b>.
+=== 1.1 #10
+<b>v</b> = 2<b>u</b>, so every combination <i>c</i><b>u</b> + <i>d</i><b>v</b> = (<i>c</i> + 2<i>d</i>)<b>u</b> is a multiple of <b>u</b>. The span is the line through the origin in the direction of <b>u</b>.
+=== 1.1 #11
+Subtract entry by entry: (5 − 3, 2 − (−4)) = (2, 6).
+=== 1.1 #12
+<b>e</b><sub><i>i</i></sub> has a 1 in position <i>i</i> and 0 everywhere else; for example <b>e</b><sub>2</sub> = (0, 1, 0) in ℝ<sup>3</sup>.
+=== 1.1 #13
+The span is the set of all linear combinations <i>c</i><b>u</b> + <i>d</i><b>v</b>, with <i>c</i> and <i>d</i> any real numbers, not just one combination or a limited range.
+=== 1.1 #14
+Each entry is the coefficient of its unit vector: <b>u</b> = 3<b>e</b><sub>1</sub> − 2<b>e</b><sub>2</sub> + 5<b>e</b><sub>3</sub>.
+=== 1.1 #15
+<b>v</b> − <b>u</b> = −(<b>u</b> − <b>v</b>), so every sign flips: (−3, 1, −2).
+=== 1.2 #1
+From <b>u</b><sup>T</sup><b>v</b> = ‖<b>u</b>‖‖<b>v</b>‖ cos θ, divide by the product of the two lengths.
+=== 1.2 #2
+<b>v</b> − <b>u</b> = −(<b>u</b> − <b>v</b>), and ‖−<b>x</b>‖ = ‖<b>x</b>‖, so distance does not depend on the order. A norm is never negative, so option b is impossible.
+=== 1.2 #3
+The dot product pairs entry <i>i</i> with entry <i>i</i>, so both vectors must have the same size. A 3-vector and a 2-vector have no dot product.
+=== 1.2 #4
+‖<i>c</i><b>u</b>‖ = |<i>c</i>|‖<b>u</b>‖ = 3|<i>c</i>|, which is 6 when |<i>c</i>| = 2, so <i>c</i> = 2 or <i>c</i> = −2.
+=== 1.2 #5
+<b>u</b> ⋅ <b>v</b> = <i>u</i><sub>1</sub><i>v</i><sub>1</sub> + ⋯ + <i>u<sub>n</sub>v<sub>n</sub></i>, and each product does not depend on the order. The dot product can be negative, and it is 0 for any two orthogonal vectors, for example (1, 0) and (0, 1).
+=== 1.2 #6
+(−1)(3) + (4)(1) + (2)(−2) = −3 + 4 − 4 = −3. The result is a number, not a vector. Checked with NumPy.
+=== 1.2 #7
+cos θ = −1 means θ = 180°: the vectors point in exactly opposite directions.
+=== 1.2 #8
+<b>b</b> = 3<b>q</b>, so they point the same way and the cosine is 1. In numbers: 6 / (\(\sqrt{2}\) · 3\(\sqrt{2}\)) = 6/6 = 1.
+=== 1.2 #9
+<b>u</b><sup>T</sup><b>v</b> = 1 and both lengths are \(\sqrt{2}\), so cos θ = 1/2 and θ = 60°. Checked with NumPy.
+=== 1.2 #10
+<b>u</b><sup>T</sup><b>v</b> = ‖<b>u</b>‖‖<b>v</b>‖ cos 120° = 2 · 3 · (−1/2) = −3.
+=== 1.2 #11
+<b>w</b><sup>T</sup><b>x</b> = 6 − 2 + 4 = 8, so <i>b</i> = 10 − 8 = 2.
+=== 1.2 #12
+‖<i>c</i><b>u</b>‖ = \(\sqrt{(c\mathbf{u})\cdot(c\mathbf{u})} = \sqrt{c^{2}\,\mathbf{u}\cdot\mathbf{u}}\) = |<i>c</i>|‖<b>u</b>‖, because \(\sqrt{c^{2}}\) = |<i>c</i>|. A length can never be negative.
+=== 1.2 #13
+‖<b>x</b>‖ = \(\sqrt{9 + 16}\) = 5, so <b>x̂</b> = (3/5, 4/5) = (0.6, 0.8), which has length 1.
+=== 1.2 #14
+<b>v</b> = 3<b>u</b>, so the two point the same way and the cosine is 1. Cosine similarity ignores length.
+=== 1.2 #15
+‖<b>u</b>‖ and ‖<b>v</b>‖ are positive, so cos θ has the sign of <b>u</b> ⋅ <b>v</b>. A negative cosine means 90° &lt; θ ≤ 180°.
+=== 1.2 #16
+<b>v</b> = 10<b>u</b>, so the cosine is 1. <b>v</b> − <b>u</b> = (9, 9), whose length is 9\(\sqrt{2}\) ≈ 12.7. Same direction, far apart.
+=== 1.2 #17
+<b>q</b> ⋅ <b>a</b> = 2, ‖<b>q</b>‖ = \(\sqrt{2}\) and ‖<b>a</b>‖ = 2, so the cosine is 2/(2\(\sqrt{2}\)) = 1/\(\sqrt{2}\) ≈ 0.707 (an angle of 45°).
+=== 1.2 #18
+\(\sqrt{1 + 4 + 4} = \sqrt{9}\) = 3.
+=== 1.2 #19
+Only the term <i>w</i><sub>2</sub><i>x</i><sub>2</sub> changes, and it grows by <i>w</i><sub>2</sub> · 1. The bias stays the same.
+=== 1.2 #20
+(2, 4) = 2<b>q</b>, so its cosine is exactly 1, the largest possible. (−3, −6) points the opposite way (cosine −1). Checked with NumPy: 0.8, 0.99, 1 and −1.
+=== 1.2 #21
+Distance measures how far apart the tips of the vectors are. Cosine similarity only looks at the angle between them, so (1, 1) and (10, 10) have cosine 1 but are far apart.
+=== 1.2 #22
+‖−3<b>u</b>‖ = |−3| · 4 = 12. A norm is never negative.
+=== 1.2 #23
+The direct path is never longer than going along <b>u</b> and then <b>v</b>: ‖<b>u</b> + <b>v</b>‖ ≤ ‖<b>u</b>‖ + ‖<b>v</b>‖. Equality holds only when they point the same way.
+=== 1.2 #24
+\(\sqrt{3^2 + 4^2} = \sqrt{25}\) = 5.
+=== 1.2 #25
+‖<b>u</b>‖ is the square root of a sum of squares, so it is never negative, and it is 0 only when every entry is 0. (1, −1) adds up to 0 but has length \(\sqrt{2}\).
+=== 1.2 #26
+<b>u</b> − <b>v</b> = (2, −2, 1), and \(\sqrt{4 + 4 + 1}\) = 3. Checked with NumPy.
+=== 1.2 #27
+<b>w</b><sup>T</sup><b>x</b> + <i>b</i> = 2 · 120 + 10 · 3 + 50 = 240 + 30 + 50 = 320 thousand SAR.

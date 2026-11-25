@@ -1,0 +1,127 @@
+=== - #1 t=mcq d=easy key=b
+What does this code print?
+<pre><code>import numpy as np
+a = np.array([1, 2, 3])
+print(a * 2 + 1)</code></pre>
+--- a
+[1, 2, 3, 1, 2, 3, 1]
+--- b
+[3 5 7]
+--- c
+[2 4 6 1]
+--- d
+An error, because arrays cannot be multiplied by numbers
+--- e
+Arithmetic on an array works element by element: each item is doubled and then 1 is added. Output checked: <code>[3 5 7]</code>.
+=== - #2 t=mcq d=easy key=d
+What does this code print?
+<pre><code>import numpy as np
+z = np.zeros((2, 3))
+print(z.shape, z.size)</code></pre>
+--- a
+(3, 2) 6
+--- b
+(2, 3) 5
+--- c
+2 3
+--- d
+(2, 3) 6
+--- e
+The shape is (rows, columns) = (2, 3), and the size is the number of elements, 2 × 3 = 6. Output checked.
+=== - #3 t=mcq d=medium key=c
+Which line raises an error, and which error is it?
+<pre><code>import numpy as np
+a = np.arange(6)
+b = a.reshape(2, 3)
+c = a.reshape(4, 2)</code></pre>
+--- a
+Line 2, <code>TypeError</code>
+--- b
+Line 3, <code>ValueError</code>
+--- c
+Line 4, <code>ValueError</code>
+--- d
+No line raises an error
+--- e
+A reshape must keep the number of elements. 6 = 2 × 3 works, but 4 × 2 = 8 does not: <code>ValueError: cannot reshape array of size 6 into shape (4,2)</code>. Output checked.
+=== - #4 t=mcq d=hard key=a
+What is the shape of the result?
+<pre><code>import numpy as np
+col = np.array([[1], [2]])
+row = np.array([10, 20, 30])
+print((col + row).shape)</code></pre>
+--- a
+(2, 3)
+--- b
+(3, 2)
+--- c
+(2, 1)
+--- d
+An error, because the shapes are different
+--- e
+Broadcasting stretches the (2, 1) column across 3 columns and the (3,) row down 2 rows, giving (2, 3): <code>[[11 21 31] [12 22 32]]</code>. Output checked.
+=== - #5 t=mcq d=medium key=b
+What does this code print?
+<pre><code>import numpy as np
+s = np.array([55, 72, 90, 40])
+print((s &gt;= 60).sum(), s[s &gt;= 60].mean())</code></pre>
+--- a
+2 64.25
+--- b
+2 81.0
+--- c
+162 81.0
+--- d
+[False True True False] 81.0
+--- e
+The mask is <code>[False True True False]</code>. Summing it counts the True values, 2, and <code>s[mask]</code> keeps 72 and 90, whose mean is 81.0. Output checked: <code>2 81.0</code>.
+=== - #6 t=mcq d=medium key=c
+What does this code print?
+<pre><code>import numpy as np
+m = np.array([[1, 2], [3, 4]])
+print(m.sum(axis=0))</code></pre>
+--- a
+10
+--- b
+[3 7]
+--- c
+[4 6]
+--- d
+[[4 6]]
+--- e
+<code>axis=0</code> collapses the rows, adding down each column: 1 + 3 = 4 and 2 + 4 = 6. <code>axis=1</code> would give the row sums <code>[3 7]</code>. Output checked.
+=== - #7 t=tf d=medium key=b
+<code>a[0:2]</code> on a NumPy array gives an independent copy, so changing it leaves <code>a</code> unchanged.
+--- e
+False. A slice of an array is a view that shares memory with <code>a</code>, so changes to it show up in <code>a</code>. Use <code>a[0:2].copy()</code> for a separate copy.
+--- run
+import numpy as np
+a = np.array([1, 2, 3])
+s = a[0:2]
+s[0] = 99
+print(a)
+=== - #8 t=tf d=easy key=a
+<code>np.arange(1, 10, 3)</code> is <code>[1 4 7]</code>.
+--- e
+True. It starts at 1, steps by 3 and stops before 10. Output checked: <code>[1 4 7]</code>.
+--- run
+import numpy as np
+print(np.arange(1, 10, 3))
+=== - #9 t=short d=medium
+What does this code print?
+<pre><code>import numpy as np
+a = np.arange(1, 7).reshape(2, 3)
+print(a[1, 2], a[:, 0])</code></pre>
+--- ans
+<code>6 [1 4]</code>
+--- e
+<code>a</code> is <code>[[1 2 3] [4 5 6]]</code>. <code>a[1, 2]</code> is row 1, column 2: 6. <code>a[:, 0]</code> is column 0 of every row: <code>[1 4]</code>. Output checked.
+=== - #10 t=short d=easy
+What does this code print?
+<pre><code>import numpy as np
+x = np.array([2.0, 4.0, 6.0])
+print(x.mean(), x.max() - x.min())</code></pre>
+--- ans
+<code>4.0 4.0</code>
+--- e
+The mean is (2 + 4 + 6) / 3 = 4.0, and the range is 6.0 − 2.0 = 4.0. Output checked.

@@ -1,0 +1,800 @@
+=== 4.1 #3 pg=2 key=d
+Suppose <b>b</b> is <i>not</i> in Col(<b>A</b>). What can you say about <b>Ax</b> = <b>b</b>?
+--- a
+It has a solution if <b>A</b> has more columns than rows
+--- b
+It has infinitely many solutions
+--- c
+It has exactly one solution
+--- d
+It has no solution
+=== 4.1 #4 pg=2 key=c
+Let <b>A</b> = \(\begin{bmatrix}1 & 2\\ 2 & 4\end{bmatrix}\). For which <b>b</b> does <b>Ax</b> = <b>b</b> have a solution?
+--- a
+<b>b</b> = (2, 1)
+--- b
+<b>b</b> = (3, 5)
+--- c
+<b>b</b> = (3, 6)
+--- d
+<b>b</b> = (1, 3)
+=== 4.1 #5 pg=2 key=b
+Let <b>A</b> = \(\begin{bmatrix}1 & 2\\ 3 & 4\end{bmatrix}\) and <b>x</b> = \(\begin{bmatrix}x_1\\ x_2\end{bmatrix}\). Which expression equals <b>Ax</b>?
+--- a
+\(x_1\begin{bmatrix}2\\ 4\end{bmatrix} + x_2\begin{bmatrix}1\\ 3\end{bmatrix}\)
+--- b
+\(x_1\begin{bmatrix}1\\ 3\end{bmatrix} + x_2\begin{bmatrix}2\\ 4\end{bmatrix}\)
+--- c
+\(x_1\begin{bmatrix}1\\ 2\end{bmatrix} + x_2\begin{bmatrix}3\\ 4\end{bmatrix}\)
+--- d
+\(\begin{bmatrix}x_1 + 3x_2\\ 2x_1 + 4x_2\end{bmatrix}\)
+=== 4.1 #7 pg=3 key=b
+<b>A</b> is a 3 × 3 matrix whose columns are linearly independent. For which <b>b</b> does <b>Ax</b> = <b>b</b> have a solution?
+--- a
+Only the three columns of <b>A</b>
+--- b
+Every <b>b</b> in ℝ<sup>3</sup>
+--- c
+Only the multiples of one column of <b>A</b>
+--- d
+Only <b>b</b> = 0
+=== 4.1 #8 pg=3 key=d
+Let <b>A</b> = \(\begin{bmatrix}1 & 2\\ 2 & 4\end{bmatrix}\). For which <i>k</i> is <b>b</b> = (1, <i>k</i>) in Col(<b>A</b>)?
+--- a
+<i>k</i> = \(\tfrac{1}{2}\)
+--- b
+<i>k</i> = 4
+--- c
+Every <i>k</i>, since <b>A</b> has two columns
+--- d
+<i>k</i> = 2
+=== 4.1 #12 pg=3 key=c
+Do the vectors (1, 2, 0), (0, 1, 1) and (1, 3, 1) form a basis of ℝ<sup>3</sup>?
+--- a
+Yes: none of the three vectors is the zero vector
+--- b
+Yes: no vector in the set is a multiple of another one
+--- c
+No: (1, 3, 1) = (1, 2, 0) + (0, 1, 1), so they are dependent
+--- d
+Yes: any three vectors in ℝ<sup>3</sup> form a basis of ℝ<sup>3</sup>
+=== 4.1 #13 pg=3 key=c
+Let <b>A</b> = \(\begin{bmatrix}1 & 2\\ 3 & 4\end{bmatrix}\) and <b>x</b> = \(\begin{bmatrix}2\\ -1\end{bmatrix}\). Compute <b>Ax</b> as a combination of the columns of <b>A</b>.
+--- a
+(−1, 0)
+--- b
+(4, 10)
+--- c
+(0, 2)
+--- d
+(2, 6)
+=== 4.1 #14 pg=3 key=a
+What is the rank of <b>A</b><sub>3</sub> = \(\begin{bmatrix}1 & 2 & 5\\ 1 & 2 & 5\\ 1 & 2 & 5\end{bmatrix}\)?
+--- a
+1
+--- b
+0
+--- c
+2
+--- d
+3
+=== 4.1 #15 pg=4 key=a
+Let <b>A</b><sub>3</sub> = \(\begin{bmatrix}1 & 2 & 5\\ 1 & 2 & 5\\ 1 & 2 & 5\end{bmatrix}\). Which set is a basis for Col(<b>A</b><sub>3</sub>)?
+--- a
+{(5, 5, 5)}
+--- b
+{(1, 0, 0)}
+--- c
+{(1, 1, 1), (2, 2, 2)}
+--- d
+{(1, 2, 5)}
+=== 4.1 #16 pg=4 key=c
+Which set of vectors in ℝ<sup>3</sup> is linearly independent?
+--- a
+(1, 1, 1), (1, 2, 3), (2, 3, 4)
+--- b
+(1, 0, 0), (0, 1, 0), (1, 1, 0)
+--- c
+(1, 0, 1), (0, 1, 1), (0, 0, 1)
+--- d
+(1, 2, 3), (2, 4, 6), (0, 0, 1)
+=== 4.1 #17 pg=4 key=d
+<b>A</b><sub>2</sub> = \(\begin{bmatrix}1 & 2 & 3\\ 0 & 4 & 5\\ 0 & 0 & 6\end{bmatrix}\) has columns <b>a</b><sub>1</sub>, <b>a</b><sub>2</sub>, <b>a</b><sub>3</sub>. Which observation proves that <b>a</b><sub>3</sub> is not a linear combination of <b>a</b><sub>1</sub> and <b>a</b><sub>2</sub>?
+--- a
+<b>a</b><sub>1</sub> and <b>a</b><sub>2</sub> are independent of each other
+--- b
+<b>a</b><sub>3</sub> is not a multiple of <b>a</b><sub>1</sub> or of <b>a</b><sub>2</sub>
+--- c
+<b>a</b><sub>3</sub> has larger entries than <b>a</b><sub>1</sub> and <b>a</b><sub>2</sub>
+--- d
+Combinations of <b>a</b><sub>1</sub>, <b>a</b><sub>2</sub> have third entry 0; <b>a</b><sub>3</sub> has 6
+=== 4.1 #21 pg=5 key=a
+Which matrix has rank 3?
+--- a
+\(\begin{bmatrix}1 & 2 & 3\\ 0 & 4 & 5\\ 0 & 0 & 6\end{bmatrix}\)
+--- b
+\(\begin{bmatrix}1 & 3 & 8\\ 1 & 2 & 6\\ 0 & 1 & 2\end{bmatrix}\)
+--- c
+\(\begin{bmatrix}1 & 2 & 3\\ 0 & 4 & 5\\ 0 & 0 & 0\end{bmatrix}\)
+--- d
+\(\begin{bmatrix}1 & 2 & 5\\ 1 & 2 & 5\\ 1 & 2 & 5\end{bmatrix}\)
+=== 4.1 #22 pg=5 key=c
+How many vectors are in every basis of ℝ<sup>4</sup>?
+--- a
+16
+--- b
+Any number from 1 to 4
+--- c
+4
+--- d
+3
+=== 4.1 #23 pg=5 key=d
+<b>A</b><sub>2</sub> = \(\begin{bmatrix}1 & 2 & 3\\ 0 & 4 & 5\\ 0 & 0 & 6\end{bmatrix}\) has columns <b>a</b><sub>1</sub>, <b>a</b><sub>2</sub>, <b>a</b><sub>3</sub>. Write <b>b</b> = (6, 9, 6) as a combination of these columns.
+--- a
+<b>b</b> = <b>a</b><sub>1</sub> + 2<b>a</b><sub>2</sub> + <b>a</b><sub>3</sub>
+--- b
+<b>b</b> = 3<b>a</b><sub>1</sub> + <b>a</b><sub>2</sub> + <b>a</b><sub>3</sub>
+--- c
+<b>b</b> = 6<b>a</b><sub>1</sub> + \(\tfrac{9}{4}\)<b>a</b><sub>2</sub> + <b>a</b><sub>3</sub>
+--- d
+<b>b</b> = <b>a</b><sub>1</sub> + <b>a</b><sub>2</sub> + <b>a</b><sub>3</sub>
+=== 4.1 #24 pg=5 key=d
+Which pair of vectors is linearly <i>dependent</i>?
+--- a
+(1, 3) and (3, 1)
+--- b
+(1, 0) and (1, 1)
+--- c
+(2, −1) and (1, 2)
+--- d
+(2, −1) and (−6, 3)
+=== 4.1 #25 pg=5 key=a
+Use elimination to find the rank of \(\begin{bmatrix}1 & 1 & 2\\ 2 & 3 & 5\\ 1 & 2 & 3\end{bmatrix}\).
+--- a
+2: elimination leaves two pivots and a zero row
+--- b
+3: no column is a multiple of another
+--- c
+3: the matrix is 3 × 3
+--- d
+1: the third column depends on the others
+=== 4.1 #27 pg=6 key=d
+The system <b>Ax</b> = <b>b</b> has at least one solution exactly when
+--- a
+<b>b</b> is one of the columns of <b>A</b>
+--- b
+<b>b</b> is the zero vector
+--- c
+<b>A</b> has more columns than rows
+--- d
+<b>b</b> is in Col(<b>A</b>)
+=== 4.1 #28 pg=6 key=a
+Elimination reduces a matrix to \(\begin{bmatrix}1 & 3 & 0 & 2\\ 0 & 0 & 1 & 4\\ 0 & 0 & 0 & 0\end{bmatrix}\). What is its rank?
+--- a
+2
+--- b
+1
+--- c
+4
+--- d
+3
+=== 4.1 #33 pg=6 key=b
+The columns of a matrix <b>A</b><sub>1</sub> are <b>a</b><sub>1</sub> = (1, 1, 0), <b>a</b><sub>2</sub> = (3, 2, 1) and <b>a</b><sub>3</sub> = (8, 6, 2), where <b>a</b><sub>3</sub> = 2<b>a</b><sub>1</sub> + 2<b>a</b><sub>2</sub>. Which statement is correct?
+--- a
+Col(<b>A</b><sub>1</sub>) = span{<b>a</b><sub>3</sub>}, since <b>a</b><sub>3</sub> is built from the others
+--- b
+Col(<b>A</b><sub>1</sub>) = span{<b>a</b><sub>1</sub>, <b>a</b><sub>2</sub>}; dropping <b>a</b><sub>3</sub> loses nothing
+--- c
+Col(<b>A</b><sub>1</sub>) becomes smaller if <b>a</b><sub>3</sub> is removed
+--- d
+Col(<b>A</b><sub>1</sub>) is all of ℝ<sup>3</sup>, since <b>A</b><sub>1</sub> has three columns
+=== 4.1 #34 pg=6 key=d
+For which <i>k</i> does \(\begin{bmatrix}1 & 2\\ 3 & k\end{bmatrix}\) have rank 1?
+--- a
+<i>k</i> = 3
+--- b
+<i>k</i> = 2
+--- c
+<i>k</i> = −6
+--- d
+<i>k</i> = 6
+=== 4.2 #1 pg=8 key=c
+Let <b>a</b> = \(\begin{bmatrix}1\\ 1\end{bmatrix}\) and <b>b</b> = \(\begin{bmatrix}3\\ 1\end{bmatrix}\), with projection <b>p</b> = \(\begin{bmatrix}2\\ 2\end{bmatrix}\). What is the error vector <b>e</b>?
+--- a
+\(\begin{bmatrix}-1\\ 1\end{bmatrix}\)
+--- b
+\(\begin{bmatrix}2\\ 2\end{bmatrix}\)
+--- c
+\(\begin{bmatrix}1\\ -1\end{bmatrix}\)
+--- d
+\(\begin{bmatrix}2\\ 0\end{bmatrix}\)
+=== 4.2 #2 pg=8 key=a
+Let <b>a</b> = \(\begin{bmatrix}1\\ 1\end{bmatrix}\) and <b>b</b> = \(\begin{bmatrix}3\\ 1\end{bmatrix}\). What is the projection <b>p</b> of <b>b</b> onto the line through <b>a</b>?
+--- a
+\(\begin{bmatrix}2\\ 2\end{bmatrix}\)
+--- b
+\(\begin{bmatrix}2\sqrt{2}\\ 2\sqrt{2}\end{bmatrix}\)
+--- c
+\(\begin{bmatrix}1\\ -1\end{bmatrix}\)
+--- d
+\(\begin{bmatrix}6/5\\ 2/5\end{bmatrix}\)
+=== 4.2 #3 pg=8 key=c
+Let <b>a</b> = \(\begin{bmatrix}1\\ 1\end{bmatrix}\) and <b>b</b> = \(\begin{bmatrix}3\\ 1\end{bmatrix}\). What is <i>x̂</i> for the projection of <b>b</b> onto the line through <b>a</b>?
+--- a
+\(\tfrac{2}{5}\)
+--- b
+2\(\sqrt{2}\)
+--- c
+2
+--- d
+\(\tfrac{1}{2}\)
+=== 4.2 #4 pg=8 key=a
+Starting from \(\mathbf{p} = \mathbf{a}\hat{x} = \mathbf{a}\tfrac{\mathbf{a}^{\mathsf T}\mathbf{b}}{\mathbf{a}^{\mathsf T}\mathbf{a}}\), how is the projection matrix <b>P</b> read off?
+--- a
+Regroup as \(\mathbf{p} = \left(\tfrac{\mathbf{a}\mathbf{a}^{\mathsf T}}{\mathbf{a}^{\mathsf T}\mathbf{a}}\right)\mathbf{b}\); <b>P</b> is what multiplies <b>b</b>
+--- b
+Divide <b>p</b> by the scalar <i>x̂</i>; what remains is the matrix <b>P</b>
+--- c
+Divide <b>p</b> by <b>b</b> entry by entry; the quotients fill <b>P</b>
+--- d
+Form the outer product <b>pp</b><sup>T</sup> of the projection with itself
+=== 4.2 #5 pg=8 key=a
+Which formula gives the projection matrix <b>P</b> onto the line through <b>a</b>?
+--- a
+\(\mathbf{P} = \tfrac{\mathbf{a}\mathbf{a}^{\mathsf T}}{\mathbf{a}^{\mathsf T}\mathbf{a}}\)
+--- b
+\(\mathbf{P} = \tfrac{\mathbf{a}\mathbf{a}^{\mathsf T}}{\lVert\mathbf{a}\rVert}\)
+--- c
+\(\mathbf{P} = \tfrac{\mathbf{a}^{\mathsf T}\mathbf{a}}{\mathbf{a}\mathbf{a}^{\mathsf T}}\)
+--- d
+\(\mathbf{P} = \tfrac{\mathbf{a}^{\mathsf T}\mathbf{b}}{\mathbf{a}^{\mathsf T}\mathbf{a}}\)
+=== 4.2 #6 pg=9 key=d
+Let <b>P</b><sub>1</sub> be the projection matrix onto the <i>z</i>-axis and <b>P</b><sub>2</sub> the projection matrix onto the <i>xy</i>-plane in ℝ<sup>3</sup>. What is <b>P</b><sub>1</sub> + <b>P</b><sub>2</sub>?
+--- a
+\(\begin{bmatrix}2 & 0 & 0\\ 0 & 3 & 0\\ 0 & 0 & 4\end{bmatrix}\)
+--- b
+\(\begin{bmatrix}1 & 1 & 1\\ 1 & 1 & 1\\ 1 & 1 & 1\end{bmatrix}\)
+--- c
+\(\begin{bmatrix}0 & 0 & 0\\ 0 & 0 & 0\\ 0 & 0 & 0\end{bmatrix}\)
+--- d
+\(\begin{bmatrix}1 & 0 & 0\\ 0 & 1 & 0\\ 0 & 0 & 1\end{bmatrix}\)
+=== 4.2 #7 pg=9 key=d
+In the lecture example (<b>a</b> = (1, 1), <b>b</b> = (3, 1), <b>p</b> = (2, 2), <b>e</b> = (1, −1)) we have ‖<b>b</b>‖<sup>2</sup> = 10, ‖<b>p</b>‖<sup>2</sup> = 8 and ‖<b>e</b>‖<sup>2</sup> = 2. Which general fact do these numbers illustrate?
+--- a
+‖<b>b</b>‖ = ‖<b>p</b>‖ + ‖<b>e</b>‖, because <b>b</b> = <b>p</b> + <b>e</b>
+--- b
+‖<b>p</b>‖<sup>2</sup> = ‖<b>b</b>‖<sup>2</sup> + ‖<b>e</b>‖<sup>2</sup>, because <b>e</b> is perpendicular to <b>a</b>
+--- c
+‖<b>b</b>‖<sup>2</sup> − ‖<b>p</b>‖<sup>2</sup> = ‖<b>e</b>‖, because <b>e</b> = <b>b</b> − <b>p</b>
+--- d
+‖<b>b</b>‖<sup>2</sup> = ‖<b>p</b>‖<sup>2</sup> + ‖<b>e</b>‖<sup>2</sup>, because <b>p</b> and <b>e</b> are perpendicular
+=== 4.2 #8 pg=9 key=c
+Which condition determines the scalar <i>x̂</i> in <b>p</b> = <i>x̂</i><b>a</b>?
+--- a
+The error <b>e</b> = <b>b</b> − <i>x̂</i><b>a</b> is perpendicular to <b>b</b>
+--- b
+The projection <b>p</b> = <i>x̂</i><b>a</b> has the same length as <b>b</b>
+--- c
+The error <b>e</b> = <b>b</b> − <i>x̂</i><b>a</b> is perpendicular to <b>a</b>
+--- d
+The projection <b>p</b> = <i>x̂</i><b>a</b> is perpendicular to <b>b</b>
+=== 4.2 #9 pg=9 key=c
+What is the projection matrix <b>P</b> onto the line through <b>a</b> = \(\begin{bmatrix}1\\ 1\\ 1\end{bmatrix}\)?
+--- a
+\(\begin{bmatrix}1 & 1 & 1\\ 1 & 1 & 1\\ 1 & 1 & 1\end{bmatrix}\)
+--- b
+\(\tfrac{1}{\sqrt{3}}\begin{bmatrix}1 & 1 & 1\\ 1 & 1 & 1\\ 1 & 1 & 1\end{bmatrix}\)
+--- c
+\(\tfrac{1}{3}\begin{bmatrix}1 & 1 & 1\\ 1 & 1 & 1\\ 1 & 1 & 1\end{bmatrix}\)
+--- d
+\(\tfrac{1}{3}\begin{bmatrix}1 & 0 & 0\\ 0 & 1 & 0\\ 0 & 0 & 1\end{bmatrix}\)
+=== 4.2 #10 pg=10 key=d
+When <b>b</b> is projected onto the line through <b>a</b> with projection <b>p</b>, how is the error vector <b>e</b> defined?
+--- a
+<b>e</b> = <b>b</b> − <b>a</b>
+--- b
+<b>e</b> = <b>a</b> − <b>p</b>
+--- c
+<b>e</b> = <b>p</b> − <b>b</b>
+--- d
+<b>e</b> = <b>b</b> − <b>p</b>
+=== 4.2 #11 pg=10 key=a
+The vector <b>b</b> = \(\begin{bmatrix}2\\ 3\\ 4\end{bmatrix}\) is projected onto the <i>z</i>-axis, giving <b>p</b><sub>1</sub> = \(\begin{bmatrix}0\\ 0\\ 4\end{bmatrix}\). What is the error vector <b>e</b> = <b>b</b> − <b>p</b><sub>1</sub>?
+--- a
+\(\begin{bmatrix}2\\ 3\\ 0\end{bmatrix}\), the projection of <b>b</b> onto the <i>xy</i>-plane
+--- b
+\(\begin{bmatrix}2\\ 3\\ 4\end{bmatrix}\), the same vector as <b>b</b>
+--- c
+\(\begin{bmatrix}0\\ 0\\ 4\end{bmatrix}\), the same vector as <b>p</b><sub>1</sub>
+--- d
+\(\begin{bmatrix}-2\\ -3\\ 0\end{bmatrix}\), the negative of the <i>xy</i>-plane projection
+=== 4.2 #12 pg=10 key=c
+A projection matrix <b>P</b> onto a line satisfies <b>P</b><sup>2</sup> = <b>P</b>. What does this mean?
+--- a
+<b>P</b> must be the identity, since only <b>I</b> satisfies <b>P</b><sup>2</sup> = <b>P</b>
+--- b
+Projecting twice sends every vector to the zero vector
+--- c
+Projecting again changes nothing, since <b>p</b> is already on the line
+--- d
+<b>P</b> is invertible, and its inverse is <b>P</b> itself
+=== 4.2 #13 pg=10 key=b
+The vector <b>a</b> is replaced by 2<b>a</b>, which spans the same line, while <b>b</b> stays the same. What happens to <i>x̂</i>, <b>p</b> and <b>P</b>?
+--- a
+<i>x̂</i> is doubled, while <b>p</b> is multiplied by 4
+--- b
+<i>x̂</i> is halved, while <b>p</b> and <b>P</b> do not change
+--- c
+<i>x̂</i>, <b>p</b> and <b>P</b> are all doubled
+--- d
+<i>x̂</i> is unchanged, while <b>p</b> and <b>P</b> are doubled
+=== 4.2 #14 pg=11 key=b
+Let <b>b</b> = \(\begin{bmatrix}2\\ 3\\ 4\end{bmatrix}\) in ℝ<sup>3</sup>. What is the projection <b>p</b><sub>2</sub> of <b>b</b> onto the <i>xy</i>-plane?
+--- a
+\(\begin{bmatrix}1\\ 1\\ 0\end{bmatrix}\)
+--- b
+\(\begin{bmatrix}2\\ 3\\ 0\end{bmatrix}\)
+--- c
+\(\begin{bmatrix}2\\ 3\\ 4\end{bmatrix}\)
+--- d
+\(\begin{bmatrix}0\\ 0\\ 4\end{bmatrix}\)
+=== 4.2 #15 pg=11 key=d
+Let <b>a</b> = \(\begin{bmatrix}1\\ 1\\ 1\end{bmatrix}\) and <b>b</b> = \(\begin{bmatrix}1\\ 2\\ 6\end{bmatrix}\), so that <b>p</b> = \(\begin{bmatrix}3\\ 3\\ 3\end{bmatrix}\). What is the error vector <b>e</b>?
+--- a
+\(\begin{bmatrix}0\\ 1\\ 5\end{bmatrix}\)
+--- b
+\(\begin{bmatrix}2\\ 1\\ -3\end{bmatrix}\)
+--- c
+\(\begin{bmatrix}-8\\ -7\\ -3\end{bmatrix}\)
+--- d
+\(\begin{bmatrix}-2\\ -1\\ 3\end{bmatrix}\)
+=== 4.2 #16 pg=12 key=a
+Which matrix <b>P</b><sub>2</sub> projects every vector of ℝ<sup>3</sup> onto the <i>xy</i>-plane?
+--- a
+\(\begin{bmatrix}1 & 0 & 0\\ 0 & 1 & 0\\ 0 & 0 & 0\end{bmatrix}\)
+--- b
+\(\begin{bmatrix}1 & 1 & 0\\ 1 & 1 & 0\\ 0 & 0 & 0\end{bmatrix}\)
+--- c
+\(\begin{bmatrix}0 & 0 & 0\\ 0 & 0 & 0\\ 0 & 0 & 1\end{bmatrix}\)
+--- d
+\(\begin{bmatrix}2 & 0 & 0\\ 0 & 3 & 0\\ 0 & 0 & 0\end{bmatrix}\)
+=== 4.2 #18 pg=12 key=c
+For the projection matrix \(\mathbf{P} = \tfrac{\mathbf{a}\mathbf{a}^{\mathsf T}}{\mathbf{a}^{\mathsf T}\mathbf{a}}\) onto the line through <b>a</b>, what is <b>Pa</b>?
+--- a
+(<b>a</b><sup>T</sup><b>a</b>)<b>a</b>
+--- b
+0
+--- c
+<b>a</b>
+--- d
+the number <b>a</b><sup>T</sup><b>a</b>
+=== 4.2 #19 pg=12 key=d
+What is the rank of the projection matrix <b>P</b> = \(\tfrac{1}{2}\begin{bmatrix}1 & 1\\ 1 & 1\end{bmatrix}\) onto the line through <b>a</b> = \(\begin{bmatrix}1\\ 1\end{bmatrix}\), and why?
+--- a
+Rank 0, because the determinant of <b>P</b> is zero
+--- b
+Rank 2, because <b>P</b> is a 2 × 2 matrix
+--- c
+Rank 2, because <b>P</b> is a symmetric matrix
+--- d
+Rank 1, because <b>P</b> projects onto a line spanned by one vector
+=== 4.2 #20 pg=12 key=d
+For <b>a</b> = \(\begin{bmatrix}1\\ 1\end{bmatrix}\) and <b>b</b> = \(\begin{bmatrix}3\\ 1\end{bmatrix}\) the lecture finds <b>p</b> = \(\begin{bmatrix}2\\ 2\end{bmatrix}\) and <b>e</b> = \(\begin{bmatrix}1\\ -1\end{bmatrix}\). Which statement is true?
+--- a
+‖<b>e</b>‖ = ‖<b>b</b>‖ − ‖<b>p</b>‖, since <b>b</b> = <b>p</b> + <b>e</b>
+--- b
+<b>e</b> is a multiple of <b>a</b>, so <b>e</b> lies on the line
+--- c
+<b>b</b><sup>T</sup><b>e</b> = 0, so <b>e</b> is perpendicular to <b>b</b>
+--- d
+<b>a</b><sup>T</sup><b>e</b> = 0, so <b>e</b> is perpendicular to the line
+=== 4.2 #21 pg=12 key=a
+Substituting <b>e</b> = <b>b</b> − <i>x̂</i><b>a</b> into <b>a</b><sup>T</sup><b>e</b> = 0 gives which equation?
+--- a
+<b>a</b><sup>T</sup><b>b</b> − <i>x̂</i><b>a</b><sup>T</sup><b>a</b> = 0
+--- b
+<b>a</b><sup>T</sup><b>b</b> − <i>x̂</i><b>aa</b><sup>T</sup> = 0
+--- c
+<b>a</b><sup>T</sup><b>b</b> + <i>x̂</i><b>a</b><sup>T</sup><b>a</b> = 0
+--- d
+<b>b</b><sup>T</sup><b>b</b> − <i>x̂</i><b>a</b><sup>T</sup><b>a</b> = 0
+=== 4.2 #22 pg=13 key=a
+Let <b>a</b> = \(\begin{bmatrix}1\\ 1\\ 1\end{bmatrix}\) and <b>b</b> = \(\begin{bmatrix}1\\ 2\\ 6\end{bmatrix}\). What is the projection <b>p</b> of <b>b</b> onto the line through <b>a</b>?
+--- a
+\(\begin{bmatrix}3\\ 3\\ 3\end{bmatrix}\)
+--- b
+\(\begin{bmatrix}3\sqrt{3}\\ 3\sqrt{3}\\ 3\sqrt{3}\end{bmatrix}\)
+--- c
+\(\begin{bmatrix}9\\ 9\\ 9\end{bmatrix}\)
+--- d
+\(\tfrac{9}{41}\begin{bmatrix}1\\ 2\\ 6\end{bmatrix}\)
+=== 4.2 #23 pg=13 key=d
+A vector <b>b</b> is projected onto the line through a nonzero vector <b>a</b>. Which statement describes the projection <b>p</b>?
+--- a
+<b>p</b> = <b>a</b> + <b>b</b>, since <b>p</b> joins the two vectors
+--- b
+<b>p</b> = <i>x̂</i><b>b</b> for some scalar <i>x̂</i>, since <b>p</b> comes from <b>b</b>
+--- c
+<b>p</b> is perpendicular to <b>a</b>, since it is dropped orthogonally
+--- d
+<b>p</b> = <i>x̂</i><b>a</b> for some scalar <i>x̂</i>, since <b>p</b> lies on the line
+=== 4.2 #24 pg=13 key=a
+Let <b>a</b> = \(\begin{bmatrix}1\\ 2\end{bmatrix}\) and <b>b</b> = \(\begin{bmatrix}c\\ 1\end{bmatrix}\). For which value of <i>c</i> is the projection of <b>b</b> onto the line through <b>a</b> the zero vector?
+--- a
+<i>c</i> = −2
+--- b
+No value of <i>c</i> works
+--- c
+<i>c</i> = 2
+--- d
+<i>c</i> = −\(\tfrac{1}{2}\)
+=== 4.2 #25 pg=13 key=b
+Which matrix <b>P</b><sub>1</sub> projects every vector of ℝ<sup>3</sup> onto the <i>z</i>-axis?
+--- a
+\(\begin{bmatrix}1 & 0 & 0\\ 0 & 1 & 0\\ 0 & 0 & 1\end{bmatrix}\)
+--- b
+\(\begin{bmatrix}0 & 0 & 0\\ 0 & 0 & 0\\ 0 & 0 & 1\end{bmatrix}\)
+--- c
+\(\begin{bmatrix}1 & 0 & 0\\ 0 & 1 & 0\\ 0 & 0 & 0\end{bmatrix}\)
+--- d
+\(\begin{bmatrix}0 & 0 & 0\\ 0 & 0 & 0\\ 0 & 0 & 4\end{bmatrix}\)
+=== 4.2 #26 pg=14 key=b
+Which expression is the projection of <b>b</b> onto the line through <b>a</b> (not the projection of <b>a</b> onto the line through <b>b</b>)?
+--- a
+\(\tfrac{\mathbf{a}^{\mathsf T}\mathbf{b}}{\mathbf{b}^{\mathsf T}\mathbf{b}}\mathbf{a}\)
+--- b
+\(\tfrac{\mathbf{a}^{\mathsf T}\mathbf{b}}{\mathbf{a}^{\mathsf T}\mathbf{a}}\mathbf{a}\)
+--- c
+\(\tfrac{\mathbf{a}^{\mathsf T}\mathbf{b}}{\mathbf{b}^{\mathsf T}\mathbf{b}}\mathbf{b}\)
+--- d
+\(\tfrac{\mathbf{a}^{\mathsf T}\mathbf{b}}{\mathbf{a}^{\mathsf T}\mathbf{a}}\mathbf{b}\)
+=== 4.2 #27 pg=14 key=c
+Let <b>a</b> = \(\begin{bmatrix}1\\ 1\end{bmatrix}\) and <b>b</b> = \(\begin{bmatrix}1\\ -3\end{bmatrix}\). What is the projection <b>p</b> of <b>b</b> onto the line through <b>a</b>?
+--- a
+\(\begin{bmatrix}2\\ -2\end{bmatrix}\)
+--- b
+\(\begin{bmatrix}1\\ 1\end{bmatrix}\)
+--- c
+\(\begin{bmatrix}-1\\ -1\end{bmatrix}\)
+--- d
+\(\begin{bmatrix}-1/5\\ 3/5\end{bmatrix}\)
+=== 4.2 #28 pg=14 key=d
+Let <b>a</b> = \(\begin{bmatrix}3\\ 4\end{bmatrix}\) and <b>b</b> = \(\begin{bmatrix}5\\ 0\end{bmatrix}\). What is the projection <b>p</b> of <b>b</b> onto the line through <b>a</b>?
+--- a
+\(\begin{bmatrix}16/5\\ -12/5\end{bmatrix}\)
+--- b
+\(\begin{bmatrix}9\\ 12\end{bmatrix}\)
+--- c
+\(\begin{bmatrix}3\\ 0\end{bmatrix}\)
+--- d
+\(\begin{bmatrix}9/5\\ 12/5\end{bmatrix}\)
+=== 4.2 #29 pg=14 key=b
+A vector <b>b</b> in ℝ<sup>3</sup> is projected onto the <i>z</i>-axis, giving <b>p</b><sub>1</sub>, and onto the <i>xy</i>-plane, giving <b>p</b><sub>2</sub>. Which relation always holds?
+--- a
+<b>p</b><sub>1</sub> = <b>p</b><sub>2</sub>
+--- b
+<b>b</b> = <b>p</b><sub>1</sub> + <b>p</b><sub>2</sub>
+--- c
+<b>b</b> = <b>p</b><sub>1</sub> − <b>p</b><sub>2</sub>
+--- d
+<b>p</b><sub>1</sub> + <b>p</b><sub>2</sub> = 0
+=== 4.3 #1 pg=15 key=c
+Let <b>A</b> = \(\begin{bmatrix}1 & 0\\ 1 & 1\\ 1 & 2\end{bmatrix}\) and <b>b</b> = \(\begin{bmatrix}2\\ -4\\ 2\end{bmatrix}\). What are the projection <b>p</b> of <b>b</b> onto the column space of <b>A</b> and the error <b>e</b>?
+--- a
+<b>p</b> = 0 and <b>e</b> = 0
+--- b
+<b>p</b> = \(\begin{bmatrix}1\\ -2\\ 1\end{bmatrix}\) and <b>e</b> = \(\begin{bmatrix}1\\ -2\\ 1\end{bmatrix}\)
+--- c
+<b>p</b> = 0 and <b>e</b> = \(\begin{bmatrix}2\\ -4\\ 2\end{bmatrix}\)
+--- d
+<b>p</b> = \(\begin{bmatrix}2\\ -4\\ 2\end{bmatrix}\) and <b>e</b> = 0
+=== 4.3 #2 pg=15 key=a
+Let <b>P</b> = \(\tfrac{1}{6}\begin{bmatrix}5 & 2 & -1\\ 2 & 2 & 2\\ -1 & 2 & 5\end{bmatrix}\), the projection onto the plane spanned by <b>a</b><sub>1</sub> = \(\begin{bmatrix}1\\ 1\\ 1\end{bmatrix}\) and <b>a</b><sub>2</sub> = \(\begin{bmatrix}0\\ 1\\ 2\end{bmatrix}\). What is <b>Pa</b><sub>1</sub>?
+--- a
+\(\begin{bmatrix}1\\ 1\\ 1\end{bmatrix}\)
+--- b
+\(\begin{bmatrix}5\\ 2\\ -1\end{bmatrix}\)
+--- c
+\(\begin{bmatrix}0\\ 0\\ 0\end{bmatrix}\)
+--- d
+\(\begin{bmatrix}6\\ 6\\ 6\end{bmatrix}\)
+=== 4.3 #3 pg=15 key=c
+The lecture says this result is the foundation of least squares. Which statement explains the link?
+--- a
+<b>x̂</b> makes the error <b>e</b> parallel to the columns of <b>A</b>, not perpendicular
+--- b
+<b>x̂</b> always solves <b>Ax</b> = <b>b</b> exactly, so the error <b>e</b> is always zero
+--- c
+When <b>Ax</b> = <b>b</b> has no solution, <b>Ax̂</b> is the vector of Col(<b>A</b>) closest to <b>b</b>
+--- d
+<b>x̂</b> equals <b>A</b><sup>−1</sup><b>b</b>, which exists because <b>A</b><sup>T</sup><b>A</b> is invertible
+=== 4.3 #4 pg=16 key=d
+With <b>A</b> = \(\begin{bmatrix}1 & 0\\ 1 & 1\\ 1 & 2\end{bmatrix}\) and <b>x̂</b> = \(\begin{bmatrix}5\\ -3\end{bmatrix}\), what is the projection <b>p</b> = <b>Ax̂</b>?
+--- a
+\(\begin{bmatrix}5\\ 8\\ 11\end{bmatrix}\)
+--- b
+\(\begin{bmatrix}3\\ 0\\ -3\end{bmatrix}\)
+--- c
+\(\begin{bmatrix}1\\ -2\\ 1\end{bmatrix}\)
+--- d
+\(\begin{bmatrix}5\\ 2\\ -1\end{bmatrix}\)
+=== 4.3 #5 pg=16 key=a
+For <b>A</b> = \(\begin{bmatrix}1 & 0\\ 1 & 1\\ 1 & 2\end{bmatrix}\) and <b>b</b> = \(\begin{bmatrix}6\\ 0\\ 0\end{bmatrix}\), what is <b>A</b><sup>T</sup><b>b</b>?
+--- a
+\(\begin{bmatrix}6\\ 0\end{bmatrix}\)
+--- b
+\(\begin{bmatrix}0\\ 6\end{bmatrix}\)
+--- c
+\(\begin{bmatrix}6\\ 6\end{bmatrix}\)
+--- d
+\(\begin{bmatrix}6\\ 0\\ 0\end{bmatrix}\)
+=== 4.3 #6 pg=16 key=b
+Write <b>P</b><sup>2</sup> = <b>A</b>(<b>A</b><sup>T</sup><b>A</b>)<sup>−1</sup><b>A</b><sup>T</sup><b>A</b>(<b>A</b><sup>T</sup><b>A</b>)<sup>−1</sup><b>A</b><sup>T</sup> for a 3 × 2 matrix <b>A</b> with independent columns. Which step shows that <b>P</b><sup>2</sup> = <b>P</b>?
+--- a
+The middle factor <b>A</b><sup>T</sup><b>A</b> equals <b>I</b> when the columns are independent
+--- b
+The middle factor (<b>A</b><sup>T</sup><b>A</b>)<sup>−1</sup>(<b>A</b><sup>T</sup><b>A</b>) equals <b>I</b>
+--- c
+The factor <b>AA</b><sup>−1</sup> equals <b>I</b>, since <b>A</b> has an inverse
+--- d
+The factor <b>A</b><sup>T</sup><b>A</b> commutes with <b>A</b>, so it can be moved out
+=== 4.3 #7 pg=17 key=b
+Solve the normal equations \(\begin{bmatrix}2 & 1\\ 1 & 2\end{bmatrix}\) <b>x̂</b> = \(\begin{bmatrix}3\\ 0\end{bmatrix}\). What is <b>x̂</b>?
+--- a
+\(\begin{bmatrix}2\\ 1\end{bmatrix}\)
+--- b
+\(\begin{bmatrix}2\\ -1\end{bmatrix}\)
+--- c
+\(\begin{bmatrix}6\\ -3\end{bmatrix}\)
+--- d
+\(\begin{bmatrix}6/5\\ -3/5\end{bmatrix}\)
+=== 4.3 #8 pg=17 key=d
+Let <b>A</b> = \(\begin{bmatrix}1 & 1\\ 1 & -1\\ 1 & 0\end{bmatrix}\) and <b>b</b> = \(\begin{bmatrix}2\\ 0\\ 4\end{bmatrix}\). What is the projection <b>p</b> of <b>b</b> onto the column space of <b>A</b>?
+--- a
+\(\begin{bmatrix}3\\ -1\\ 1\end{bmatrix}\)
+--- b
+\(\begin{bmatrix}-1\\ -1\\ 2\end{bmatrix}\)
+--- c
+\(\begin{bmatrix}8\\ 4\\ 6\end{bmatrix}\)
+--- d
+\(\begin{bmatrix}3\\ 1\\ 2\end{bmatrix}\)
+=== 4.3 #9 pg=17 key=c
+For a 3 × 2 matrix <b>A</b>, a student writes the normal equations as <b>A</b><sup>T</sup><b>Ax̂</b> = <b>b</b>, forgetting <b>A</b><sup>T</sup> on the right. What is wrong?
+--- a
+Nothing; it gives the same <b>x̂</b> as the correct normal equations
+--- b
+It is wrong only in the case where <b>A</b><sup>T</sup><b>A</b> is not invertible
+--- c
+<b>A</b><sup>T</sup><b>Ax̂</b> has 2 components but <b>b</b> has 3, so the sides cannot match
+--- d
+<b>A</b><sup>T</sup><b>Ax̂</b> has 3 components but <b>b</b> has 2, so the sides cannot match
+=== 4.3 #10 pg=18 key=c
+Project <b>b</b> = \(\begin{bmatrix}0\\ 3\\ 0\end{bmatrix}\) onto the plane spanned by <b>a</b><sub>1</sub> = \(\begin{bmatrix}1\\ 1\\ 0\end{bmatrix}\) and <b>a</b><sub>2</sub> = \(\begin{bmatrix}0\\ 1\\ 1\end{bmatrix}\). What is the projection <b>p</b>?
+--- a
+\(\begin{bmatrix}3/5\\ 6/5\\ 3/5\end{bmatrix}\)
+--- b
+\(\begin{bmatrix}3\\ 6\\ 3\end{bmatrix}\)
+--- c
+\(\begin{bmatrix}1\\ 2\\ 1\end{bmatrix}\)
+--- d
+\(\begin{bmatrix}-1\\ 1\\ -1\end{bmatrix}\)
+=== 4.3 #11 pg=18 key=b
+With <b>b</b> = \(\begin{bmatrix}6\\ 0\\ 0\end{bmatrix}\) and <b>p</b> = \(\begin{bmatrix}5\\ 2\\ -1\end{bmatrix}\), what is the error vector <b>e</b>?
+--- a
+\(\begin{bmatrix}1\\ -8\\ -11\end{bmatrix}\)
+--- b
+\(\begin{bmatrix}1\\ -2\\ 1\end{bmatrix}\)
+--- c
+\(\begin{bmatrix}5\\ 2\\ -1\end{bmatrix}\)
+--- d
+\(\begin{bmatrix}-1\\ 2\\ -1\end{bmatrix}\)
+=== 4.3 #12 pg=18 key=a
+The plane is spanned by <b>a</b><sub>1</sub> and <b>a</b><sub>2</sub>, which are the columns of <b>A</b>. Projecting <b>b</b> onto this plane is the same as projecting <b>b</b> onto
+--- a
+the column space of <b>A</b>
+--- b
+the line through <b>a</b><sub>1</sub> + <b>a</b><sub>2</sub>
+--- c
+the line through <b>a</b><sub>1</sub> alone
+--- d
+the set of vectors perpendicular to <b>a</b><sub>1</sub> and <b>a</b><sub>2</sub>
+=== 4.3 #13 pg=18 key=a
+Distributing <b>A</b><sup>T</sup> in <b>A</b><sup>T</sup>(<b>b</b> − <b>Ax̂</b>) = 0 gives the normal equations. Which are they?
+--- a
+<b>A</b><sup>T</sup><b>Ax̂</b> = <b>A</b><sup>T</sup><b>b</b>
+--- b
+<b>AA</b><sup>T</sup><b>x̂</b> = <b>A</b><sup>T</sup><b>b</b>
+--- c
+<b>Ax̂</b> = <b>A</b><sup>T</sup><b>b</b>
+--- d
+<b>A</b><sup>T</sup><b>Ax̂</b> = <b>b</b>
+=== 4.3 #14 pg=19 key=c
+Let <b>A</b> = \(\begin{bmatrix}1 & 0\\ 1 & 1\\ 1 & 2\end{bmatrix}\) and <b>x̂</b> = \(\begin{bmatrix}2\\ 1\end{bmatrix}\). What is <b>p</b> = <b>Ax̂</b>?
+--- a
+\(\begin{bmatrix}1\\ 3\\ 5\end{bmatrix}\)
+--- b
+\(\begin{bmatrix}2\\ 2\\ 2\end{bmatrix}\)
+--- c
+\(\begin{bmatrix}2\\ 3\\ 4\end{bmatrix}\)
+--- d
+\(\begin{bmatrix}2\\ 1\\ 0\end{bmatrix}\)
+=== 4.3 #15 pg=19 key=b
+If <b>A</b><sup>T</sup><b>A</b> is invertible, which formula solves the normal equations for <b>x̂</b>?
+--- a
+<b>x̂</b> = (<b>A</b><sup>T</sup><b>A</b>)<sup>−1</sup><b>b</b>
+--- b
+<b>x̂</b> = (<b>A</b><sup>T</sup><b>A</b>)<sup>−1</sup><b>A</b><sup>T</sup><b>b</b>
+--- c
+<b>x̂</b> = <b>A</b><sup>T</sup><b>b</b>(<b>A</b><sup>T</sup><b>A</b>)<sup>−1</sup>
+--- d
+<b>x̂</b> = <b>A</b><sup>−1</sup><b>b</b>
+=== 4.3 #16 pg=19 key=c
+In the lecture example, <b>A</b> = \(\begin{bmatrix}1 & 0\\ 1 & 1\\ 1 & 2\end{bmatrix}\), <b>b</b> = \(\begin{bmatrix}6\\ 0\\ 0\end{bmatrix}\) and <b>e</b> = \(\begin{bmatrix}1\\ -2\\ 1\end{bmatrix}\). Which statement is true?
+--- a
+<b>e</b> lies in the column space of <b>A</b>, like <b>p</b> does
+--- b
+<b>e</b> is perpendicular to the first column of <b>A</b> only
+--- c
+<b>A</b><sup>T</sup><b>e</b> = 0, so the error is perpendicular to both columns
+--- d
+<b>e</b><sup>T</sup><b>b</b> = 0, so the error is perpendicular to <b>b</b>
+=== 4.3 #17 pg=19 key=b
+Lecture example: <b>A</b> = \(\begin{bmatrix}1 & 0\\ 1 & 1\\ 1 & 2\end{bmatrix}\) and <b>b</b> = \(\begin{bmatrix}6\\ 0\\ 0\end{bmatrix}\). Why is <b>b</b> not in the plane spanned by the columns of <b>A</b>?
+--- a
+<b>b</b> is perpendicular to both columns of <b>A</b>, so it is no combination of them
+--- b
+Rows 1 and 2 of <b>Ax</b> = <b>b</b> force <i>x</i><sub>1</sub> = 6, <i>x</i><sub>2</sub> = −6, but row 3 then gives −6 ≠ 0
+--- c
+No vector of ℝ<sup>3</sup> can be written as a combination of only two columns
+--- d
+<b>b</b> has two zero entries, and no vector in this plane has a zero entry
+=== 4.3 #18 pg=19 key=d
+The projection <b>p</b> of <b>b</b> lies in the plane spanned by <b>a</b><sub>1</sub> and <b>a</b><sub>2</sub> (the columns of <b>A</b>). How does the lecture write <b>p</b>?
+--- a
+<b>p</b> = <b>A</b><sup>T</sup><b>b</b>, the dot products of <b>b</b> with the columns
+--- b
+<b>p</b> = <i>x̂</i>(<b>a</b><sub>1</sub> + <b>a</b><sub>2</sub>) for a single scalar <i>x̂</i>
+--- c
+<b>p</b> = <b>A</b><sup>T</sup><b>x̂</b> for some vector <b>x̂</b> in ℝ<sup>3</sup>
+--- d
+<b>p</b> = <i>x̂</i><sub>1</sub><b>a</b><sub>1</sub> + <i>x̂</i><sub>2</sub><b>a</b><sub>2</sub> = <b>Ax̂</b>
+=== 4.3 #19 pg=20 key=b
+When <b>b</b> is projected onto the column space of <b>A</b> with <b>p</b> = <b>Ax̂</b>, the error vector is
+--- a
+<b>e</b> = <b>b</b> − <b>A</b><sup>T</sup><b>x̂</b>
+--- b
+<b>e</b> = <b>b</b> − <b>Ax̂</b>
+--- c
+<b>e</b> = <b>Ax̂</b> − <b>b</b>
+--- d
+<b>e</b> = <b>A</b><sup>T</sup>(<b>b</b> − <b>x̂</b>)
+=== 4.3 #20 pg=20 key=d
+For a line, <b>A</b> has the single column <b>a</b> and <b>A</b>(<b>A</b><sup>T</sup><b>A</b>)<sup>−1</sup><b>A</b><sup>T</sup> becomes \(\tfrac{\mathbf{a}\mathbf{a}^{\mathsf T}}{\mathbf{a}^{\mathsf T}\mathbf{a}}\). Take <b>a</b> = \(\begin{bmatrix}1\\ 2\\ 2\end{bmatrix}\). What is <b>P</b>?
+--- a
+\(\begin{bmatrix}1 & 2 & 2\\ 2 & 4 & 4\\ 2 & 4 & 4\end{bmatrix}\)
+--- b
+\(\tfrac{1}{3}\begin{bmatrix}1 & 2 & 2\\ 2 & 4 & 4\\ 2 & 4 & 4\end{bmatrix}\)
+--- c
+\(\tfrac{1}{9}\begin{bmatrix}8 & -2 & -2\\ -2 & 5 & -4\\ -2 & -4 & 5\end{bmatrix}\)
+--- d
+\(\tfrac{1}{9}\begin{bmatrix}1 & 2 & 2\\ 2 & 4 & 4\\ 2 & 4 & 4\end{bmatrix}\)
+=== 4.3 #21 pg=20 key=a
+For <b>A</b> = \(\begin{bmatrix}1 & 0\\ 1 & 1\\ 1 & 2\end{bmatrix}\), what is <b>A</b><sup>T</sup><b>A</b>?
+--- a
+\(\begin{bmatrix}3 & 3\\ 3 & 5\end{bmatrix}\)
+--- b
+\(\begin{bmatrix}3 & 0\\ 0 & 5\end{bmatrix}\)
+--- c
+\(\begin{bmatrix}1 & 1 & 1\\ 1 & 2 & 3\\ 1 & 3 & 5\end{bmatrix}\)
+--- d
+\(\begin{bmatrix}3 & 3\\ 3 & 3\end{bmatrix}\)
+=== 4.3 #22 pg=20 key=a
+For a 3 × 2 matrix <b>A</b>, a student simplifies <b>P</b> = <b>A</b>(<b>A</b><sup>T</sup><b>A</b>)<sup>−1</sup><b>A</b><sup>T</sup> = <b>AA</b><sup>−1</sup>(<b>A</b><sup>T</sup>)<sup>−1</sup><b>A</b><sup>T</sup> = <b>I</b>. What is wrong?
+--- a
+<b>A</b> is not square, so <b>A</b><sup>−1</sup> does not exist and (<b>A</b><sup>T</sup><b>A</b>)<sup>−1</sup> cannot be split
+--- b
+Matrix products cannot be regrouped, so <b>AA</b><sup>−1</sup> may not be formed
+--- c
+Nothing; <b>P</b> = <b>I</b> for every <b>A</b> with independent columns, square or not
+--- d
+<b>A</b><sup>T</sup><b>A</b> is never invertible for a 3 × 2 matrix <b>A</b>, so <b>P</b> is undefined
+=== 4.3 #23 pg=21 key=a
+Let <b>P</b> = \(\tfrac{1}{6}\begin{bmatrix}5 & 2 & -1\\ 2 & 2 & 2\\ -1 & 2 & 5\end{bmatrix}\) be the projection matrix onto a plane. What is the projection of <b>b</b> = \(\begin{bmatrix}0\\ 0\\ 6\end{bmatrix}\) onto that plane?
+--- a
+\(\begin{bmatrix}-1\\ 2\\ 5\end{bmatrix}\)
+--- b
+\(\begin{bmatrix}1\\ -2\\ 1\end{bmatrix}\)
+--- c
+\(\begin{bmatrix}-6\\ 12\\ 30\end{bmatrix}\)
+--- d
+\(\begin{bmatrix}0\\ 0\\ 6\end{bmatrix}\)
+=== 4.3 #24 pg=21 key=c
+The projection matrix <b>P</b> onto a plane satisfies <b>P</b><sup>2</sup> = <b>P</b>. What does this mean?
+--- a
+<b>P</b> is invertible, and its inverse is <b>P</b> itself
+--- b
+Projecting twice sends every vector to the zero vector
+--- c
+Projecting <b>p</b> again changes nothing, since <b>p</b> already lies in the plane
+--- d
+<b>P</b> must be the identity matrix, since only <b>I</b> satisfies <b>P</b><sup>2</sup> = <b>P</b>
+=== 4.3 #25 pg=21 key=d
+The columns of <b>A</b> = \(\begin{bmatrix}1 & 0\\ 0 & 1\\ 0 & 0\end{bmatrix}\) span the <i>xy</i>-plane. What is <b>P</b> = <b>A</b>(<b>A</b><sup>T</sup><b>A</b>)<sup>−1</sup><b>A</b><sup>T</sup>?
+--- a
+\(\begin{bmatrix}1 & 0\\ 0 & 1\end{bmatrix}\)
+--- b
+\(\begin{bmatrix}1 & 0 & 0\\ 0 & 1 & 0\\ 0 & 0 & 1\end{bmatrix}\)
+--- c
+\(\begin{bmatrix}0 & 0 & 0\\ 0 & 0 & 0\\ 0 & 0 & 1\end{bmatrix}\)
+--- d
+\(\begin{bmatrix}1 & 0 & 0\\ 0 & 1 & 0\\ 0 & 0 & 0\end{bmatrix}\)
+=== 4.3 #26 pg=22 key=c
+Let <b>A</b> = \(\begin{bmatrix}1 & 0\\ 0 & 1\\ 1 & 1\end{bmatrix}\) and <b>b</b> = \(\begin{bmatrix}3\\ 0\\ 0\end{bmatrix}\), with projection <b>p</b> = \(\begin{bmatrix}2\\ -1\\ 1\end{bmatrix}\). What is the error vector <b>e</b>?
+--- a
+\(\begin{bmatrix}-1\\ -1\\ 1\end{bmatrix}\)
+--- b
+\(\begin{bmatrix}1\\ -1\\ -3\end{bmatrix}\)
+--- c
+\(\begin{bmatrix}1\\ 1\\ -1\end{bmatrix}\)
+--- d
+\(\begin{bmatrix}2\\ -1\\ 1\end{bmatrix}\)
+=== 4.3 #27 pg=22 key=a
+Which conditions express that the error <b>e</b> is perpendicular to the plane spanned by <b>a</b><sub>1</sub> and <b>a</b><sub>2</sub>?
+--- a
+\(\mathbf{a}_1^{\mathsf T}\mathbf{e} = 0\) and \(\mathbf{a}_2^{\mathsf T}\mathbf{e} = 0\)
+--- b
+<b>b</b><sup>T</sup><b>e</b> = 0, so the error is perpendicular to <b>b</b>
+--- c
+\(\mathbf{a}_1^{\mathsf T}\mathbf{a}_2 = 0\), so the two columns are perpendicular
+--- d
+\(\mathbf{a}_1^{\mathsf T}\mathbf{e} = 0\) only, since one condition is enough
+=== 4.3 #28 pg=22 key=d
+Let <b>A</b> = \(\begin{bmatrix}1 & 0\\ 1 & 1\\ 1 & 2\end{bmatrix}\) and <b>b</b> = \(\begin{bmatrix}1\\ 2\\ 3\end{bmatrix}\). Solving the normal equations, what are <b>x̂</b> and the error <b>e</b>?
+--- a
+<b>x̂</b> = \(\begin{bmatrix}1\\ 1\end{bmatrix}\) and <b>e</b> = \(\begin{bmatrix}1\\ 2\\ 3\end{bmatrix}\)
+--- b
+<b>x̂</b> = \(\begin{bmatrix}0\\ 0\end{bmatrix}\) and <b>e</b> = \(\begin{bmatrix}1\\ 2\\ 3\end{bmatrix}\)
+--- c
+<b>x̂</b> = \(\begin{bmatrix}6\\ 8\end{bmatrix}\) and <b>e</b> = 0
+--- d
+<b>x̂</b> = \(\begin{bmatrix}1\\ 1\end{bmatrix}\) and <b>e</b> = 0
+=== 4.3 #29 pg=23 key=c
+What is the inverse of <b>A</b><sup>T</sup><b>A</b> = \(\begin{bmatrix}3 & 3\\ 3 & 5\end{bmatrix}\)?
+--- a
+\(\tfrac{1}{24}\begin{bmatrix}5 & -3\\ -3 & 3\end{bmatrix}\)
+--- b
+\(\tfrac{1}{6}\begin{bmatrix}5 & 3\\ 3 & 3\end{bmatrix}\)
+--- c
+\(\tfrac{1}{6}\begin{bmatrix}5 & -3\\ -3 & 3\end{bmatrix}\)
+--- d
+\(\tfrac{1}{6}\begin{bmatrix}3 & -3\\ -3 & 5\end{bmatrix}\)
+=== 4.3 #30 pg=23 key=c
+Which formula gives the projection matrix <b>P</b> onto the column space of <b>A</b>, so that <b>p</b> = <b>Pb</b>?
+--- a
+<b>P</b> = <b>A</b>(<b>AA</b><sup>T</sup>)<sup>−1</sup><b>A</b><sup>T</sup>
+--- b
+<b>P</b> = <b>A</b><sup>T</sup>(<b>A</b><sup>T</sup><b>A</b>)<sup>−1</sup><b>A</b>
+--- c
+<b>P</b> = <b>A</b>(<b>A</b><sup>T</sup><b>A</b>)<sup>−1</sup><b>A</b><sup>T</sup>
+--- d
+<b>P</b> = (<b>A</b><sup>T</sup><b>A</b>)<sup>−1</sup><b>A</b><sup>T</sup>
+=== 4.3 #31 pg=23 key=a
+The columns of <b>A</b> are <b>a</b><sub>1</sub> = \(\begin{bmatrix}1\\ 1\\ 1\end{bmatrix}\) and <b>a</b><sub>2</sub> = \(\begin{bmatrix}2\\ 2\\ 2\end{bmatrix}\). What is <b>A</b><sup>T</sup><b>A</b>, and is it invertible?
+--- a
+\(\begin{bmatrix}3 & 6\\ 6 & 12\end{bmatrix}\); not invertible, since its determinant is 0
+--- b
+\(\begin{bmatrix}3 & 6\\ 6 & 12\end{bmatrix}\); invertible, since its determinant is 72
+--- c
+\(\begin{bmatrix}1 & 2\\ 2 & 4\end{bmatrix}\); not invertible, since its determinant is 0
+--- d
+\(\begin{bmatrix}3 & 0\\ 0 & 12\end{bmatrix}\); invertible, since its determinant is 36
+=== 4.3 #32 pg=24 key=b
+Let <b>P</b> = \(\begin{bmatrix}1 & 0 & 0\\ 0 & 1 & 0\\ 0 & 0 & 0\end{bmatrix}\), the projection onto the <i>xy</i>-plane, and <b>b</b> = \(\begin{bmatrix}2\\ 3\\ 4\end{bmatrix}\). What is (<b>I</b> − <b>P</b>)<b>b</b>?
+--- a
+\(\begin{bmatrix}2\\ 3\\ 4\end{bmatrix}\)
+--- b
+\(\begin{bmatrix}0\\ 0\\ 4\end{bmatrix}\)
+--- c
+\(\begin{bmatrix}2\\ 3\\ 0\end{bmatrix}\)
+--- d
+\(\begin{bmatrix}0\\ 0\\ -4\end{bmatrix}\)

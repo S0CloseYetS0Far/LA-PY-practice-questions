@@ -1,0 +1,58 @@
+=== - #1
+<code>factorial(4)</code> = 4 × <code>factorial(3)</code> = 4 × 3 × 2 × <code>factorial(1)</code> = 4 × 3 × 2 × 1. Output checked: <code>24</code>.
+=== - #2
+Only <code>return</code> sends a value back to the caller. Options b and c just print and return <code>None</code>, and d computes the string and then throws it away.
+=== - #3
+<code>return s</code> is indented inside the loop, so the function returns during the first pass, when <code>s</code> is 1. Output checked: <code>1</code>.
+=== - #4
+A function with no <code>return</code> (or with a bare <code>return</code>) returns <code>None</code>.
+=== - #5
+<code>return</code> ends the function at once, so it stops at the first negative number it meets, −1. The final <code>return 0</code> is reached only when there is no negative number. Output checked: <code>-1</code>.
+=== - #6
+Local names exist only while the function runs. That means a function can use names such as <code>s</code> or <code>total</code> without clashing with the same names elsewhere.
+=== - #7
+<code>show_add</code> prints 5 but returns nothing, so <code>total</code> is <code>None</code>. Output checked: <code>5</code>, then <code>None</code>.
+=== - #8
+In a fresh session, a function exists only once the cell that defines it has run. Running only cell 2 gives <code>NameError: name 'total' is not defined</code>.
+=== - #9
+<code>lambda n: n * 2</code> takes one parameter and returns <code>n * 2</code>. Option a has no parameter, c prints instead of returning, and d returns <code>None</code>.
+=== - #10
+<code>main</code> calls <code>average</code>, which calls <code>total</code>: 270 / 3 = 90.0. The <code>/</code> operator always gives a float. Output checked: <code>Average: 90.0</code>.
+=== - #11
+The assignment inside <code>show</code> creates a new local <code>message</code>, which hides the global one only inside the function. Output checked: <code>local message</code>, then <code>global message</code>.
+=== - #12
+(88 + 92 + 79) / 3 = 86.333…, and <code>round(…, 1)</code> keeps one decimal. Output checked: <code>86.3</code>.
+=== - #13
+The function receives the same list object, and <code>append</code> changes that list in place, so the caller's list changes too. Output checked: <code>[88, 92, 75]</code>.
+=== - #14
+The function needs two arguments but gets one. Python raises <code>TypeError: introduce() missing 1 required positional argument: 'city'</code>.
+=== - #15
+The function returns a tuple of 2 values, which cannot be unpacked into 3 names. Python raises <code>ValueError: not enough values to unpack (expected 3, got 2)</code>.
+=== - #16
+A definition is <code>def</code>, the name, the parameters in parentheses, and a colon.
+=== - #17
+A function writes the steps once. A bug, such as dividing by 2, is then fixed in one place instead of in every copy.
+=== - #18
+<code>return min(nums), max(nums)</code> returns both values packed in a tuple. Output checked: <code>(2, 9)</code>.
+=== - #19
+<code>sep="-"</code> joins A and B with a dash, and <code>end="!"</code> replaces the newline, so <code>C</code> is printed right after it. Output checked: <code>A-B!C</code>.
+=== - #20
+Positional arguments are matched by order, not by meaning: <code>name</code> gets <code>"Thuwal"</code> and <code>city</code> gets <code>"Aisha"</code>. Output checked: <code>Thuwal lives in Aisha</code>.
+=== - #21
+The tuple <code>(2, 9)</code> unpacks into <code>low = 2</code> and <code>high = 9</code>, so the difference is 7. Output checked: <code>7</code>.
+=== - #22
+<code>sort()</code> sorts in place and returns <code>None</code>, and that <code>None</code> is assigned back to <code>scores</code>. Output checked: <code>None</code>.
+=== - #23
+Positional arguments must come before keyword arguments. <code>introduce(name="Aisha", "Thuwal")</code> is a <code>SyntaxError</code>; the other three calls are valid.
+=== - #24
+A script runs from the top. When <code>greet()</code> is called on line 1, the <code>def</code> has not run yet, so Python raises <code>NameError: name 'greet' is not defined</code>.
+=== - #25
+<code>scores + [new]</code> builds a new list and leaves the original untouched. Output checked: <code>[88, 92] [88, 92, 75]</code>.
+=== - #26
+<code>result</code> is local to <code>calculate</code>. The first print shows the returned 42; outside the function the name does not exist, so the second print raises a <code>NameError</code>.
+=== - #27
+Good functions do one job each. Split it into, for example, <code>average</code>, <code>letter_grade</code> and <code>print_report</code>.
+=== - #28
+A docstring is a string placed as the first statement inside the function body. A <code>#</code> comment is not a docstring, a string before the <code>def</code> belongs to the module, and one after <code>return</code> is never reached.
+=== - #29
+The base case stops the recursion. Without it, <code>factorial</code> would keep calling itself with smaller and smaller <code>n</code> until Python gives up with a <code>RecursionError</code>.

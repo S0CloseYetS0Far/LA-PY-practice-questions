@@ -1,0 +1,349 @@
+=== - #1 pg=1 key=c
+What does this print?
+<pre>import numpy as np
+names = np.array(["Aisha", "Omar", "Leila", "Yousef"])
+avg = np.array([86.3, 73.0, 94.7, 61.0])
+order = np.argsort(avg)[::-1]
+print(order, names[order][0])</pre>
+--- a
+<code>[0 3 1 2]</code> Aisha
+--- b
+<code>[3 1 0 2]</code> Yousef
+--- c
+<code>[2 0 1 3]</code> Leila
+--- d
+An <code>IndexError</code> is raised by <code>names[order]</code>
+=== - #2 pg=1 key=a
+Each line below has a bug. Which one fails silently, with no error and no warning?
+--- a
+<code>p = a[0:2]; p[:] = 0</code>, meant to leave <code>a</code> unchanged
+--- b
+<code>a.append(4)</code> on an array <code>a</code>
+--- c
+<code>0 &lt;= a &lt;= 100</code> on an array <code>a</code>
+--- d
+<code>np.array([1, 2, 3]) + np.array([1, 2])</code>
+=== - #3 pg=1 key=c
+<code>scores</code> has shape <code>(4, 3)</code>: 4 students in the rows and 3 subjects in the columns. Which call gives one average per student, and what is its shape?
+--- a
+<code>scores.mean(axis=0)</code>, with shape <code>(4,)</code>
+--- b
+<code>scores.mean(axis=0)</code>, with shape <code>(3,)</code>
+--- c
+<code>scores.mean(axis=1)</code>, with shape <code>(4,)</code>
+--- d
+<code>scores.mean(axis=1)</code>, with shape <code>(3,)</code>
+=== - #4 pg=1 key=c
+What does this print?
+<pre>import numpy as np
+a = np.array([10, 20, 30, 40, 50])
+print(a[a &gt; 25])</pre>
+--- a
+<code>[False False True True True]</code>
+--- b
+<code>[2 3 4]</code>
+--- c
+<code>[30 40 50]</code>
+--- d
+<code>[ 0 0 30 40 50]</code>
+=== - #5 pg=2 key=a
+A data loader hands over image batches of shape <code>(n, 28, 28)</code>, and the last batch is often smaller than 32. Why write <code>x.reshape(-1, 784)</code> rather than <code>x.reshape(32, 784)</code>?
+--- a
+<code>-1</code> tells NumPy to work out the batch size from the data
+--- b
+<code>-1</code> lets the reshape change the total number of elements
+--- c
+<code>-1</code> pads the last batch with zeros until it has 32 rows
+--- d
+<code>-1</code> reverses the order of the images inside the batch
+=== - #6 pg=2 key=d
+In this lecture, what does vectorization mean?
+--- a
+Rewriting a <code>for</code> loop as a list comprehension so it fits on one line
+--- b
+Turning each list into a list of lists before looping over it
+--- c
+Splitting an array into small vectors and looping over each one
+--- d
+Applying one operation to a whole array in one line; NumPy runs the loop in C
+=== - #7 pg=2 key=d
+What does this print?
+<pre>import numpy as np
+a = np.array([10, 20, 30, 40, 50])
+print(a[1:4], a[::-1][0])</pre>
+--- a
+<code>[20 30 40 50]</code> 50
+--- b
+<code>[10 20 30 40]</code> 10
+--- c
+<code>[20 30 40]</code> 10
+--- d
+<code>[20 30 40]</code> 50
+=== - #8 pg=2 key=d
+<code>np.clip(np.array([-5, 50, 120]), 0, 100)</code> returns an array holding 0, 50 and 100. Why does the lecture warn against using <code>np.clip</code> as a general way to clean data?
+--- a
+It always converts the array to floats, changing its dtype
+--- b
+It removes out-of-range values, so the array becomes shorter
+--- c
+It raises an error whenever a value falls outside the range
+--- d
+It silently turns bad values into plausible ones, hiding the problem
+=== - #9 pg=2 key=a
+What happens when this runs?
+<pre>import numpy as np
+a = np.array([1, 2, 3])
+b = np.array([1, 2])
+print(a + b)</pre>
+--- a
+A <code>ValueError</code> is raised
+--- b
+<code>[2 4]</code> is printed
+--- c
+<code>[1 2 3 1 2]</code> is printed
+--- d
+<code>[2 4 3]</code> is printed
+=== - #10 pg=3 key=a
+Each row is one student and each column one subject. The goal is to divide each mark by that student’s own best mark. What does this code actually do?
+<pre>import numpy as np
+scores = np.array([[50, 100],
+                   [20, 40]])
+best = scores.max(axis=1)
+print(scores / best)</pre>
+--- a
+It runs, but column <code>j</code> is divided by the best mark of student <code>j</code>
+--- b
+It divides every mark by the single largest mark, 100
+--- c
+It raises a <code>ValueError</code>, since <code>(2, 2)</code> and <code>(2,)</code> differ
+--- d
+It works: each row is divided by that student’s best mark
+=== - #11 pg=3 key=c
+Data read from a file has one value stored as text. What does this print?
+<pre>import numpy as np
+a = np.array([1, "2", 3])
+print(a)</pre>
+--- a
+<code>[1 '2' 3]</code>
+--- b
+A <code>ValueError</code> is raised for mixed types
+--- c
+<code>['1' '2' '3']</code>
+--- d
+<code>[1 2 3]</code>
+=== - #12 pg=3 key=b
+The parentheses around each condition are missing. What happens when this runs?
+<pre>import numpy as np
+a = np.array([10, 20, 30, 40, 50])
+print(a[a &gt; 15 &amp; a &lt; 45])</pre>
+--- a
+<code>[10 20 30 40 50]</code> is printed
+--- b
+A <code>ValueError</code> is raised
+--- c
+<code>[20 30 40]</code> is printed
+--- d
+<code>[]</code> is printed (an empty array)
+=== - #13 pg=3 key=a
+What does this print?
+<pre>import numpy as np
+a = np.arange(0, 10, 2)
+b = np.linspace(0, 1, 5)
+print(len(a), a[-1], len(b), b[-1])</pre>
+--- a
+<code>5 8 5 1.0</code>
+--- b
+<code>5 8 1 0.0</code>
+--- c
+<code>5 8 5 0.8</code>
+--- d
+<code>6 10 5 1.0</code>
+=== - #14 pg=4 key=b
+Why does slicing a NumPy array give a view rather than a new copy?
+--- a
+Arrays have a fixed size, so NumPy is unable to copy them
+--- b
+It reuses the same memory with new boundaries, so no data is copied
+--- c
+A view stores its values in a smaller dtype to save memory
+--- d
+A view can later grow with <code>append</code>, while a copy cannot
+=== - #15 pg=4 key=a
+For <code>x = 0.1 + 0.2</code>, why does the lecture recommend <code>np.allclose(x, 0.3)</code> rather than <code>x ==</code> <code>0.3</code>?
+--- a
+<code>x</code> is stored as about 0.30000000000000004, so <code>==</code> gives False
+--- b
+<code>==</code> works only on integers and raises an error for floats
+--- c
+<code>np.allclose</code> rounds both values to whole numbers first
+--- d
+<code>==</code> compares where the floats sit in memory, not their values
+=== - #16 pg=4 key=d
+What does this print?
+<pre>import numpy as np
+a = np.array([[1, 2, 3], [4, 5, 6]])
+print(a.shape, a.ndim, a.size)</pre>
+--- a
+<code>(2, 3) 3 6</code>
+--- b
+<code>(2, 3) 6 2</code>
+--- c
+<code>(3, 2) 2 6</code>
+--- d
+<code>(2, 3) 2 6</code>
+=== - #17 pg=4 key=d
+What does this print?
+<pre>import numpy as np
+d = np.array([88.0, np.nan, 95.0])
+print(d.sum(), np.nansum(d))
+print((d == np.nan).sum(), d[~np.isnan(d)].size)</pre>
+--- a
+<code>nan 183.0</code> then <code>1 2</code>
+--- b
+<code>183.0 183.0</code> then <code>1 2</code>
+--- c
+<code>nan nan</code> then <code>0 3</code>
+--- d
+<code>nan 183.0</code> then <code>0 2</code>
+=== - #18 pg=5 key=b
+Doubling one million numbers takes far less time with a NumPy array than with a list comprehension over a list. What is the main reason?
+--- a
+The array keeps a separate pointer to every number, so each one can be found directly
+--- b
+Its numbers share one type and sit side by side in memory, run over by one C loop
+--- c
+NumPy splits the Python loop across all CPU cores without being told to
+--- d
+The array compresses its numbers, so there is less data to read and process
+=== - #19 pg=5 key=d
+With <code>a = np.array([10, 20, 30, 40, 50])</code>, which expression returns <code>[20 30 40]</code>?
+--- a
+<code>a[(a &gt; 15) | (a &lt; 45)]</code>
+--- b
+<code>a[15 &lt; a &lt; 45]</code>
+--- c
+<code>a[(a &gt; 15) and (a &lt; 45)]</code>
+--- d
+<code>a[(a &gt; 15) &amp; (a &lt; 45)]</code>
+=== - #20 pg=5 key=a
+Images are often stored as <code>uint8</code>, which holds whole numbers from 0 to 255. What does this print?
+<pre>import numpy as np
+img = np.array([250, 255], dtype=np.uint8)
+brighter = img + 1
+print(brighter[1])</pre>
+--- a
+<code>0</code>
+--- b
+An <code>OverflowError</code> is raised
+--- c
+<code>256</code>
+--- d
+<code>255</code>
+=== - #21 pg=5 key=d
+Which data is a better fit for a Python list than for a NumPy array?
+--- a
+One million sensor readings that all need rescaling
+--- b
+A table of exam marks to be averaged per subject
+--- c
+A 1000 by 1000 grid of pixel brightness values
+--- d
+A record holding a name, an email address and an age
+=== - #22 pg=5 key=c
+What does this print?
+<pre>import numpy as np
+mid = np.array([60, 81])
+fin = np.array([70, 90])
+avg = (mid + fin) / 2
+print(avg[0], avg.dtype)</pre>
+--- a
+<code>65.0 int64</code>
+--- b
+<code>65 int64</code>
+--- c
+<code>65.0 float64</code>
+--- d
+<code>65 float64</code>
+=== - #23 pg=6 key=c
+What does this print?
+<pre>import numpy as np
+L = [0, 1, 2, 3, 4]
+part = L[0:2]
+part[0] = 99
+a = np.arange(5)
+p = a[0:2]
+p[0] = 99
+print(L[0], a[0])</pre>
+--- a
+<code>0 0</code>
+--- b
+<code>99 99</code>
+--- c
+<code>0 99</code>
+--- d
+<code>99 0</code>
+=== - #24 pg=6 key=a
+With <code>a = np.array([1.0, 2.0])</code> and <code>b = np.array([0.0, 4.0])</code>, what does <code>a / b</code> do, and why is NumPy designed this way?
+--- a
+It puts <code>inf</code> at index 0 and warns, so one bad value does not halt the run
+--- b
+It raises <code>ZeroDivisionError</code> and stops the program on that line
+--- c
+It quietly stores 0 at index 0, since the true result is undefined
+--- d
+It drops index 0 and returns a shorter array holding only 0.5
+=== - #25 pg=6 key=c
+A model stores 10 million weights as floats. When the extra precision is not needed, why does the lecture suggest <code>float32</code> over <code>float64</code>?
+--- a
+It can hold larger numbers than <code>float64</code> without overflow
+--- b
+It stores decimals exactly, so no rounding errors occur
+--- c
+It uses half the memory and is the standard type on GPUs
+--- d
+It allows the array to grow with <code>append</code> later on
+=== - #26 pg=6 key=c
+What does this print?
+<pre>import numpy as np
+s = np.array([88, 61, 95, 73])
+print(s.max(), s.argmax(), (s &gt;= 70).sum())</pre>
+--- a
+<code>2 95 3</code>
+--- b
+<code>95 2 256</code>
+--- c
+<code>95 2 3</code>
+--- d
+<code>95 3 3</code>
+=== - #27 pg=7 key=c
+What does this print?
+<pre>import numpy as np
+a = np.ones((3, 4))
+s1 = a.sum().shape
+s2 = a.sum(axis=0).shape
+s3 = a.sum(axis=1, keepdims=True).shape
+print(s1, s2, s3)</pre>
+--- a
+<code>() (3,) (1, 4)</code>
+--- b
+<code>(1,) (4,) (3, 1)</code>
+--- c
+<code>() (4,) (3, 1)</code>
+--- d
+<code>() (4,) (3,)</code>
+=== - #28 pg=7 key=a
+What does this print?
+<pre>import numpy as np
+a = np.array([[11, 12, 13, 14],
+              [15, 16, 17, 18],
+              [19, 20, 21, 22]])
+print(a[:, 1])
+print(a[:][1])</pre>
+--- a
+<code>[12 16 20]</code> then <code>[15 16 17 18]</code>
+--- b
+<code>[15 16 17 18]</code> then <code>[12 16 20]</code>
+--- c
+<code>[12 16 20]</code> then <code>[12 16 20]</code>
+--- d
+<code>[15 16 17 18]</code> then <code>[15 16 17 18]</code>

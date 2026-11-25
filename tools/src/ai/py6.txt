@@ -1,0 +1,135 @@
+=== - #1 t=mcq d=medium key=b
+What does this code print?
+<pre><code>def power(b, e=2):
+    return b ** e
+
+print(power(3), power(2, 3))</code></pre>
+--- a
+9 9
+--- b
+9 8
+--- c
+6 6
+--- d
+An error, because <code>power(3)</code> is missing an argument
+--- e
+<code>power(3)</code> uses the default <code>e = 2</code>, giving 9. <code>power(2, 3)</code> replaces the default with 3, giving 8. Output checked: <code>9 8</code>.
+=== - #2 t=mcq d=easy key=d
+What does this code print?
+<pre><code>def double(x):
+    return x * 2
+
+print(double(double(3)))</code></pre>
+--- a
+6
+--- b
+9
+--- c
+None
+--- d
+12
+--- e
+The inner call returns 6, and that 6 is passed to the outer call, which returns 12. Output checked: <code>12</code>.
+=== - #3 t=mcq d=medium key=a
+Which line raises an error, and which error is it?
+<pre><code>def area(w, h):
+    return w * h
+
+print(area(3, 4))
+print(area(w=3, height=4))</code></pre>
+--- a
+Line 5, <code>TypeError</code>
+--- b
+Line 5, <code>NameError</code>
+--- c
+Line 4, <code>TypeError</code>
+--- d
+No line; it prints 12 twice
+--- e
+The first call prints 12. In the second, the keyword <code>height</code> does not match any parameter name, so Python raises <code>TypeError: area() got an unexpected keyword argument 'height'</code>. Output checked.
+=== - #4 t=mcq d=easy key=c
+What does this code print?
+<pre><code>square = lambda n: n * n
+print(square(4) + square(2))</code></pre>
+--- a
+36
+--- b
+12
+--- c
+20
+--- d
+An error, because a lambda has no name
+--- e
+<code>square</code> refers to the lambda, so <code>square(4)</code> is 16 and <code>square(2)</code> is 4: 16 + 4 = 20. Output checked.
+=== - #5 t=mcq d=medium key=b
+What does this code print?
+<pre><code>def stats(nums):
+    return min(nums), sum(nums) / len(nums)
+
+lo, avg = stats([4, 8, 6])
+print(lo, avg)</code></pre>
+--- a
+4 6
+--- b
+4 6.0
+--- c
+(4, 6.0)
+--- d
+An error, because a function can return only one value
+--- e
+The function returns a tuple <code>(4, 6.0)</code>, which unpacks into two names. <code>/</code> always gives a float. Output checked: <code>4 6.0</code>.
+=== - #6 t=mcq d=hard key=c
+What does this code print?
+<pre><code>def total_down(n):
+    if n == 0:
+        return 0
+    return n + total_down(n - 1)
+
+print(total_down(4))</code></pre>
+--- a
+4
+--- b
+0
+--- c
+10
+--- d
+24
+--- e
+The calls unfold as 4 + 3 + 2 + 1 + <code>total_down(0)</code>, and the base case returns 0, so the result is 10. Output checked: <code>10</code>.
+=== - #7 t=tf d=easy key=b
+In a script, you can call a function on a line above its <code>def</code>.
+--- e
+False. A script runs from the top, so the function exists only after its <code>def</code> line has run. Calling it earlier raises a <code>NameError</code>.
+--- run
+greet()
+def greet():
+    print("hi")
+=== - #8 t=tf d=medium key=a
+In <code>def greet(name):</code>, <code>name</code> is a parameter, and in the call <code>greet("Omar")</code>, <code>"Omar"</code> is an argument.
+--- e
+True. Parameters are the names in the definition; arguments are the values passed in a call.
+=== - #9 t=short d=medium
+What does this code print?
+<pre><code>def greet(name, greeting="Hello"):
+    return f"{greeting}, {name}!"
+
+print(greet("Omar"))
+print(greet("Laila", "Welcome"))</code></pre>
+--- ans
+<pre><code>Hello, Omar!
+Welcome, Laila!</code></pre>
+--- e
+The first call uses the default greeting; the second passes its own. Output checked.
+=== - #10 t=short d=hard
+What does this code print?
+<pre><code>def add_item(item, basket):
+    basket.append(item)
+    return len(basket)
+
+b = ["tea"]
+n = add_item("milk", b)
+print(n, b)</code></pre>
+--- ans
+<code>2 ['tea', 'milk']</code>
+--- e
+The function gets the same list object as <code>b</code>, so <code>append</code> changes <code>b</code> itself, and the new length, 2, is returned. Output checked.

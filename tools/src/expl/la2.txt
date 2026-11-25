@@ -1,0 +1,120 @@
+=== 2.1 #1
+<i>a<sub>ij</sub></i> is the entry in row <i>i</i>, column <i>j</i>. −3 is in row 2, column 4, so it is <i>a</i><sub>24</sub>. <b>A</b> has only 3 rows, so <i>a</i><sub>42</sub> does not exist.
+=== 2.1 #2
+The basket is (1, 3, 1, 1), and each vendor's total is that basket times a column of <b>P</b>: 4 + 30 + 2 + 6 = 42, 3 + 36 + 2 + 4 = 45, and 5 + 27 + 1 + 8 = 41. Vendor 3 is cheapest, at 41. Checked with NumPy.
+=== 2.1 #3
+One row per pixel row gives 480 rows, and one column per pixel column gives 640 columns. The matrix is 480 × 640, with 480 · 640 = 307,200 entries.
+=== 2.1 #4
+Lower triangular means every entry above the main diagonal is 0. A 4 × 4 matrix has 3 + 2 + 1 = 6 entries there.
+=== 2.1 #5
+−2<b>A</b> = \(\begin{bmatrix}2 & 0 & 0\\ -4 & -6 & 0\end{bmatrix}\); adding <b>B</b> gives \(\begin{bmatrix}3 & -1 & 1\\ -1 & -5 & 0\end{bmatrix}\). Checked with NumPy.
+=== 2.1 #6
+The main diagonal runs from top left to bottom right: <i>a</i><sub>11</sub>, <i>a</i><sub>22</sub>, <i>a</i><sub>33</sub> = 4, −2, 6.
+=== 2.1 #7
+The matrix has 50 · 50 = 2500 entries, and 50 of them (the diagonal) are 1. That leaves 2500 − 50 = 2450 zeros.
+=== 2.1 #8
+Row 2 is (2, 0.5, 3.2, −3), and its third entry is 3.2.
+=== 2.1 #9
+24 entries in 6 columns means 24 / 6 = 4 rows. The size is written rows × columns: 4 × 6.
+=== 2.1 #10
+<b>I</b> is square, with 1s on the main diagonal and 0s everywhere else, so that <b>AI</b> = <b>A</b> and <b>IA</b> = <b>A</b>.
+=== 2.1 #11
+3<b>I</b> = \(\begin{bmatrix}3 & 0\\ 0 & 3\end{bmatrix}\), so only the diagonal changes: \(\begin{bmatrix}0 & 1\\ 4 & -1\end{bmatrix}\). Checked with NumPy.
+=== 2.1 #12
+<b>B</b> has 2 rows and 5 columns, so it is 2 × 5 with 2 · 5 = 10 entries.
+=== 2.1 #13
+2<b>X</b> = <b>B</b> − <b>A</b> = \(\begin{bmatrix}4 & -4\\ 6 & 6\end{bmatrix}\), so <b>X</b> = \(\begin{bmatrix}2 & -2\\ 3 & 3\end{bmatrix}\). Checked with NumPy.
+=== 2.1 #14
+<b>I</b><sub>3</sub> has 1s only where the row equals the column. (2, 3) is off the diagonal, so it is 0; (3, 3) is on it, so it is 1.
+=== 2.1 #15
+Transposing swaps rows and columns: a 4 × 3 matrix becomes 3 × 4, and the entry at (3, 2) moves to (2, 3).
+=== 2.1 #16
+<b>J</b> − <b>X</b> maps 0 to 1 and 1 to 0, and keeps every value between 0 and 1. −<b>X</b> and <b>X</b> − <b>J</b> give values between −1 and 0, and <b>X</b><sup>T</sup> only flips the image.
+=== 2.1 #17
+Lower triangular means every entry above the main diagonal is 0. Only option a has zeros in all three places, (1, 2), (1, 3) and (2, 3).
+=== 2.1 #18
+Symmetric means <b>A</b><sup>T</sup> = <b>A</b>, so <i>a<sub>ij</sub></i> = <i>a<sub>ji</sub></i> for every <i>i</i> and <i>j</i>. That forces <b>A</b> to be square, but being square is not enough.
+=== 2.1 #19
+Transposing a sum, entry by entry, gives the sum of the transposes: (<b>A</b> + <b>B</b>)<sup>T</sup> = <b>A</b><sup>T</sup> + <b>B</b><sup>T</sup>. In the other options the scalar or the transpose is lost on one side.
+=== 2.1 #20
+Diagonal means every entry off the main diagonal is 0: <i>a<sub>ij</sub></i> = 0 whenever <i>i</i> ≠ <i>j</i>. The diagonal entries themselves may be anything, including 0.
+=== 2.1 #21
+Upper triangular means 0 below the diagonal, where the row number is larger than the column number. In <i>u</i><sub>31</sub>, 3 &gt; 1, so it must be 0.
+=== 2.1 #22
+Sparse means most entries are 0. The 100 × 100 identity has 9,900 zeros out of 10,000 entries; the other matrices are mostly nonzero.
+=== 2.1 #23
+A diagonal matrix has zeros both above and below the diagonal, so it is both upper and lower triangular. Option c has the condition backwards: lower triangular means <i>a<sub>ij</sub></i> = 0 when <i>i</i> &lt; <i>j</i>.
+=== 2.1 #24
+Rows are indexed by <i>i</i> (goods) and columns by <i>j</i> (vendors). 6 goods and 5 vendors give a 6 × 5 matrix.
+=== 2.1 #25
+A diagonal matrix has zeros everywhere off the main diagonal; a 0 on the diagonal itself is allowed. Options a, b and d each have a nonzero entry off the diagonal.
+=== 2.1 #26
+A zero matrix can have any size <i>m</i> × <i>n</i>. The identity has 1s on the main diagonal and must satisfy <b>AI</b> = <b>IA</b> = <b>A</b>, so it must be square.
+=== 2.1 #27
+<i>a</i><sub>12</sub> is in row 1, column 2: −1. <i>a</i><sub>34</sub> is in row 3, column 4: 2.2. <b>A</b> is 3 × 4, so <i>a</i><sub>34</sub> exists.
+=== 2.1 #28
+The bottom row is row <i>m</i>, and the left column is column 1, so the corner is <i>a</i><sub><i>m</i>1</sub>.
+=== 2.1 #29
+<b>A</b><sup>T</sup> is <i>n</i> × <i>m</i>, so <b>A</b><sup>T</sup> = <b>A</b> needs <i>m</i> = <i>n</i>. Comparing entries then gives <i>a<sub>ij</sub></i> = <i>a<sub>ji</sub></i>.
+=== 2.1 #30
+(<b>A</b> + <b>B</b>)<sup>T</sup> = <b>A</b><sup>T</sup> + <b>B</b><sup>T</sup> = <b>A</b> + <b>B</b>, so the sum is always symmetric.
+=== 2.2 #1
+(2 × 3)(3 × 2): the inner sizes match, and the outer sizes, 2 × 2, give the size of <b>AB</b>.
+=== 2.2 #2
+Entry <i>i</i> of <b>A</b><b>x</b> is row <i>i</i> of <b>A</b> dotted with (1, …, 1), which adds up that row. So <b>A</b><b>x</b> is the vector of row sums.
+=== 2.2 #3
+Each equation is one row of <b>A</b>, and each column holds the coefficients of one unknown. The right-hand side (1, 1) belongs in <b>b</b>, not in <b>A</b>.
+=== 2.2 #4
+Row 2 of <b>A</b> is (−1, 3, 1) and column 1 of <b>B</b> is (2, 1, 0): −2 + 3 + 0 = 1. Checked with NumPy.
+=== 2.2 #5
+det <b>A</b> = 2 − 1 = 1, so <b>A</b><sup>−1</sup> = \(\begin{bmatrix}1 & -1\\ -1 & 2\end{bmatrix}\), and <b>x</b> = <b>A</b><sup>−1</sup>(5, 3) = (2, 1). Check: (2·2 + 1, 2 + 1) = (5, 3).
+=== 2.2 #6
+Each entry of <b>AB</b> is a row of <b>A</b> dotted with a column of <b>B</b>. Those must have the same length, so the columns of <b>A</b> must match the rows of <b>B</b>.
+=== 2.2 #7
+<b>A</b><b>e</b><sub>1</sub> and <b>A</b><b>e</b><sub>2</sub> are the columns of <b>A</b>, so <b>A</b><b>x</b> = 2(3, −1) − (2, 4) = (4, −6). Checked with NumPy.
+=== 2.2 #8
+<b>u</b><b>v</b><sup>T</sup> is (2 × 1)(1 × 2), a 2 × 2 matrix whose (<i>i</i>, <i>j</i>) entry is <i>u<sub>i</sub>v<sub>j</sub></i>: rows (3, −1) and (6, −2). Option c is its transpose, <b>v</b><b>u</b><sup>T</sup>.
+=== 2.2 #9
+<b>A</b><b>e</b><sub><i>j</i></sub> = 0·<b>a</b><sub>1</sub> + ⋯ + 1·<b>a</b><sub><i>j</i></sub> + ⋯ + 0·<b>a</b><sub><i>n</i></sub> = <b>a</b><sub><i>j</i></sub>, the <i>j</i>-th column of <b>A</b>.
+=== 2.2 #10
+<b>x</b><b>W</b> = (1 + 4 + 0, 0 − 2 − 3) = (5, −5), and adding <b>b</b> gives (6, −7). Checked with NumPy.
+=== 2.2 #11
+<b>A</b><b>x</b> = 3<b>a</b><sub>1</sub> + 2<b>a</b><sub>2</sub> = (3, 0, 6) + (0, 2, −2) = (3, 2, 4).
+=== 2.2 #12
+<i>ad</i> − <i>bc</i> for the four options: −1, 9, 1·4 − 2·2 = 0, and 1. Only c gives 0: its second row is twice the first, so it has no inverse even though it is not zero.
+=== 2.2 #13
+In the lecture's notation, bold letters are column vectors. <b>r</b><sub>1</sub><sup>T</sup> is the first row of <b>A</b>, so <b>r</b><sub>1</sub> holds the entries of row 1 written as a column.
+=== 2.2 #14
+Multiplying by <b>B</b> on the right swaps the columns of <b>A</b>: \(\begin{bmatrix}2 & 1\\ 4 & 3\end{bmatrix}\). Option b would be <b>BA</b>, which swaps the rows. Checked with NumPy.
+=== 2.2 #15
+Row 1 gives 2<i>x</i><sub>1</sub> + 0<i>x</i><sub>2</sub> − <i>x</i><sub>3</sub> = 5; row 2 gives <i>x</i><sub>1</sub> + 4<i>x</i><sub>2</sub> + 3<i>x</i><sub>3</sub> = −2.
+=== 2.2 #16
+<b>AB</b> = \(\begin{bmatrix}6 - 5 & -3 + 3\\ 10 - 10 & -5 + 6\end{bmatrix}\) = <b>I</b>, and <b>BA</b> = <b>I</b> as well, so <b>B</b> = <b>A</b><sup>−1</sup>. Checked with NumPy.
+=== 2.2 #17
+<i>ad</i> − <i>bc</i> = 3 · 1 − (−2) · 4 = 3 + 8 = 11.
+=== 2.2 #18
+Entry (2, 1) is row 2 of <b>A</b> times column 1 of <b>B</b>. Row 2 is <b>v</b><sup>T</sup> and column 1 is <b>s</b>, so the entry is <b>v</b><sup>T</sup><b>s</b>.
+=== 2.2 #19
+Matrix multiplication is not commutative in general: in the lecture's example <b>AB</b> ≠ <b>BA</b>. Some pairs do commute, for example any <b>A</b> with <b>B</b> = <b>I</b>, since <b>AI</b> = <b>IA</b> = <b>A</b>.
+=== 2.2 #20
+The zero matrix has <i>ad</i> − <i>bc</i> = 0, and 0 times any matrix is 0, never <b>I</b>. The other three have <i>ad</i> − <i>bc</i> equal to −1, 1 and 4.
+=== 2.2 #21
+<b>AB</b> = \(\begin{bmatrix}2 & 1\\ 1 & 1\end{bmatrix}\) and <b>BA</b> = \(\begin{bmatrix}1 & 1\\ 1 & 2\end{bmatrix}\), so <b>AB</b> − <b>BA</b> = \(\begin{bmatrix}1 & 0\\ 0 & -1\end{bmatrix}\). Checked with NumPy.
+=== 2.2 #22
+<i>ad</i> − <i>bc</i> = 24 − 14 = 10. Swap <i>a</i> and <i>d</i>, negate <i>b</i> and <i>c</i>, and divide by 10: \(\tfrac{1}{10}\begin{bmatrix}6 & -7\\ -2 & 4\end{bmatrix}\). Checked with NumPy.
+=== 2.2 #23
+<b>A</b><b>x</b> is a linear combination of the columns of <b>A</b>, with the entries of <b>x</b> as weights: <i>x</i><sub>1</sub><b>a</b><sub>1</sub> + ⋯ + <i>x<sub>n</sub></i><b>a</b><sub><i>n</i></sub>.
+=== 2.2 #24
+<b>A</b>(4, 1, −6) = (4 + 3 − 6, 8 − 1 − 6) = (1, 1). The other three give (5, 1), (1, 2) and (1, −2). Checked with NumPy.
+=== 2.2 #25
+That is the definition: <b>B</b> is <b>A</b><sup>−1</sup> when <b>AB</b> = <b>I</b> and <b>BA</b> = <b>I</b>.
+=== 2.2 #26
+Multiply both sides on the left by <b>A</b><sup>−1</sup>: <b>A</b><sup>−1</sup><b>y</b> = <b>A</b><sup>−1</sup><b>A</b><b>x</b> = <b>x</b>. The order matters; <b>y</b><b>A</b><sup>−1</sup> is not even defined for a column vector <b>y</b>.
+=== 2.2 #27
+<i>ad</i> − <i>bc</i> = 2 − 1 = 1, so <b>A</b><sup>−1</sup> = \(\begin{bmatrix}1 & -1\\ -1 & 2\end{bmatrix}\). Check: <b>AA</b><sup>−1</sup> = <b>I</b>. Checked with NumPy.
+=== 2.2 #28
+2(1, 2) − (3, −1) + 3(1, 1) = (2 − 3 + 3, 4 + 1 + 3) = (2, 8). Checked with NumPy.
+=== 2.2 #29
+Row 1: (0 − 1 + 0, −4 + 0 + 0) = (−1, −4). Row 2: (0 − 1 + 1, −2 + 0 − 1) = (0, −3). Checked with NumPy.
+=== 2.2 #30
+For a 2 × 3 matrix <b>A</b>, <b>I</b><sub>2</sub><b>A</b> needs 2 columns in <b>I</b>, matching <b>A</b>'s 2 rows, and <b>A</b><b>I</b><sub>3</sub> needs 3 rows in <b>I</b>, matching <b>A</b>'s 3 columns. Both give back <b>A</b>.

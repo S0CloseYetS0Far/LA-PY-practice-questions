@@ -1,0 +1,650 @@
+=== 5.1 #1 pg=2 key=b
+The points (0, 1), (1, 3), (2, 5) lie on one line. What does least squares give for <i>y</i> = <i>C</i> + <i>Dt</i>?
+--- a
+No answer, because the normal equations need an inconsistent system
+--- b
+<i>ŷ</i> = 1 + 2<i>t</i> with <i>e</i> = 0 because <i>b</i> ∈ Col(<b>A</b>)
+--- c
+<i>ŷ</i> = 1 + 2<i>t</i> with ‖<b>e</b>‖<sup>2</sup> = 1/6 as for any three points
+--- d
+<i>ŷ</i> = 3 + 2<i>t</i>, using the average <i>y</i>-value as the intercept
+=== 5.1 #2 pg=2 key=a
+On the graph of the data (0, 1), (1, 2), (2, 2) and the line <i>ŷ</i> = 7/6 + (1/2)<i>t</i>, which segment represents the error <i>e</i><sub>2</sub> at the point (1, 2)?
+--- a
+The vertical segment from (1, 5/3) to (1, 2), of length 1/3
+--- b
+The perpendicular segment from (1, 2) to the line, of length 1/3
+--- c
+The horizontal segment from (1, 2) to the line, of length 2/3
+--- d
+The segment from (1, 2) to the origin, of length \(\sqrt{5}\)
+=== 5.1 #3 pg=2 key=b
+The least-squares line for (0, 1), (1, 2), (2, 2) is <i>ŷ</i> = 7/6 + (1/2)<i>t</i>. If every <i>y</i>-value is increased by 3, giving (0, 4), (1, 5), (2, 5), what is the new least-squares line?
+--- a
+<i>ŷ</i> = 7/6 + (7/2)<i>t</i>
+--- b
+<i>ŷ</i> = 25/6 + (1/2)<i>t</i>
+--- c
+<i>ŷ</i> = 7/2 + (3/2)<i>t</i>
+--- d
+<i>ŷ</i> = 7/6 + (1/2)<i>t</i>
+=== 5.1 #4 pg=2 key=c
+Solve the normal equations \(\begin{bmatrix}3 & 3\\ 3 & 5\end{bmatrix}\begin{bmatrix}\hat{C}\\ \hat{D}\end{bmatrix} = \begin{bmatrix}5\\ 6\end{bmatrix}\).
+--- a
+<i>Ĉ</i> = 2/3, <i>D̂</i> = 1/2
+--- b
+<i>Ĉ</i> = 1, <i>D̂</i> = 1
+--- c
+<i>Ĉ</i> = 7/6, <i>D̂</i> = 1/2
+--- d
+<i>Ĉ</i> = 1/2, <i>D̂</i> = 7/6
+=== 5.1 #5 pg=2 key=b
+What is the least-squares line <i>ŷ</i> = <i>Ĉ</i> + <i>D̂t</i> for the four points (0, 1), (1, 3), (2, 4), (3, 4)?
+--- a
+<i>ŷ</i> = 1 + <i>t</i>
+--- b
+<i>ŷ</i> = 3/2 + <i>t</i>
+--- c
+<i>ŷ</i> = 1 + (3/2)<i>t</i>
+--- d
+<i>ŷ</i> = 3
+=== 5.1 #6 pg=2 key=a
+For the data (0, 1), (1, 2), (2, 2), is the least-squares solution a solution of <b>Ax</b> = <b>b</b>?
+--- a
+No; it solves <b>Ax̂</b> = <b>p</b> and here <b>b</b> − <b>p</b> ≠ 0
+--- b
+Yes; the normal equations are equivalent to <b>Ax</b> = <b>b</b>
+--- c
+No; it solves <b>A</b><sup>T</sup><b>x</b> = <b>b</b> instead
+--- d
+Yes, up to rounding; the error comes only from the fractions
+=== 5.1 #7 pg=2 key=b
+When <b>Ax</b> = <b>b</b> has no solution, least squares replaces <b>b</b> by the vector <b>p</b> in Col(<b>A</b>) that is closest to <b>b</b>. How is <b>p</b> found?
+--- a
+As the projection of <b>b</b> onto the first column of <b>A</b>
+--- b
+As the projection of <b>b</b> onto Col(<b>A</b>)
+--- c
+As the column of <b>A</b> that is closest to <b>b</b>
+--- d
+As the vector <b>b</b> rescaled until it lies in Col(<b>A</b>)
+=== 5.1 #8 pg=3 key=c
+For <b>A</b> = \(\begin{bmatrix}1 & 0\\ 1 & 1\\ 1 & 2\end{bmatrix}\) and <b>b</b> = (1, 2, 2), what is <b>A</b><sup>T</sup><b>b</b>?
+--- a
+(1, 2, 2)
+--- b
+(5, 15)
+--- c
+(5, 6)
+--- d
+(6, 5)
+=== 5.1 #9 pg=3 key=a
+Why must the columns of <b>A</b> be independent for least squares to give a single best line?
+--- a
+Only then is <b>A</b><sup>T</sup><b>A</b> invertible, so <b>x̂</b> is unique
+--- b
+Only then is the error zero at every data point
+--- c
+Only then does <b>b</b> lie in Col(<b>A</b>), so the system is consistent
+--- d
+Only then is <b>A</b> square, so it can be inverted directly
+=== 5.1 #10 pg=3 key=c
+For the four points (0, 0), (1, 2), (2, 1), (3, 3), the least-squares line is <i>ŷ</i> = 0.3 + 0.8<i>t</i>. What is ‖<b>Ax̂</b> − <b>b</b>‖<sup>2</sup> (exact or rounded to two decimal places)?
+--- a
+2.4
+--- b
+0
+--- c
+1.34
+--- d
+1.8
+=== 5.1 #11 pg=3 key=a
+For <b>A</b> = \(\begin{bmatrix}1 & 0\\ 1 & 1\\ 1 & 2\end{bmatrix}\) and the error vector <b>e</b> = (−1/6, 1/3, −1/6), what is <b>A</b><sup>T</sup><b>e</b>, and what does it show?
+--- a
+(0, 0), so <b>e</b> is perpendicular to both columns of <b>A</b>
+--- b
+(1/3, 0), so <b>e</b> is perpendicular only to the column (0, 1, 2)
+--- c
+(0, 0), so <b>e</b> lies in Col(<b>A</b>)
+--- d
+(0, 1/3), so <b>e</b> is perpendicular only to the column of ones
+=== 5.1 #12 pg=3 key=a
+For the data (0, 1), (1, 2), (2, 2), the least-squares line is <i>ŷ</i> = 7/6 + (1/2)<i>t</i>. What is the vector of predictions <b>p</b> = <b>Ax̂</b>?
+--- a
+(7/6, 5/3, 13/6)
+--- b
+(1/2, 5/3, 17/6)
+--- c
+(−1/6, 1/3, −1/6)
+--- d
+(1, 2, 2)
+=== 5.1 #13 pg=3 key=d
+When a line <i>y</i> = <i>C</i> + <i>Dt</i> is fitted to data, why is the first column of <b>A</b> all ones?
+--- a
+It makes the two columns of <b>A</b> perpendicular to each other
+--- b
+It holds the slope <i>D</i>, which is the same at every data point
+--- c
+It records that each data point is used exactly once in the fit
+--- d
+It holds the coefficient of <i>C</i>, which is 1 in every equation
+=== 5.1 #14 pg=3 key=a
+What is the least-squares line <i>ŷ</i> = <i>Ĉ</i> + <i>D̂t</i> for the data (0, 0), (1, 1), (2, 3)?
+--- a
+<i>ŷ</i> = −1/6 + (3/2)<i>t</i>
+--- b
+<i>ŷ</i> = 3/2 − (1/6)<i>t</i>
+--- c
+<i>ŷ</i> = (7/5)<i>t</i>
+--- d
+<i>ŷ</i> = 4/3 + (3/2)<i>t</i>
+=== 5.1 #15 pg=4 key=b
+For <b>A</b> = \(\begin{bmatrix}1 & 0\\ 1 & 1\\ 1 & 2\end{bmatrix}\), what is Col(<b>A</b>)?
+--- a
+All of ℝ<sup>3</sup>
+--- b
+A plane through the origin in ℝ<sup>3</sup>
+--- c
+A line through the origin in ℝ<sup>3</sup>
+--- d
+All of ℝ<sup>2</sup>
+=== 5.1 #16 pg=4 key=a
+For <b>A</b> = \(\begin{bmatrix}1 & 0\\ 1 & 1\\ 1 & 2\end{bmatrix}\) and <b>b</b> = (1, 2, 2), let <b>P</b> = <b>A</b>(<b>A</b><sup>T</sup><b>A</b>)<sup>−1</sup><b>A</b><sup>T</sup>. Which statement is true?
+--- a
+<b>P</b> is 3 × 3 and <b>Pb</b> = (7/6, 5/3, 13/6)
+--- b
+<b>P</b> is 3 × 3 and <b>Pb</b> = (−1/6, 1/3, −1/6)
+--- c
+<b>P</b> is 2 × 2 and <b>Pb</b> = (7/6, 1/2)
+--- d
+<b>P</b> is 3 × 3 and <b>Pb</b> = (1, 2, 2)
+=== 5.1 #17 pg=4 key=a
+The least-squares line for (0, 1), (1, 2), (2, 2) is <i>ŷ</i> = 7/6 + (1/2)<i>t</i>. Which data point lies above the line?
+--- a
+(1, 2)
+--- b
+(0, 1)
+--- c
+All three points lie exactly on the line
+--- d
+(2, 2)
+=== 5.1 #18 pg=4 key=a
+Linear regression fits a line <i>y</i> = <i>C</i> + <i>Dt</i> to data points (<i>t</i><sub><i>i</i></sub>, <i>y</i><sub><i>i</i></sub>). When no line passes through all the points, the least-squares line is the one that
+--- a
+makes the sum of squared vertical errors \(\sum_i (y_i - \hat{y}_i)^2\) as small as possible
+--- b
+passes through the first and the last data point and ignores the others
+--- c
+makes the sum of the perpendicular distances from the points to the line as small as possible
+--- d
+makes the largest single vertical error |<i>y</i><sub><i>i</i></sub> − <i>ŷ</i><sub><i>i</i></sub>| as small as possible
+=== 5.1 #19 pg=4 key=b
+A is an <i>m</i> × <i>n</i> matrix with <i>m</i> &gt; <i>n</i> so the system <b>Ax</b> = <b>b</b> has more equations than unknowns. What is such a system called?
+--- a
+Underdetermined
+--- b
+Overdetermined
+--- c
+Singular
+--- d
+Consistent
+=== 5.1 #20 pg=4 key=a
+Requiring each of the points (0, 1), (1, 2), (2, 2) to satisfy <i>y</i> = <i>C</i> + <i>Dt</i> gives which equations?
+--- a
+<i>C</i> = 1, <i>C</i> + <i>D</i> = 2, <i>C</i> + 2<i>D</i> = 2
+--- b
+<i>C</i> + <i>D</i> = 0, <i>C</i> + 2<i>D</i> = 1, <i>C</i> + 2<i>D</i> = 2
+--- c
+<i>D</i> = 1, <i>C</i> + <i>D</i> = 2, 2<i>C</i> + <i>D</i> = 2
+--- d
+<i>C</i> + <i>D</i> = 1, <i>C</i> + 2<i>D</i> = 2, <i>C</i> + 3<i>D</i> = 2
+=== 5.1 #21 pg=5 key=b
+For <b>A</b> = \(\begin{bmatrix}1 & 0\\ 1 & 1\\ 1 & 2\end{bmatrix}\), what is <b>A</b><sup>T</sup><b>A</b>?
+--- a
+\(\begin{bmatrix}3 & 0\\ 0 & 5\end{bmatrix}\)
+--- b
+\(\begin{bmatrix}3 & 3\\ 3 & 5\end{bmatrix}\)
+--- c
+\(\begin{bmatrix}1 & 1 & 1\\ 1 & 2 & 3\\ 1 & 3 & 5\end{bmatrix}\)
+--- d
+\(\begin{bmatrix}3 & 3\\ 3 & 3\end{bmatrix}\)
+=== 5.1 #22 pg=5 key=d
+For a line fitted to <i>n</i> data points, <b>A</b><sup>T</sup><b>A</b> = \(\begin{bmatrix}n & \sum t_i\\ \sum t_i & \sum t_i^2\end{bmatrix}\). Where does the top-left entry <i>n</i> come from?
+--- a
+The number of unknowns <i>C</i> and <i>D</i> in the model
+--- b
+The sum of the <i>y</i>-values of the data points
+--- c
+The column of <i>t</i>-values dotted with itself
+--- d
+The column of ones dotted with itself, 1 + 1 + ⋯ + 1
+=== 5.1 #23 pg=5 key=d
+The least-squares line for (0, 1), (1, 2), (2, 2) is <i>ŷ</i> = 7/6 + (1/2)<i>t</i>. A fourth point (3, <i>y</i><sub>4</sub>) is added. For which <i>y</i><sub>4</sub> does the least-squares line stay exactly the same?
+--- a
+<i>y</i><sub>4</sub> = 5/3
+--- b
+<i>y</i><sub>4</sub> = 2
+--- c
+<i>y</i><sub>4</sub> = 3
+--- d
+<i>y</i><sub>4</sub> = 8/3
+=== 5.1 #24 pg=5 key=b
+Least squares chooses to minimize ‖<b>Ax</b> − <b>b</b>‖<sup>2</sup> rather than ‖<b>Ax</b> − <b>b</b>‖. Why is the square used?
+--- a
+Squaring makes the system <b>Ax</b> = <b>b</b> consistent
+--- b
+Both have the same minimizer; the square just avoids a square root
+--- c
+The squared version gives a different and more accurate line
+--- d
+‖<b>Ax</b> − <b>b</b>| can be negative, but its square cannot
+=== 5.1 #25 pg=5 key=b
+Suppose the column of ones is left out of <b>A</b>, so the model is <i>y</i> = <i>Dt</i>. What goes wrong?
+--- a
+Nothing changes, because the ones column only adds a constant to <b>A</b><sup>T</sup><b>A</b>
+--- b
+The line must pass through (0, 0), so it cannot fit data that do not start there
+--- c
+The normal equations have no solution, because <b>A</b> has only one column
+--- d
+The line must be horizontal, so it ignores how <i>y</i> changes with <i>t</i>
+=== 5.1 #26 pg=5 key=b
+For the data (0, 1), (1, 2), (2, 2) with least-squares line <i>ŷ</i> = 7/6 + (1/2)<i>t</i>, what is ‖<b>Ax̂</b> − <b>b</b>‖<sup>2</sup>?
+--- a
+1/6
+--- b
+1/\(\sqrt{6}\)
+--- c
+0
+--- d
+2/3
+=== 5.1 #27 pg=6 key=a
+For the data (0, 1), (1, 2), (2, 2), the no-intercept least-squares line is <i>ŷ</i> = (6/5)<i>t</i>. What are the sum of its errors \(\sum e_i\) and its squared error \(\sum e_i^2\)?
+--- a
+\(\sum e_i\) = 7/5 and \(\sum e_i^2\) = 9/5
+--- b
+\(\sum e_i\) = 7/5 and \(\sum e_i^2\) = 1/6
+--- c
+\(\sum e_i\) = 0 and \(\sum e_i^2\) = 9/5
+--- d
+\(\sum e_i\) = 0 and \(\sum e_i^2\) = 1/6
+=== 5.1 #28 pg=6 key=b
+The least-squares solution satisfies <b>A</b><sup>T</sup>(<b>b</b> − <b>Ax̂</b>) = 0. What does this say about the error <b>e</b> = <b>b</b> − <b>Ax̂</b>?
+--- a
+<b>e</b> lies in Col(<b>A</b>)
+--- b
+<b>e</b> is perpendicular to every column of <b>A</b>
+--- c
+<b>e</b> is parallel to <b>b</b>
+--- d
+<b>e</b> is the zero vector
+=== 5.1 #29 pg=6 key=a
+A line is fitted by least squares with a column of ones in <b>A</b>. What is always true about the errors <i>e</i><sub><i>i</i></sub> = <i>y</i><sub><i>i</i></sub> − <i>ŷ</i><sub><i>i</i></sub>?
+--- a
+<i>e</i><sub>1</sub> + <i>e</i><sub>2</sub> + ⋯ + <i>e</i><sub><i>n</i></sub> = 0 from the row of ones in <b>A</b><sup>T</sup>
+--- b
+<i>e</i><sub>1</sub> = <i>e</i><sub>2</sub> = ⋯ = <i>e</i><sub><i>n</i></sub> because every row of <b>A</b> starts with 1
+--- c
+\(e_1^2 + e_2^2 + \cdots + e_n^2 = 0\), because <b>e</b> is perpendicular to Col(<b>A</b>)
+--- d
+<i>e</i><sub>1</sub> + <i>e</i><sub>2</sub> + ⋯ + <i>e</i><sub><i>n</i></sub> = 0, but only when the data lie on a line
+=== 5.1 #30 pg=6 key=b
+For the data (0, 1), (1, 2), (2, 2), the first normal equation is 3<i>Ĉ</i> + 3<i>D̂</i> = 5, that is, <i>Ĉ</i> + <i>D̂</i> · 1 = 5/3. What does this say about the least-squares line?
+--- a
+Its intercept is 5/3, the average of the <i>y</i>-values
+--- b
+It passes through (1, 5/3), the average <i>t</i> and average <i>y</i>
+--- c
+It passes through the middle data point (1, 2)
+--- d
+Its slope is 5/3, the average of the <i>y</i>-values
+=== 5.2 #1 pg=7 key=b
+In <i>ŷ</i> = −207.462 + 0.107<i>t</i>, what does the slope 0.107 mean?
+--- a
+Emissions grow by 10.7% each year
+--- b
+Predicted emissions rise by 0.107 for each additional year
+--- c
+Predicted emissions rise by 0.107 for each 5-year step
+--- d
+Emissions in 1950 were 0.107
+=== 5.2 #2 pg=7 key=b
+Why is <b>A</b><sup>T</sup><b>A</b> invertible for the emissions line fit?
+--- a
+<b>A</b> has more rows than columns, which always makes <b>A</b><sup>T</sup><b>A</b> invertible
+--- b
+The years are not all equal, so the two columns of <b>A</b> are independent
+--- c
+The emissions increase over time, which makes <b>A</b><sup>T</sup><b>A</b> invertible
+--- d
+<b>A</b><sup>T</sup><b>A</b> is 2 × 2, and every 2 × 2 matrix is invertible
+=== 5.2 #3 pg=7 key=d
+A degree-4 polynomial is fitted to yearly data from 1950 to 2000 inclusive (51 points). What are the sizes of <b>A</b> and <b>A</b><sup>T</sup><b>A</b>?
+--- a
+<b>A</b> is 51 × 5 and <b>A</b><sup>T</sup><b>A</b> is 51 × 51
+--- b
+<b>A</b> is 5 × 51 and <b>A</b><sup>T</sup><b>A</b> is 5 × 5
+--- c
+<b>A</b> is 51 × 4 and <b>A</b><sup>T</sup><b>A</b> is 4 × 4
+--- d
+<b>A</b> is 51 × 5 and <b>A</b><sup>T</sup><b>A</b> is 5 × 5
+=== 5.2 #4 pg=7 key=d
+Using <i>ŷ</i> = −207.462 + 0.107<i>t</i>, what is the predicted emission for <i>t</i> = 2000 (to three decimal places)?
+--- a
+214.000
+--- b
+421.462
+--- c
+5.350
+--- d
+6.538
+=== 5.2 #5 pg=7 key=a
+A fitted line has errors <b>e</b> = (0.2, −0.1, −0.3, 0.2) at four data points. What is ‖<b>e</b>‖<sup>2</sup> (to two decimal places)?
+--- a
+0.18
+--- b
+0.00
+--- c
+0.42
+--- d
+0.80
+=== 5.2 #6 pg=7 key=d
+Some errors <i>e</i><sub><i>i</i></sub> are positive and some are negative. Why does the sign not matter in least squares?
+--- a
+The normal equations make every error positive
+--- b
+Positive and negative errors cancel, and only their sum is minimized
+--- c
+Only the positive errors enter ‖<b>e</b>‖<sup>2</sup>
+--- d
+Each <i>e</i><sub><i>i</i></sub> is squared in ‖<b>e</b>‖<sup>2</sup> = \(e_1^2 + \cdots + e_n^2\)
+=== 5.2 #7 pg=7 key=d
+A quadratic <i>y</i> = <i>C</i> + <i>Dt</i> + <i>Et</i><sup>2</sup> is fitted by least squares to the three points (0, 1), (1, 2), (2, 2). What is its squared error ‖<b>Ax̂</b> − <b>b</b>‖<sup>2</sup>?
+--- a
+It is undefined, because <b>A</b><sup>T</sup><b>A</b> is singular for a quadratic fit
+--- b
+1/6, the same as for the best line through these three points
+--- c
+More than 1/6, because a parabola has more unknowns to fit
+--- d
+0: here <b>A</b> is 3 × 3 and invertible, so the fit is exact
+=== 5.2 #8 pg=7 key=a
+Plotted against the year, the 11 emission values rise in a nearly straight pattern. Which statement describes the situation?
+--- a
+No single line passes through all 11 points, so we look for the best-fitting line
+--- b
+The points lie exactly on one line, so any two points give its equation
+--- c
+Many different lines pass through all 11 points, so we choose the simplest one
+--- d
+The points show no trend, so every line fits them equally well
+=== 5.2 #9 pg=8 key=a
+For one year, the error <i>e</i><sub><i>i</i></sub> = <i>y</i><sub><i>i</i></sub> − <i>ŷ</i><sub><i>i</i></sub> is positive. What does that tell you?
+--- a
+The actual value lies above the fitted line
+--- b
+The point lies exactly on the fitted line
+--- c
+The point is the farthest from the line of all points
+--- d
+The actual value lies below the fitted line
+=== 5.2 #10 pg=8 key=b
+For the 11 years 1950, 1955, . . . , 2000, what are the top-left entry and the off-diagonal entry of <b>A</b><sup>T</sup><b>A</b>?
+--- a
+1 and 21725
+--- b
+11 and 21725
+--- c
+11 and 1975
+--- d
+2 and 21725
+=== 5.2 #11 pg=8 key=b
+Using <i>ŷ</i> = −207.462 + 0.107<i>t</i>, by how much does the prediction for 1990 exceed the prediction for 1960?
+--- a
+32.1
+--- b
+3.21
+--- c
+0.107
+--- d
+0.321
+=== 5.2 #12 pg=8 key=a
+For a cubic model <i>y</i> = <i>θ</i><sub>0</sub> + <i>θ</i><sub>1</sub><i>t</i> + <i>θ</i><sub>2</sub><i>t</i><sup>2</sup> + <i>θ</i><sub>3</sub><i>t</i><sup>3</sup>, which row of <b>A</b> belongs to a data point with <i>t</i> = 2?
+--- a
+\(\begin{bmatrix}1 & 2 & 4 & 8\end{bmatrix}\)
+--- b
+\(\begin{bmatrix}2 & 4 & 8 & 16\end{bmatrix}\)
+--- c
+\(\begin{bmatrix}1 & 2 & 4\end{bmatrix}\)
+--- d
+\(\begin{bmatrix}1 & 2 & 4 & 6\end{bmatrix}\)
+=== 5.2 #13 pg=8 key=d
+For the emissions data, <b>Ax</b> = <b>b</b> has no solution. Why do we solve <b>A</b><sup>T</sup><b>Ax̂</b> = <b>A</b><sup>T</sup><b>b</b> instead?
+--- a
+It is a 2 × 2 system whose solution satisfies all 11 original equations exactly
+--- b
+It keeps only two of the 11 data points, so the line can pass through both of them
+--- c
+It is an 11 × 11 system, which always has exactly one solution
+--- d
+It is a 2 × 2 system whose solution makes ‖<b>Ax</b> − <b>b</b>‖<sup>2</sup> as small as possible
+=== 5.2 #14 pg=8 key=b
+In the emissions fit, what is the first entry of <b>A</b><sup>T</sup><b>b</b>?
+--- a
+The sum of year × emission over the 11 points
+--- b
+The sum of the 11 emission values
+--- c
+The number of data points, 11
+--- d
+The sum of the 11 years
+=== 5.2 #15 pg=8 key=d
+The 11 emissions data points have 11 different years. What is the lowest polynomial degree that is guaranteed to make the training error exactly zero, whatever the 11 emission values are?
+--- a
+11
+--- b
+2
+--- c
+5
+--- d
+10
+=== 5.2 #16 pg=8 key=b
+To choose the polynomial degree, some years are held out as a test set. Why?
+--- a
+It gives the same number as the training error, as a check
+--- b
+It measures the error on points not used in the fit, as for new data
+--- c
+It adds rows to <b>A</b>, which lowers the training error
+--- d
+It makes <b>A</b><sup>T</sup><b>A</b> invertible for high degrees
+=== 5.2 #17 pg=9 key=c
+The same data are fitted with polynomials of degree 1, 2, 3, . . . . What happens to the training error ‖<b>Ax̂</b> − <b>b</b>‖<sup>2</sup> as the degree increases?
+--- a
+It first decreases and then increases, just like the test error
+--- b
+It stays the same, because the data do not change
+--- c
+It never increases, because each larger column space contains the smaller one
+--- d
+It always increases, because more unknowns add more error
+=== 5.2 #18 pg=9 key=b
+For the exact least-squares line of the emissions data (with a column of ones in <b>A</b>), what is true of the 11 errors <i>e</i><sub><i>i</i></sub> = <i>y</i><sub><i>i</i></sub> − <i>ŷ</i><sub><i>i</i></sub>?
+--- a
+Each of the 11 errors is zero
+--- b
+The 11 errors add up to zero
+--- c
+The 11 errors add up to ‖<b>e</b>‖<sup>2</sup>
+--- d
+The 11 errors are all positive
+=== 5.2 #19 pg=9 key=c
+Let <i>Ŝ</i> be the sum of squared errors of the least-squares line for the 11 points, and <i>S</i> the sum for any other line <i>y</i> = <i>c</i> + <i>dt</i>. Which is always true?
+--- a
+<i>S</i> = <i>Ŝ</i> for every line with slope <i>d</i> = 0.107
+--- b
+<i>S</i> &lt; <i>Ŝ</i> for any line through two of the data points
+--- c
+<i>S</i> ≥ <i>Ŝ</i> for every choice of <i>c</i> and <i>d</i>
+--- d
+<i>S</i> &lt; <i>Ŝ</i> for the line through the first and last points
+=== 5.2 #20 pg=9 key=b
+For <i>n</i> errors <i>e</i><sub>1</sub>, . . . , <i>e</i><sub><i>n</i></sub>, which formula is the RMS (root-mean-square) error?
+--- a
+\(\tfrac{1}{n}\sum_{i=1}^{n} e_i^2\)
+--- b
+\(\sqrt{\tfrac{1}{n}\sum_{i=1}^{n} e_i^2}\)
+--- c
+\(\tfrac{1}{n}\sum_{i=1}^{n} \lvert e_i\rvert\)
+--- d
+\(\sqrt{\sum_{i=1}^{n} e_i^2}\)
+=== 5.2 #21 pg=9 key=d
+Can a quadratic <i>y</i> = <i>C</i> + <i>Dt</i> + <i>Et</i><sup>2</sup> be fitted with the same normal equations <b>A</b><sup>T</sup><b>Ax̂</b> = <b>A</b><sup>T</sup><b>b</b>?
+--- a
+No: <i>t</i><sup>2</sup> is not linear in <i>t</i>, so the normal equations do not apply
+--- b
+Only after taking the square root of every <i>y</i>-value
+--- c
+Only if the data lie exactly on a parabola
+--- d
+Yes: <i>y</i> is a linear combination of the unknowns <i>C</i>, <i>D</i>, <i>E</i>
+=== 5.2 #22 pg=9 key=c
+In the regression setting, what does the vector <b>p</b> = <b>Ax̂</b> contain?
+--- a
+The coefficients <i>Ĉ</i> and <i>D̂</i>
+--- b
+The errors <i>e</i><sub>1</sub>, . . . , <i>e</i><sub><i>n</i></sub>
+--- c
+The predicted values <i>ŷ</i><sub>1</sub>, . . . , <i>ŷ</i><sub><i>n</i></sub>
+--- d
+The actual values <i>y</i><sub>1</sub>, . . . , <i>y</i><sub><i>n</i></sub>
+=== 5.2 #23 pg=9 key=c
+Polynomials of several degrees are fitted to training years and checked on held-out test years, with these (hypothetical) RMS errors: Degree 1, 2, 3, 6, 10; Training RMS 0.31, 0.22, 0.20, 0.12, 0.00; Test RMS 0.36, 0.27, 0.29, 0.85, 4.10. Which degree should be chosen?
+--- a
+1
+--- b
+10
+--- c
+2
+--- d
+6
+=== 5.2 #24 pg=9 key=c
+In the regression setting, how is the error vector <b>e</b> = <b>b</b> − <b>p</b> computed point by point?
+--- a
+<i>e</i><sub><i>i</i></sub> = <i>ŷ</i><sub><i>i</i></sub> − \(\overline{y}\), predicted value minus the average
+--- b
+<i>e</i><sub><i>i</i></sub> = <i>t</i><sub><i>i</i></sub> − <i>ŷ</i><sub><i>i</i></sub>, year minus predicted value
+--- c
+<i>e</i><sub><i>i</i></sub> = <i>y</i><sub><i>i</i></sub> − <i>ŷ</i><sub><i>i</i></sub>, actual value minus predicted value
+--- d
+<i>e</i><sub><i>i</i></sub> = <i>y</i><sub><i>i</i></sub>/<i>ŷ</i><sub><i>i</i></sub>, actual value divided by predicted value
+=== 5.2 #25 pg=10 key=a
+A polynomial of degree <i>p</i>, <i>y</i> = <i>θ</i><sub>0</sub> + <i>θ</i><sub>1</sub><i>t</i> + ⋯ + <i>θ</i><sub><i>p</i></sub><i>t</i><sup><i>p</i></sup>, is fitted by least squares. How many unknowns are there?
+--- a
+<i>p</i> + 1
+--- b
+<i>p</i>
+--- c
+<i>p</i> + 2
+--- d
+2<i>p</i>
+=== 5.2 #26 pg=10 key=d
+Suppose we use yearly data for every year from 1950 to 2000 inclusive. For a line fit, what are the sizes of <b>A</b> and <b>A</b><sup>T</sup><b>A</b>?
+--- a
+<b>A</b> is 2 × 51 and <b>A</b><sup>T</sup><b>A</b> is 51 × 51
+--- b
+<b>A</b> is 50 × 2 and <b>A</b><sup>T</sup><b>A</b> is 2 × 2
+--- c
+<b>A</b> is 51 × 2 and <b>A</b><sup>T</sup><b>A</b> is 51 × 51
+--- d
+<b>A</b> is 51 × 2 and <b>A</b><sup>T</sup><b>A</b> is 2 × 2
+=== 5.2 #27 pg=10 key=a
+What does the intercept −207.462 in <i>ŷ</i> = −207.462 + 0.107<i>t</i> represent?
+--- a
+The line’s value at <i>t</i> = 0 (year 0), which has no physical meaning
+--- b
+The amount by which predicted emissions change each year
+--- c
+The average emission over the years 1950 to 2000
+--- d
+The predicted emission in 1950, the first year of the data
+=== 5.2 #28 pg=10 key=d
+According to <i>ŷ</i> = −207.462 + 0.107<i>t</i>, by how much does the predicted emission rise over one decade?
+--- a
+0.107
+--- b
+10.7
+--- c
+0.535
+--- d
+1.07
+=== 5.2 #29 pg=10 key=b
+The emissions line predicts zero emissions around 1939, although real emissions then were well above zero. What does this show?
+--- a
+The normal equations were solved incorrectly
+--- b
+Using the line far outside 1950 − 2000 can give unrealistic values
+--- c
+Global emissions really were zero before about 1939
+--- d
+The column of ones should have been left out of <b>A</b>
+=== 5.2 #30 pg=10 key=a
+For the 11-point line fit, what are the sizes of <b>A</b><sup>T</sup>, <b>A</b><sup>T</sup><b>A</b>, and <b>A</b><sup>T</sup><b>b</b>?
+--- a
+2 × 11, 2 × 2, 2 × 1
+--- b
+2 × 11, 11 × 11, 11 × 1
+--- c
+11 × 2, 2 × 2, 2 × 1
+--- d
+2 × 11, 2 × 2, 2 × 11
+=== 5.2 #31 pg=10 key=d
+Using <i>ŷ</i> = −207.462 + 0.107<i>t</i>, what is the predicted emission for <i>t</i> = 2050 (to three decimal places)?
+--- a
+426.812
+--- b
+219.350
+--- c
+10.700
+--- d
+11.888
+=== 5.2 #32 pg=10 key=b
+For the line fit to the 11 data points, what are the sizes of <b>A</b> and <b>b</b> in <b>Ax</b> = <b>b</b>?
+--- a
+<b>A</b> is 11 × 11 and <b>b</b> is 11 × 1
+--- b
+<b>A</b> is 11 × 2 and <b>b</b> is 11 × 1
+--- c
+<b>A</b> is 2 × 11 and <b>b</b> is 11 × 1
+--- d
+<b>A</b> is 11 × 2 and <b>b</b> is 2 × 1
+=== 5.2 #33 pg=11 key=c
+The 1950 emission in the data is 1.63. Using <i>ŷ</i> = −207.462 + 0.107<i>t</i>, what is the error <i>e</i> = <i>y</i> − <i>ŷ</i> for 1950 (to three decimal places)?
+--- a
+1.188
+--- b
+−0.442
+--- c
+0.442
+--- d
+2.818
+=== 5.2 #34 pg=11 key=a
+Suppose time is measured as <i>s</i> = <i>t</i> − 1950 (years since 1950). Written in terms of <i>s</i>, what does the same fitted line <i>ŷ</i> = −207.462 + 0.107<i>t</i> become?
+--- a
+<i>ŷ</i> = 1.188 + 0.107<i>s</i>
+--- b
+<i>ŷ</i> = −1.188 + 0.107<i>s</i>
+--- c
+<i>ŷ</i> = −207.462 + 0.107<i>s</i>
+--- d
+<i>ŷ</i> = 208.650 + 0.107<i>s</i>
+=== 5.2 #35 pg=11 key=d
+A quadratic <i>y</i> = <i>C</i> + <i>Dt</i> + <i>Et</i><sup>2</sup> is fitted to the 11 emissions data points. What are the sizes of <b>A</b> and <b>A</b><sup>T</sup><b>A</b>?
+--- a
+<b>A</b> is 3 × 11 and <b>A</b><sup>T</sup><b>A</b> is 3 × 3
+--- b
+<b>A</b> is 11 × 3 and <b>A</b><sup>T</sup><b>A</b> is 11 × 11
+--- c
+<b>A</b> is 11 × 2 and <b>A</b><sup>T</sup><b>A</b> is 2 × 2
+--- d
+<b>A</b> is 11 × 3 and <b>A</b><sup>T</sup><b>A</b> is 3 × 3

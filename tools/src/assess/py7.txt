@@ -1,0 +1,419 @@
+=== - #1 pg=1 key=a
+Each print line marked P1, P2 and P3 is run on its own, after the first six lines. Which of them raise an error?
+<pre>class Student:
+    def __init__(self, name):
+        self.name = name
+        self.__secret = 42
+a = Student("Aisha")
+print(a.name)              # P1
+print(a.__secret)          # P2
+print(a._Student__secret)  # P3</pre>
+--- a
+Only P2, with an AttributeError
+--- b
+Only P3, with an AttributeError
+--- c
+No line fails, since Python has no truly private attributes
+--- d
+P2 and P3, both with an AttributeError
+=== - #2 pg=1 key=c
+Each person is stored as a dictionary with a "role" key, and a long if/elif chain prints contact details differently for each role. What does the lecture suggest instead?
+--- a
+Move the whole chain into __init__ so that it runs once for each object
+--- b
+Replace the chain with a while loop that checks the role on every pass
+--- c
+Give each role its own class with a contact() method and loop
+--- d
+Store the roles in a set so that the chain can look each role up faster
+=== - #3 pg=1 key=c
+What does this code print?
+<pre>class Duration:
+    def __init__(self, minutes):
+        self.minutes = minutes
+    def __add__(self, other):
+        return Duration(self.minutes + other.minutes)
+    def __str__(self):
+        h = self.minutes // 60
+        m = self.minutes % 60
+        return f"{h}h {m}m"
+print(Duration(90) + Duration(45))</pre>
+--- a
+A TypeError, because + does not work on objects
+--- b
+135
+--- c
+2h 15m
+--- d
+1h 75m
+=== - #4 pg=2 key=b
+What happens when this code runs?
+<pre>class Student:
+    def __init__(self, name):
+        self.name = name
+    def __str__(self):
+        print(self.name)
+a = Student("Aisha")
+print(a)</pre>
+--- a
+It prints Aisha and then None on the next line
+--- b
+It prints Aisha, then raises a TypeError (__str__ returned None)
+--- c
+It prints the default text with the class name and a memory address
+--- d
+It prints Aisha once and nothing else
+=== - #5 pg=2 key=a
+What is a docstring, and how can someone read the docstring of a class Student?
+--- a
+A triple-quoted string first in the class body, shown by help(Student)
+--- b
+A string returned by __init__, shown each time a new object of the class is created
+--- c
+A string stored in self.doc, shown by printing a.doc for an object a
+--- d
+A # comment written just above the class, shown by print(Student)
+=== - #6 pg=2 key=a
+Which statement about __str__ and __repr__ is correct?
+--- a
+print(a) uses __str__, or __repr__ if there is no __str__
+--- b
+__str__ is meant for debugging output, and __repr__ for end users
+--- c
+print(a) always uses __repr__; __str__ is used only by help(a)
+--- d
+A class must define both of them, or print(a) raises a TypeError
+=== - #7 pg=2 key=d
+By the lecture’s test for whether a class is needed at all, which of these is the weakest case for writing a class?
+--- a
+A Course that holds students and supports both len() and indexing
+--- b
+A Student with a name, a list of scores and an average() method
+--- c
+A Rectangle with a width, a height and a read-only area property
+--- d
+A Calculator class with one add(a, b) method and no data of its own
+=== - #8 pg=2 key=b
+You write a dunder method and Python decides when to call it. Which pairing of ordinary code and the dunder method Python calls for it is correct?
+--- a
+a == b calls __lt__
+--- b
+print(a) calls __str__
+--- c
+a + b calls __len__
+--- d
+len(c) calls __getitem__
+=== - #9 pg=3 key=a
+A class is meant to provide area() but its author forgets to write it. Which statement compares duck typing with an abstract base class (ABC) correctly?
+--- a
+Duck typing gives an AttributeError when area() is called; an ABC gives a TypeError when the object is created
+--- b
+Both give a TypeError as soon as anyone tries to create an object of the incomplete class
+--- c
+Duck typing gives a TypeError when the object is created; an ABC gives an AttributeError when area() is called
+--- d
+Both give an AttributeError, but only at the moment area() is finally called on the object
+=== - #10 pg=3 key=d
+In the lecture, aisha.average() replaces average(students["Aisha"]["scores"]). Which object- oriented idea does this show?
+--- a
+Abstraction: average() is an abstract method that each student overrides
+--- b
+Polymorphism: average() gives the same result for objects of every class
+--- c
+Inheritance: Student takes average() from Python’s built-in list class
+--- d
+Encapsulation: the data and the code that works on it live in the object
+=== - #11 pg=3 key=c
+Student has a method def greet(self): that prints a greeting, and a = Student("Aisha"). Which call does exactly the same thing as a.greet()?
+--- a
+Student.greet()
+--- b
+greet(a)
+--- c
+Student.greet(a)
+--- d
+a.greet(Student)
+=== - #12 pg=3 key=d
+What does this code print?
+<pre>class Student:
+    def __init__(self, name, scores):
+        self.name = name
+        self.scores = scores
+    def average(self):
+        return sum(self.scores) / len(self.scores)
+a = Student("Aisha", [88, 92, 79])
+print(round(a.average(), 1))</pre>
+--- a
+A TypeError, because the scores were not passed to average()
+--- b
+86.33
+--- c
+259
+--- d
+86.3
+=== - #13 pg=4 key=c
+What happens when this code runs?
+<pre>class Student:
+    def __init__(self, name, scores):
+        self.name = name
+        self.scores = scores
+    def average(self):
+        return sum(self.scores) / len(self.scores)
+    def grade(self):
+        if average() &gt;= 85:
+            return "A"
+        return "B"
+print(Student("Aisha", [88, 92, 79]).grade())</pre>
+--- a
+It prints A
+--- b
+A TypeError: average() is missing the argument self
+--- c
+A NameError: the name average is not defined
+--- d
+It prints B
+=== - #14 pg=4 key=b
+What happens when this code runs?
+<pre>class Person:
+    def __init__(self, name):
+        self.name = name
+class Student(Person):
+    def __init__(self, name, scores):
+        self.scores = scores
+a = Student("Aisha", [88])
+print(a.scores)    # first print
+print(a.name)      # second print</pre>
+--- a
+It prints [88] and then None
+--- b
+It prints [88], then the second print raises an AttributeError
+--- c
+Student("Aisha", [88]) raises a TypeError before anything prints
+--- d
+It prints [88] and then Aisha
+=== - #15 pg=4 key=c
+Students were first kept in nested dictionaries: students["Aisha"]["scores"]. Which problem does a Student class solve?
+--- a
+Objects keep the data outside the computer's memory, so the program needs a lot less RAM to run
+--- b
+Objects sort each student's scores automatically whenever a new score is added to the list
+--- c
+All Student objects have the same attributes, so one cannot use grade while others use scores
+--- d
+Objects turn every mistyped name into a warning, so the program keeps running instead of stopping
+=== - #16 pg=5 key=a
+What happens when this code runs?
+<pre>from math import sqrt
+print(sqrt(16))
+print(math.sqrt(25))</pre>
+--- a
+It prints 4.0, then raises a NameError for math
+--- b
+It prints 4.0 and then 5.0
+--- c
+It prints 4 and then 5
+--- d
+An ImportError on the first line, before anything is printed
+=== - #17 pg=5 key=a
+What does this code print?
+<pre>class Student:
+    def __init__(self, name, scores):
+        self.name = name
+        self.scores = scores
+    def __str__(self):
+        return f"{self.name} ({len(self.scores)} scores)"
+a = Student("Aisha", [88, 92, 79])
+print(a)</pre>
+--- a
+Aisha (3 scores)
+--- b
+Nothing, because __str__ returns the text instead of printing it
+--- c
+Aisha ([88, 92, 79] scores)
+--- d
+Text with the class name and a memory address, because __str__ is not called
+=== - #18 pg=5 key=d
+What does this code print?
+<pre>class Student:
+    def __init__(self, name, scores):
+        self.name = name
+        self.scores = scores
+    def add_score(self, value):
+        self.scores.append(value)
+a = Student("Aisha", [88, 92])
+result = a.add_score(79)
+print(result, a.scores)</pre>
+--- a
+79 [88, 92, 79]
+--- b
+None [88, 92]
+--- c
+[88, 92, 79] [88, 92, 79]
+--- d
+None [88, 92, 79]
+=== - #19 pg=5 key=c
+What does this code print?
+<pre>class Student:
+    def __init__(self, name, score):
+        self.name = name
+        self.score = score
+    def __eq__(self, other):
+        return self.name == other.name
+a = Student("Aisha", 88)
+b = Student("Aisha", 95)
+c = Student("Omar", 88)
+print(a == b, a == c)</pre>
+--- a
+False False
+--- b
+False True
+--- c
+True False
+--- d
+True True
+=== - #20 pg=6 key=b
+What happens when this code runs?
+<pre>def set_score(score):
+    if score &lt; 0 or score &gt; 100:
+        raise ValueError("score must be between 0 and 100")
+    return score
+print(set_score(88))
+print(set_score(-40))
+print("done")</pre>
+--- a
+A ValueError is raised at once, before anything is printed
+--- b
+It prints 88, then a ValueError stops it; done never prints
+--- c
+It prints 88, -40 and done, each on its own line
+--- d
+It prints 88, then the message as normal text, then done
+=== - #21 pg=6 key=a
+The class below defines neither __str__ nor __repr__. What does print(a) show?
+<pre>class Student:
+    def __init__(self, name):
+        self.name = name
+a = Student("Aisha")
+print(a)</pre>
+--- a
+The class name __main__.Student object plus a memory address
+--- b
+A TypeError, because print() only accepts strings and numbers
+--- c
+Aisha, because name is the first attribute of the object
+--- d
+Student(name='Aisha'), built from the object's attributes
+=== - #22 pg=7 key=d
+What does this code print?
+<pre>class Student:
+    def __init__(self, name, year=1):
+        self.name = name
+        self.year = year
+students = [Student("Aisha"), Student("Omar", 2),
+            Student("Laila", year=3)]
+print([s.year for s in students])</pre>
+--- a
+A TypeError for Student("Aisha"), because year is missing
+--- b
+[1, 1, 1]
+--- c
+[None, 2, 3]
+--- d
+[1, 2, 3]
+=== - #23 pg=7 key=a
+What does this code print?
+<pre>class Person:
+    def __init__(self, name):
+        self.name = name
+    def contact(self):
+        print(self.name)
+class Student(Person):
+    pass
+class Instructor(Person):
+    def contact(self):
+        print("Prof.", self.name)
+for p in [Student("Aisha"), Instructor("Omar")]:
+    p.contact()</pre>
+--- a
+Two lines: Aisha and Prof. Omar
+--- b
+Three lines: Aisha, Omar and Prof. Omar
+--- c
+Two lines: Aisha and Omar
+--- d
+Two lines: Prof. Aisha and Prof. Omar
+=== - #24 pg=7 key=b
+What happens when this code runs?
+<pre>class Rectangle:
+    def __init__(self, width, height):
+        self.width = width
+        self.height = height
+    @property
+    def area(self):
+        return self.width * self.height
+r = Rectangle(3, 4)
+r.area = 50
+print(r.area)</pre>
+--- a
+It prints 50
+--- b
+An AttributeError, because area has no setter
+--- c
+It prints 12; the assignment is quietly ignored
+--- d
+A TypeError, because area is a method
+=== - #25 pg=8 key=d
+A Student class needs a helper is_passing(score) that only checks whether a number is at least 50. It uses no data from any particular student and does not build objects. Which kind of method fits best?
+--- a
+A @property, so that it can be read without parentheses
+--- b
+A @classmethod, because it receives the class as cls
+--- c
+A dunder method, so that Python calls it automatically
+--- d
+A @staticmethod, because it needs neither self nor cls
+=== - #26 pg=8 key=b
+Someone writes class Course(list): so that a course can hold its students. Why does the lecture prefer composition, such as self.students = [], here?
+--- a
+Composition runs faster, because Python copies the list of students less often
+--- b
+A course has students but is not a list, yet it would get every list method
+--- c
+Inheriting from list is a syntax error, because list is built into Python
+--- d
+Inheriting from list makes all Course objects share one list of students
+=== - #27 pg=8 key=c
+What does this code print?
+<pre>class Student:
+    def __init__(self, name):
+        self.name = name
+    @classmethod
+    def from_text(cls, text):
+        return cls(text.strip().upper())
+s = Student.from_text("  aisha ")
+print(s.name + "!")</pre>
+--- a
+An error, because cls(...) cannot be called inside the class
+--- b
+An AttributeError: the class Student has no attribute name
+--- c
+AISHA!
+--- d
+A TypeError: from_text() is missing the argument cls
+=== - #28 pg=8 key=c
+What does this code print?
+<pre>class Student:
+    def __init__(self, name, score):
+        self.name = name
+        self.score = score
+a = Student("Aisha", 88)
+b = Student("Aisha", 88)
+print(a == b, a.name == b.name)</pre>
+--- a
+A TypeError, because objects cannot be compared with ==
+--- b
+True True
+--- c
+False True
+--- d
+False False

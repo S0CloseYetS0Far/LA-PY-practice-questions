@@ -1,0 +1,130 @@
+=== 5.1 #1
+The points lie on <i>y</i> = 1 + 2<i>t</i>, so <b>b</b> is in Col(<b>A</b>) and <b>A</b><b>x</b> = <b>b</b> has an exact solution. Least squares finds it: <b>p</b> = <b>b</b> and <b>e</b> = <b>0</b>. Checked with NumPy.
+=== 5.1 #2
+Least squares measures errors vertically, in the <i>y</i> direction. At <i>t</i> = 1 the line gives 7/6 + 1/2 = 5/3, so the error is 2 − 5/3 = 1/3.
+=== 5.1 #3
+Adding 3 to every <i>y</i> is the same as adding 3 to the intercept: every error stays the same. So the line moves up by 3: <i>Ĉ</i> = 7/6 + 3 = 25/6 and the slope stays 1/2. Checked with NumPy.
+=== 5.1 #4
+Subtracting the first equation from the second gives 2<i>D̂</i> = 1, so <i>D̂</i> = 1/2, and then 3<i>Ĉ</i> = 5 − 3/2 gives <i>Ĉ</i> = 7/6. Checked with NumPy.
+=== 5.1 #5
+<b>A</b><sup>T</sup><b>A</b> = \(\begin{bmatrix}4 & 6\\ 6 & 14\end{bmatrix}\) and <b>A</b><sup>T</sup><b>b</b> = (12, 23). Solving gives <i>Ĉ</i> = 3/2 and <i>D̂</i> = 1. Checked with NumPy.
+=== 5.1 #6
+<b>A</b><b>x̂</b> is the projection <b>p</b> of <b>b</b>, which differs from <b>b</b> whenever <b>e</b> = <b>b</b> − <b>p</b> ≠ <b>0</b>. Here <b>e</b> = (−1/6, 1/3, −1/6), so <b>x̂</b> does not solve <b>A</b><b>x</b> = <b>b</b>; it solves the normal equations.
+=== 5.1 #7
+The closest vector of Col(<b>A</b>) to <b>b</b> is the projection of <b>b</b> onto Col(<b>A</b>), the whole column space, not one column.
+=== 5.1 #8
+<b>A</b><sup>T</sup><b>b</b> dots <b>b</b> with each column of <b>A</b>: 1 + 2 + 2 = 5 and 0 + 2 + 4 = 6. Checked with NumPy.
+=== 5.1 #9
+Independent columns make <b>A</b><sup>T</sup><b>A</b> invertible, so the normal equations have exactly one solution. <b>A</b> is still tall, and <b>b</b> still need not be in Col(<b>A</b>).
+=== 5.1 #10
+The predictions are 0.3, 1.1, 1.9 and 2.7, so <b>e</b> = (−0.3, 0.9, −0.9, 0.3) and ‖<b>A</b><b>x̂</b> − <b>b</b>‖<sup>2</sup> = 0.09 + 0.81 + 0.81 + 0.09 = 1.8. <b>The answer key gives c (1.34), but that is ‖e‖ = \(\sqrt{1.8}\), not its square, so the key looks wrong: the squared error is 1.8 (option d).</b> Checked with NumPy.
+=== 5.1 #11
+<b>A</b><sup>T</sup><b>e</b> = (−1/6 + 1/3 − 1/6, 0 + 1/3 − 1/3) = (0, 0), so <b>e</b> is perpendicular to both columns of <b>A</b>, and so to all of Col(<b>A</b>).
+=== 5.1 #12
+<b>p</b> = <b>A</b><b>x̂</b> evaluates the line at <i>t</i> = 0, 1, 2: 7/6, 7/6 + 1/2 = 5/3 and 7/6 + 1 = 13/6. Checked with NumPy.
+=== 5.1 #13
+Each row of <b>A</b><b>x</b> = <b>b</b> is <i>C</i> · 1 + <i>D</i> · <i>t</i><sub><i>i</i></sub> = <i>y</i><sub><i>i</i></sub>, and the first column holds the coefficient of <i>C</i>, which is always 1.
+=== 5.1 #14
+<b>A</b><sup>T</sup><b>A</b> = \(\begin{bmatrix}3 & 3\\ 3 & 5\end{bmatrix}\) and <b>A</b><sup>T</sup><b>b</b> = (4, 7). Solving gives <i>D̂</i> = 3/2 and <i>Ĉ</i> = −1/6. Checked with NumPy.
+=== 5.1 #15
+The two columns of <b>A</b> are independent vectors in ℝ<sup>3</sup>, so they span a plane through the origin.
+=== 5.1 #16
+<b>P</b> = <b>A</b>(<b>A</b><sup>T</sup><b>A</b>)<sup>−1</sup><b>A</b><sup>T</sup> is (3 × 2)(2 × 2)(2 × 3) = 3 × 3, and <b>P</b><b>b</b> is the projection <b>p</b> = (7/6, 5/3, 13/6). Option b is <b>e</b>, and d is <b>b</b> itself. Checked with NumPy.
+=== 5.1 #17
+At <i>t</i> = 1 the line gives 5/3, and the data value 2 is larger, so (1, 2) is above it. The other two points are below: 1 &lt; 7/6 and 2 &lt; 13/6.
+=== 5.1 #18
+Least squares minimizes ‖<b>e</b>‖<sup>2</sup>, the sum of the squared vertical errors <i>y</i><sub><i>i</i></sub> − <i>ŷ</i><sub><i>i</i></sub>. Perpendicular distances and the largest error lead to different methods.
+=== 5.1 #19
+More equations than unknowns (a tall <b>A</b>) is called overdetermined. Such systems usually have no exact solution.
+=== 5.1 #20
+Put each (<i>t</i>, <i>y</i>) into <i>y</i> = <i>C</i> + <i>Dt</i>: <i>t</i> = 0 gives <i>C</i> = 1, <i>t</i> = 1 gives <i>C</i> + <i>D</i> = 2, and <i>t</i> = 2 gives <i>C</i> + 2<i>D</i> = 2.
+=== 5.1 #21
+<b>A</b><sup>T</sup><b>A</b> holds the dot products of the columns: 1 + 1 + 1 = 3, 0 + 1 + 2 = 3 and 0 + 1 + 4 = 5. Checked with NumPy.
+=== 5.1 #22
+The (1, 1) entry of <b>A</b><sup>T</sup><b>A</b> is the first column of <b>A</b> dotted with itself, and that column is all ones: 1 + 1 + ⋯ + 1 = <i>n</i>.
+=== 5.1 #23
+A new point that lies on the current line has error 0, and the old errors still satisfy the normal equations, so the line does not change. The line at <i>t</i> = 3 is 7/6 + 3/2 = 8/3. Checked with NumPy.
+=== 5.1 #24
+‖<b>A</b><b>x</b> − <b>b</b>‖ is never negative, and squaring keeps the order of nonnegative numbers, so both have the same minimizer <b>x̂</b>. The square removes the square root and gives the simple normal equations.
+=== 5.1 #25
+Without the ones column, the model has no intercept, so at <i>t</i> = 0 it always predicts 0: the line is forced through the origin.
+=== 5.1 #26
+<b>e</b> = (−1/6, 1/3, −1/6), so ‖<b>A</b><b>x̂</b> − <b>b</b>‖<sup>2</sup> = 1/36 + 4/36 + 1/36 = 1/6. <b>The answer key gives b (1/\(\sqrt{6}\)), but that is ‖e‖, not its square, so the key looks wrong: the squared error is 1/6 (option a).</b> Checked with NumPy.
+=== 5.1 #27
+The errors are 1 − 0 = 1, 2 − 6/5 = 4/5 and 2 − 12/5 = −2/5. Their sum is 7/5, not 0, because without a column of ones nothing forces the errors to cancel. Their squares add up to 1 + 16/25 + 4/25 = 9/5. Checked with NumPy.
+=== 5.1 #28
+<b>A</b><sup>T</sup><b>e</b> = <b>0</b> says each column of <b>A</b> has dot product 0 with <b>e</b>: the error is perpendicular to every column, and so to Col(<b>A</b>).
+=== 5.1 #29
+The first row of <b>A</b><sup>T</sup> is the row of ones, so the first entry of <b>A</b><sup>T</sup><b>e</b> = <b>0</b> reads <i>e</i><sub>1</sub> + ⋯ + <i>e</i><sub><i>n</i></sub> = 0, for any data. Here the errors −1/6, 1/3, −1/6 add up to 0. Checked with NumPy.
+=== 5.1 #30
+Dividing by 3 gives <i>Ĉ</i> + <i>D̂</i> · 1 = 5/3, which says the line passes through (1, 5/3). 1 is the average of the <i>t</i>-values and 5/3 the average of the <i>y</i>-values.
+=== 5.2 #1
+The slope multiplies <i>t</i>, which counts years, so each extra year adds 0.107 to the prediction. It is a fixed amount, not a percentage.
+=== 5.2 #2
+The columns of <b>A</b> are the ones column and the column of years. The years differ, so the second column is not a multiple of the first; independent columns make <b>A</b><sup>T</sup><b>A</b> invertible.
+=== 5.2 #3
+51 years give 51 rows. Degree 4 has 5 unknowns (<i>t</i><sup>0</sup> to <i>t</i><sup>4</sup>), so <b>A</b> is 51 × 5, and <b>A</b><sup>T</sup><b>A</b> is (5 × 51)(51 × 5) = 5 × 5.
+=== 5.2 #4
+0.107 × 2000 = 214, and 214 − 207.462 = 6.538.
+=== 5.2 #5
+0.2<sup>2</sup> + 0.1<sup>2</sup> + 0.3<sup>2</sup> + 0.2<sup>2</sup> = 0.04 + 0.01 + 0.09 + 0.04 = 0.18.
+=== 5.2 #6
+‖<b>e</b>‖<sup>2</sup> adds <i>e</i><sub><i>i</i></sub><sup>2</sup>, and a square is never negative, so errors cannot cancel each other.
+=== 5.2 #7
+With 3 points and 3 unknowns, <b>A</b> is 3 × 3 with rows (1, <i>t</i>, <i>t</i><sup>2</sup>), and it is invertible because the <i>t</i>-values differ. The parabola passes through all three points, so the error is 0. Checked with NumPy.
+=== 5.2 #8
+The points nearly follow a line but do not lie exactly on one, so <b>A</b><b>x</b> = <b>b</b> has no solution and we look for the best-fitting line.
+=== 5.2 #9
+<i>e</i><sub><i>i</i></sub> = <i>y</i><sub><i>i</i></sub> − <i>ŷ</i><sub><i>i</i></sub> &gt; 0 means the actual value is larger than the prediction: the point is above the line.
+=== 5.2 #10
+The top-left entry counts the points, 11. The off-diagonal entry is the sum of the years, 11 × 1975 = 21725. Checked with NumPy.
+=== 5.2 #11
+30 years × 0.107 = 3.21. The intercept cancels in the difference.
+=== 5.2 #12
+The row is (1, <i>t</i>, <i>t</i><sup>2</sup>, <i>t</i><sup>3</sup>) at <i>t</i> = 2: (1, 2, 4, 8).
+=== 5.2 #13
+The normal equations are a 2 × 2 system whose solution minimizes ‖<b>A</b><b>x</b> − <b>b</b>‖<sup>2</sup>. It uses all 11 points, but it does not satisfy all 11 equations exactly.
+=== 5.2 #14
+The first row of <b>A</b><sup>T</sup> is all ones, so the first entry of <b>A</b><sup>T</sup><b>b</b> is the sum of the 11 emission values. The second entry is the sum of year × emission.
+=== 5.2 #15
+Degree 10 has 11 unknowns, and with 11 different years <b>A</b> is an invertible 11 × 11 matrix, so it can match any 11 values exactly. Checked with NumPy.
+=== 5.2 #16
+Training error only measures points used in the fit, and high degrees can make it 0. Error on held-out years shows how the model does on new data.
+=== 5.2 #17
+A higher-degree polynomial can still choose 0 for its extra coefficient, so its column space contains the lower one, and the closest point can only get closer. The test error behaves differently.
+=== 5.2 #18
+With a column of ones in <b>A</b>, the first normal equation says the errors add up to 0. They are not all zero, since the points are not on one line.
+=== 5.2 #19
+The least-squares line has the smallest possible sum of squared errors, so any other line has <i>S</i> ≥ <i>Ŝ</i>.
+=== 5.2 #20
+Square the errors, take their mean, and then the square root: \(\sqrt{\tfrac{1}{n}\sum e_i^2}\). It is in the same units as the data.
+=== 5.2 #21
+"Linear" in least squares means linear in the unknowns. <i>C</i> + <i>Dt</i> + <i>Et</i><sup>2</sup> is linear in <i>C</i>, <i>D</i> and <i>E</i>, so <b>A</b> just gets a third column of <i>t</i><sup>2</sup> values.
+=== 5.2 #22
+<b>A</b><b>x̂</b> evaluates the fitted line at every data point, so <b>p</b> holds the predicted values <i>ŷ</i><sub>1</sub>, …, <i>ŷ</i><sub><i>n</i></sub>.
+=== 5.2 #23
+Choose the degree with the lowest test error: degree 2, at 0.27. Degree 10 has training error 0 but test error 4.10, a clear case of overfitting.
+=== 5.2 #24
+Each error is the actual value minus the prediction: <i>e</i><sub><i>i</i></sub> = <i>y</i><sub><i>i</i></sub> − <i>ŷ</i><sub><i>i</i></sub>.
+=== 5.2 #25
+The coefficients are <i>θ</i><sub>0</sub>, <i>θ</i><sub>1</sub>, …, <i>θ</i><sub><i>p</i></sub>: that is <i>p</i> + 1 unknowns, counting the constant term.
+=== 5.2 #26
+1950 to 2000 inclusive is 51 years, so <b>A</b> has 51 rows and 2 columns, and <b>A</b><sup>T</sup><b>A</b> is 2 × 2.
+=== 5.2 #27
+The intercept is the value at <i>t</i> = 0, the year 0, which is far outside the data and has no physical meaning. The 1950 prediction is −207.462 + 0.107 × 1950 = 1.188.
+=== 5.2 #28
+One decade is 10 years: 10 × 0.107 = 1.07.
+=== 5.2 #29
+The line is 0 at <i>t</i> = 207.462 / 0.107 ≈ 1939, long before the data begin. Using a fitted line far outside the data range (extrapolating) can give unrealistic values.
+=== 5.2 #30
+<b>A</b> is 11 × 2, so <b>A</b><sup>T</sup> is 2 × 11, <b>A</b><sup>T</sup><b>A</b> is 2 × 2 and <b>A</b><sup>T</sup><b>b</b> is 2 × 1.
+=== 5.2 #31
+0.107 × 2050 = 219.35, and 219.35 − 207.462 = 11.888.
+=== 5.2 #32
+One row per data point and one column per unknown (<i>C</i>, <i>D</i>): <b>A</b> is 11 × 2 and <b>b</b> is 11 × 1.
+=== 5.2 #33
+<i>ŷ</i> = −207.462 + 0.107 × 1950 = −207.462 + 208.650 = 1.188, so <i>e</i> = 1.63 − 1.188 = 0.442. It is positive, so the 1950 value is above the line.
+=== 5.2 #34
+Substitute <i>t</i> = <i>s</i> + 1950: −207.462 + 0.107(<i>s</i> + 1950) = −207.462 + 208.650 + 0.107<i>s</i> = 1.188 + 0.107<i>s</i>. The slope stays the same; the intercept becomes the 1950 prediction.
+=== 5.2 #35
+11 points and 3 unknowns (<i>C</i>, <i>D</i>, <i>E</i>) make <b>A</b> 11 × 3, so <b>A</b><sup>T</sup><b>A</b> is 3 × 3.

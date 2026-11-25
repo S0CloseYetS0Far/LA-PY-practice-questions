@@ -1,0 +1,359 @@
+=== - #1 pg=1 key=b
+Which line sorts the list scores from largest to smallest, changing scores itself?
+--- a
+scores = scores.sort(reverse=True)
+--- b
+scores.sort(reverse=True)
+--- c
+sorted(scores)
+--- d
+scores.sort()
+=== - #2 pg=1 key=d
+What happens when this code runs?
+<pre>x, y = (1, 2, 3)
+print(x, y)</pre>
+--- a
+It prints (1, 2, 3) None
+--- b
+It prints 1 (2, 3)
+--- c
+It prints 1 2, and the extra value 3 is ignored
+--- d
+An error is raised: 3 values but only 2 names
+=== - #3 pg=1 key=b
+What happens when this code runs?
+<pre>s = {"KSA", "Egypt"}
+s.add("Jordan")
+s.discard("Oman")
+s.remove("Oman")</pre>
+--- a
+Line 4 raises a ValueError
+--- b
+Line 4 raises a KeyError
+--- c
+No error; s ends with 3 items
+--- d
+Line 3 raises a KeyError
+=== - #4 pg=1 key=b
+Which statement about the list methods append and insert is correct?
+--- a
+They return a new list and leave the original unchanged
+--- b
+They change the list in place and return None
+--- c
+They change the list in place and return the updated list
+--- d
+append changes it in place; insert returns a new list
+=== - #5 pg=1 key=d
+For grades = {"Aisha": 88, "Omar": 92}, what does grades.items() give?
+--- a
+One tuple: ('Aisha', 'Omar', 88, 92)
+--- b
+Only the keys of the dictionary: 'Aisha' and 'Omar'
+--- c
+The values only: 88 and 92
+--- d
+Two pairs: ('Aisha', 88) and ('Omar', 92)
+=== - #6 pg=2 key=b
+What happens when this code runs?
+<pre>grades = {"Aisha": 88, "Omar": 92}
+del grades["Aisha"]
+del grades["Sara"]
+print(grades)</pre>
+--- a
+Line 3 raises a ValueError
+--- b
+Line 3 raises a KeyError
+--- c
+It prints {'Omar': 92}; a missing key is skipped
+--- d
+Line 3 raises an IndexError
+=== - #7 pg=2 key=d
+What does this code print?
+<pre>scores = [88, 92, 75, 96, 81]
+print(scores[3], scores[-1])</pre>
+--- a
+75 81
+--- b
+75 96
+--- c
+96 88
+--- d
+96 81
+=== - #8 pg=2 key=c
+What does this code print?
+<pre>scores = [88, 92]
+scores.append(75)
+scores.insert(0, 100)
+print(scores)</pre>
+--- a
+[88, 92, 75, 100]
+--- b
+[88, 100, 92, 75]
+--- c
+[100, 88, 92, 75]
+--- d
+[100, 92, 75]
+=== - #9 pg=2 key=d
+Which statement correctly compares grades.pop("Omar") and del grades["Omar"]?
+--- a
+pop removes only the value and keeps the key "Omar"
+--- b
+Both remove the key "Omar"; only del returns its value
+--- c
+del deletes the whole dictionary, not just one key
+--- d
+Both remove the key "Omar"; only pop returns its value
+=== - #10 pg=3 key=d
+Here |, &amp; and - give the union, intersection and difference of two sets. What does this code print? (The order of items inside a printed set does not matter here.)
+<pre>a = {1, 2, 3}
+b = {3, 4, 5}
+print(len(a | b), a &amp; b, a - b)</pre>
+--- a
+5 {3} {4, 5}
+--- b
+6 {3} {1, 2}
+--- c
+5 {1, 2, 4, 5} {1, 2}
+--- d
+5 {3} {1, 2}
+=== - #11 pg=3 key=a
+What does this code print?
+<pre>nums = [3, 5, 9]
+last = nums.pop()
+first = nums.pop(0)
+print(last, first, nums)</pre>
+--- a
+9 3 [5]
+--- b
+9 3 [5, 9]
+--- c
+None None [5]
+--- d
+3 5 [9]
+=== - #12 pg=3 key=b
+What does this code print?
+<pre>scores = [88, 92, 75, 96, 81]
+print(scores[0:3])</pre>
+--- a
+[88, 92, 75, 96]
+--- b
+[88, 92, 75]
+--- c
+[88, 92]
+--- d
+[92, 75, 96]
+=== - #13 pg=3 key=a
+What happens when this code runs?
+<pre>point = (3, 7)
+print(point[0], len(point))
+point[0] = 5</pre>
+--- a
+It prints 3 2, then line 3 raises a TypeError
+--- b
+It prints 3 2, and point becomes (5, 7)
+--- c
+Line 2 raises an error, because tuples cannot be indexed
+--- d
+It prints 3 2, then line 3 raises an IndexError
+=== - #14 pg=4 key=b
+Which line raises an error, and which error is it?
+<pre>d = {}
+d["name"] = "Aisha"
+d[2026] = "year"
+d[(3, 7)] = "point"
+d[[3, 7]] = "point"</pre>
+--- a
+No line raises an error
+--- b
+Line 5 raises a TypeError
+--- c
+Line 4 raises a TypeError
+--- d
+Line 3 raises a KeyError
+=== - #15 pg=4 key=c
+What does this code print?
+<pre>grid = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
+print(grid[2][0])</pre>
+--- a
+[7, 8, 9]
+--- b
+3
+--- c
+7
+--- d
+4
+=== - #16 pg=4 key=d
+Dictionaries have no append method. Which line adds the key "Sara" with the value 81 to the dictionary grades?
+--- a
+grades.append("Sara", 81)
+--- b
+grades.add("Sara", 81)
+--- c
+grades.insert("Sara", 81)
+--- d
+grades["Sara"] = 81
+=== - #17 pg=4 key=b
+A program must look up a student’s grade using the student’s name. Which container fits best?
+--- a
+A tuple
+--- b
+A dictionary
+--- c
+A set
+--- d
+A list
+=== - #18 pg=4 key=d
+What happens when this code runs?
+<pre>scores = [88, 92, 75]
+print(scores[3])</pre>
+--- a
+It prints None
+--- b
+A KeyError is raised
+--- c
+It prints 75
+--- d
+An IndexError is raised
+=== - #19 pg=5 key=c
+What happens when this code runs?
+<pre>grades = {"Aisha": 88, "Omar": 92}
+print(grades[0])</pre>
+--- a
+An IndexError is raised
+--- b
+It prints 88, the first value
+--- c
+A KeyError is raised
+--- d
+It prints ('Aisha', 88)
+=== - #20 pg=5 key=a
+Which statement about mixed = [7, 2.5, "hi", True, None] is correct?
+--- a
+It is a valid list of 5 items; lists can mix value types
+--- b
+It is valid, but Python turns every item into a string
+--- c
+It raises a TypeError, because all items in a list must share one type
+--- d
+It is valid, but None is not stored, so it has 4 items
+=== - #21 pg=5 key=d
+Given t = (3, 7, 9), which line runs without an error?
+--- a
+t.append(11)
+--- b
+t.sort()
+--- c
+t[0] = 5
+--- d
+x = t[1:]
+=== - #22 pg=5 key=c
+What does this code print?
+<pre>scores = [88, 92, 75]
+scores = scores.sort()
+print(scores)</pre>
+--- a
+[75, 88, 92]
+--- b
+[92, 88, 75]
+--- c
+None
+--- d
+[88, 92, 75]
+=== - #23 pg=5 key=c
+Which statement about sorted(scores) and scores.sort() is correct?
+--- a
+Both change scores in place, and both return None
+--- b
+sorted(scores) changes scores; scores.sort() returns a new list
+--- c
+sorted(scores) returns a new list; scores.sort() returns None
+--- d
+Both return a new sorted list and leave scores unchanged
+=== - #24 pg=6 key=a
+A program checks, many times, whether a visitor’s ID is in a collection of banned IDs. Each ID is stored once and the order does not matter. Which container fits best?
+--- a
+A set
+--- b
+A list
+--- c
+A tuple
+--- d
+A dictionary
+=== - #25 pg=6 key=b
+What does this code print?
+<pre>nums = [10, 20, 30, 40, 50, 60]
+print(nums[0:5:2])</pre>
+--- a
+[10, 20, 30, 40, 50]
+--- b
+[10, 30, 50]
+--- c
+[20, 40]
+--- d
+[10, 30]
+=== - #26 pg=6 key=a
+What does this code print?
+<pre>names = ["Aisha", "Omar", "Laya"]
+print("Omar" in names, "Sara" not in names)</pre>
+--- a
+True True
+--- b
+False False
+--- c
+False True
+--- d
+True False
+=== - #27 pg=6 key=d
+The dictionary grades already has the key "Aisha" with the value 88. What does grades["Aisha"] = 95 do?
+--- a
+It adds a second "Aisha" key that holds 95
+--- b
+It raises a KeyError, because the key is already used
+--- c
+It does nothing, because the key "Aisha" already has a value
+--- d
+It replaces 88 with 95; there is still one "Aisha" key
+=== - #28 pg=6 key=d
+A program stores the latitude and longitude of one fixed location. The two numbers should never change while the program runs. Which container fits best?
+--- a
+A list
+--- b
+A dictionary
+--- c
+A set
+--- d
+A tuple
+=== - #29 pg=7 key=b
+Which line creates an empty set?
+--- a
+s = []
+--- b
+s = set()
+--- c
+s = ()
+--- d
+s = {}
+=== - #30 pg=7 key=b
+A program keeps names = ["Aisha", "Omar", "Laya"] and grades = [88, 92, 75] as two separate lists, then sorts only grades. What problem would a dictionary that maps each name to its grade have avoided?
+--- a
+Sorting grades raises an error while names exists
+--- b
+The grades no longer match the right student names
+--- c
+Python sorts names as well, so the names change order
+--- d
+Two lists in one program cannot mix strings and integers
+=== - #31 pg=7 key=d
+What happens when this code runs?
+<pre>nums = [5, 3, 5, 9]
+print(nums.count(7))
+print(nums.index(7))</pre>
+--- a
+Line 2 raises a ValueError, so nothing is printed
+--- b
+It prints 0, then it prints None
+--- c
+It prints 0, then it prints -1
+--- d
+It prints 0, then line 3 raises a ValueError

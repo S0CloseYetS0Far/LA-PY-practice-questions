@@ -1,0 +1,360 @@
+=== 2.1 #1 pg=2 key=c
+Let
+\[\mathbf{A} = \begin{bmatrix}1.5 & -1 & 0 & 4\\ 2 & 0.5 & 3.2 & -3\\ -2 & 6 & 1 & 2.2\end{bmatrix}.\]
+Which entry of <b>A</b> is equal to −3?
+--- a
+<i>a</i><sub>42</sub>
+--- b
+<i>a</i><sub>23</sub>
+--- c
+<i>a</i><sub>24</sub>
+--- d
+<i>a</i><sub>34</sub>
+=== 2.1 #2 pg=2 key=d
+Four goods (rows) are sold by three vendors (columns), with <i>p</i><sub><i>ij</i></sub> the price vendor <i>j</i> charges for good <i>i</i>:
+\[\mathbf{P} = \begin{bmatrix}4 & 3 & 5\\ 10 & 12 & 9\\ 2 & 2 & 1\\ 6 & 4 & 8\end{bmatrix}.\]
+A shopper buys 1 unit of good 1, 3 units of good 2, 1 unit of good 3 and 1 unit of good 4, all from one vendor. Which vendor gives the lowest total, and what is it?
+--- a
+Vendor 1, total 42
+--- b
+Vendor 2, total 21
+--- c
+Vendor 2, total 45
+--- d
+Vendor 3, total 41
+=== 2.1 #5 pg=3 key=a
+Let \(\mathbf{A} = \begin{bmatrix}-1 & 0 & 0\\ 2 & 3 & 0\end{bmatrix}\) and \(\mathbf{B} = \begin{bmatrix}1 & -1 & 1\\ 3 & 1 & 0\end{bmatrix}\). What is −2<b>A</b> + <b>B</b>?
+--- a
+\(\begin{bmatrix}3 & -1 & 1\\ -1 & -5 & 0\end{bmatrix}\)
+--- b
+\(\begin{bmatrix}-1 & -1 & 1\\ 7 & 7 & 0\end{bmatrix}\)
+--- c
+\(\begin{bmatrix}0 & 2 & -2\\ -10 & -8 & 0\end{bmatrix}\)
+--- d
+\(\begin{bmatrix}1 & 1 & -1\\ -7 & -7 & 0\end{bmatrix}\)
+=== 2.1 #6 pg=3 key=b
+What are the entries on the main diagonal of \(\begin{bmatrix}4 & 7 & 1\\ 0 & -2 & 5\\ 3 & 8 & 6\end{bmatrix}\)?
+--- a
+4, 7, 1
+--- b
+4, −2, 6
+--- c
+1, −2, 3
+--- d
+4, 0, 3
+=== 2.1 #8 pg=3 key=b
+Let
+\[\mathbf{A} = \begin{bmatrix}1.5 & -1 & 0 & 4\\ 2 & 0.5 & 3.2 & -3\\ -2 & 6 & 1 & 2.2\end{bmatrix}.\]
+What is the entry <i>a</i><sub>23</sub>?
+--- a
+0.5
+--- b
+3.2
+--- c
+6
+--- d
+2.2
+=== 2.1 #11 pg=4 key=b
+Let \(\mathbf{A} = \begin{bmatrix}3 & 1\\ 4 & 2\end{bmatrix}\) and let <b>I</b> be the 2 × 2 identity matrix. What is <b>A</b> − 3<b>I</b>?
+--- a
+\(\begin{bmatrix}0 & -1\\ -4 & 1\end{bmatrix}\)
+--- b
+\(\begin{bmatrix}0 & 1\\ 4 & -1\end{bmatrix}\)
+--- c
+\(\begin{bmatrix}2 & 1\\ 4 & 1\end{bmatrix}\)
+--- d
+\(\begin{bmatrix}0 & -2\\ 1 & -1\end{bmatrix}\)
+=== 2.1 #12 pg=4 key=a
+What are the size and the number of entries of \(\mathbf{B} = \begin{bmatrix}2 & -1 & 0 & 5 & 3\\ 1 & 4 & 4 & 0 & -2\end{bmatrix}\)?
+--- a
+2 × 5, with 10 entries
+--- b
+2 × 5, with 7 entries
+--- c
+5 × 2, with 10 entries
+--- d
+5 × 2, with 7 entries
+=== 2.1 #13 pg=4 key=d
+Let \(\mathbf{A} = \begin{bmatrix}1 & 3\\ -2 & 0\end{bmatrix}\) and \(\mathbf{B} = \begin{bmatrix}5 & -1\\ 4 & 6\end{bmatrix}\). Which matrix <b>X</b> satisfies 2<b>X</b> + <b>A</b> = <b>B</b>?
+--- a
+\(\begin{bmatrix}-2 & 2\\ -3 & -3\end{bmatrix}\)
+--- b
+\(\begin{bmatrix}4 & -4\\ 6 & 6\end{bmatrix}\)
+--- c
+\(\begin{bmatrix}3 & 1\\ 1 & 3\end{bmatrix}\)
+--- d
+\(\begin{bmatrix}2 & -2\\ 3 & 3\end{bmatrix}\)
+=== 2.1 #14 pg=4 key=b
+What are the (2, 3) entry and the (3, 3) entry of the 3 × 3 identity matrix <b>I</b><sub>3</sub>?
+--- a
+1 and 1
+--- b
+0 and 1
+--- c
+1 and 0
+--- d
+0 and 0
+=== 2.1 #15 pg=5 key=c
+<b>A</b> is a 4 × 3 matrix with <i>a</i><sub>32</sub> = 7. Which statement about <b>A</b><sup>T</sup> must be true?
+--- a
+<b>A</b><sup>T</sup> is 4 × 3, and its (2, 3) entry is 7
+--- b
+<b>A</b><sup>T</sup> is 3 × 4, and its (3, 2) entry is 7
+--- c
+<b>A</b><sup>T</sup> is 3 × 4, and its (2, 3) entry is 7
+--- d
+<b>A</b><sup>T</sup> is 4 × 3, and its (3, 2) entry is 7
+=== 2.1 #17 pg=5 key=a
+Which matrix is lower triangular?
+--- a
+\(\begin{bmatrix}5 & 0 & 0\\ 10 & 1 & 0\\ -1 & 2 & 3\end{bmatrix}\)
+--- b
+\(\begin{bmatrix}0 & 0 & 5\\ 0 & 10 & 1\\ -1 & 2 & 3\end{bmatrix}\)
+--- c
+\(\begin{bmatrix}5 & 10 & -1\\ 0 & 1 & 2\\ 0 & 0 & 3\end{bmatrix}\)
+--- d
+\(\begin{bmatrix}5 & 0 & 0\\ 10 & 1 & 4\\ -1 & 2 & 3\end{bmatrix}\)
+=== 2.1 #19 pg=5 key=d
+Which identity holds for all <i>m</i> × <i>n</i> matrices <b>A</b>, <b>B</b> and every scalar <i>k</i>?
+--- a
+(<i>k</i><b>A</b>)<sup>T</sup> = <b>A</b><sup>T</sup>
+--- b
+<b>A</b> + <b>B</b><sup>T</sup> = <b>A</b><sup>T</sup> + <b>B</b>
+--- c
+<i>k</i><b>A</b> + <b>B</b> = <i>k</i>(<b>A</b> + <b>B</b>)
+--- d
+(<b>A</b> + <b>B</b>)<sup>T</sup> = <b>A</b><sup>T</sup> + <b>B</b><sup>T</sup>
+=== 2.1 #25 pg=7 key=c
+Which matrix is diagonal?
+--- a
+\(\begin{bmatrix}3 & 0 & 0\\ 0 & 2 & 0\\ 1 & 0 & 0\end{bmatrix}\)
+--- b
+\(\begin{bmatrix}3 & 1 & 0\\ 0 & 2 & 0\\ 0 & 0 & 4\end{bmatrix}\)
+--- c
+\(\begin{bmatrix}3 & 0 & 0\\ 0 & 2 & 0\\ 0 & 0 & 0\end{bmatrix}\)
+--- d
+\(\begin{bmatrix}0 & 0 & 3\\ 0 & 2 & 0\\ 0 & 0 & 0\end{bmatrix}\)
+=== 2.1 #27 pg=7 key=d
+Let
+\[\mathbf{A} = \begin{bmatrix}1.5 & -1 & 0 & 4\\ 2 & 0.5 & 3.2 & -3\\ -2 & 6 & 1 & 2.2\end{bmatrix}.\]
+What are <i>a</i><sub>12</sub> and <i>a</i><sub>34</sub>?
+--- a
+<i>a</i><sub>12</sub> = −1, and <i>a</i><sub>34</sub> does not exist
+--- b
+<i>a</i><sub>12</sub> = 2 and <i>a</i><sub>34</sub> = 2.2
+--- c
+<i>a</i><sub>12</sub> = 2, and <i>a</i><sub>34</sub> does not exist
+--- d
+<i>a</i><sub>12</sub> = −1 and <i>a</i><sub>34</sub> = 2.2
+=== 2.2 #3 pg=9 key=d
+The system <i>x</i><sub>1</sub> + 3<i>x</i><sub>2</sub> + <i>x</i><sub>3</sub> = 1, 2<i>x</i><sub>1</sub> − <i>x</i><sub>2</sub> + <i>x</i><sub>3</sub> = 1 is written as <b>Ax</b> = <b>b</b> with <b>x</b> = (<i>x</i><sub>1</sub>, <i>x</i><sub>2</sub>, <i>x</i><sub>3</sub>). What is <b>A</b>?
+--- a
+\(\begin{bmatrix}1 & 3\\ 2 & -1\end{bmatrix}\)
+--- b
+\(\begin{bmatrix}1 & 3 & 1 & 1\\ 2 & -1 & 1 & 1\end{bmatrix}\)
+--- c
+\(\begin{bmatrix}1 & 2\\ 3 & -1\\ 1 & 1\end{bmatrix}\)
+--- d
+\(\begin{bmatrix}1 & 3 & 1\\ 2 & -1 & 1\end{bmatrix}\)
+=== 2.2 #4 pg=9 key=a
+Let \(\mathbf{A} = \begin{bmatrix}1 & 0 & 2\\ -1 & 3 & 1\end{bmatrix}\) and \(\mathbf{B} = \begin{bmatrix}2 & -1\\ 1 & 4\\ 0 & 5\end{bmatrix}\). What is the (2, 1) entry of <b>AB</b>?
+--- a
+1
+--- b
+−1
+--- c
+2
+--- d
+9
+=== 2.2 #5 pg=9 key=a
+Let \(\mathbf{A} = \begin{bmatrix}2 & 1\\ 1 & 1\end{bmatrix}\). A vector <b>x</b> satisfies <b>Ax</b> = (5, 3). Using <b>A</b><sup>−1</sup>, what is <b>x</b>?
+--- a
+(2, 1)
+--- b
+(13, 8)
+--- c
+(8, 11)
+--- d
+(1, 2)
+=== 2.2 #8 pg=10 key=d
+Let <b>u</b> = (1, 2) and <b>v</b> = (3, −1) be column vectors. What is <b>uv</b><sup>T</sup>?
+--- a
+The number 1
+--- b
+The vector (3, −2)
+--- c
+\(\begin{bmatrix}3 & 6\\ -1 & -2\end{bmatrix}\)
+--- d
+\(\begin{bmatrix}3 & -1\\ 6 & -2\end{bmatrix}\)
+=== 2.2 #10 pg=10 key=d
+A neural-network layer maps a row input <b>x</b> to <b>xW</b> + <b>b</b>, where
+\[\mathbf{x} = \begin{bmatrix}1 & 2 & -1\end{bmatrix},\quad \mathbf{W} = \begin{bmatrix}1 & 0\\ 2 & -1\\ 0 & 3\end{bmatrix},\quad \mathbf{b} = \begin{bmatrix}1 & -2\end{bmatrix}.\]
+What is <b>xW</b> + <b>b</b>?
+--- a
+\(\begin{bmatrix}4 & -3\end{bmatrix}\)
+--- b
+\(\begin{bmatrix}5 & -5\end{bmatrix}\)
+--- c
+\(\begin{bmatrix}6 & -1\end{bmatrix}\)
+--- d
+\(\begin{bmatrix}6 & -7\end{bmatrix}\)
+=== 2.2 #12 pg=11 key=c
+For real numbers, every nonzero number has an inverse. Which nonzero matrix fails the condition <i>ad</i> − <i>bc</i> ≠ 0 that the 2 × 2 inverse formula needs?
+--- a
+\(\begin{bmatrix}0 & 1\\ 1 & 0\end{bmatrix}\)
+--- b
+\(\begin{bmatrix}3 & 0\\ 0 & 3\end{bmatrix}\)
+--- c
+\(\begin{bmatrix}1 & 2\\ 2 & 4\end{bmatrix}\)
+--- d
+\(\begin{bmatrix}2 & 1\\ 1 & 1\end{bmatrix}\)
+=== 2.2 #13 pg=11 key=d
+A 2 × 3 matrix is written as \(\mathbf{A} = \begin{bmatrix}\mathbf{r}_1^{\mathsf T}\\ \mathbf{r}_2^{\mathsf T}\end{bmatrix}\). What are <b>r</b><sub>1</sub> and <b>r</b><sub>2</sub>?
+--- a
+The first and second columns of <b>A</b>, in that order
+--- b
+The first two entries of the unknown vector <b>x</b>
+--- c
+Row vectors, so that \(\mathbf{r}_1^{\mathsf T}\) is the first column of <b>A</b>
+--- d
+Column vectors holding the entries of rows 1 and 2 of <b>A</b>
+=== 2.2 #14 pg=11 key=c
+Let \(\mathbf{A} = \begin{bmatrix}1 & 2\\ 3 & 4\end{bmatrix}\) and \(\mathbf{B} = \begin{bmatrix}0 & 1\\ 1 & 0\end{bmatrix}\). What is <b>AB</b>?
+--- a
+\(\begin{bmatrix}1 & 2\\ 3 & 4\end{bmatrix}\)
+--- b
+\(\begin{bmatrix}3 & 4\\ 1 & 2\end{bmatrix}\)
+--- c
+\(\begin{bmatrix}2 & 1\\ 4 & 3\end{bmatrix}\)
+--- d
+\(\begin{bmatrix}0 & 2\\ 3 & 0\end{bmatrix}\)
+=== 2.2 #15 pg=11 key=a
+Which system of equations does \(\begin{bmatrix}2 & 0 & -1\\ 1 & 4 & 3\end{bmatrix}\begin{bmatrix}x_1\\ x_2\\ x_3\end{bmatrix} = \begin{bmatrix}5\\ -2\end{bmatrix}\) represent?
+--- a
+2<i>x</i><sub>1</sub> − <i>x</i><sub>3</sub> = 5 and <i>x</i><sub>1</sub> + 4<i>x</i><sub>2</sub> + 3<i>x</i><sub>3</sub> = −2
+--- b
+2<i>x</i><sub>1</sub> + <i>x</i><sub>3</sub> = 5 and <i>x</i><sub>1</sub> + 4<i>x</i><sub>2</sub> + 3<i>x</i><sub>3</sub> = −2
+--- c
+2<i>x</i><sub>1</sub> − <i>x</i><sub>3</sub> = −2 and <i>x</i><sub>1</sub> + 4<i>x</i><sub>2</sub> + 3<i>x</i><sub>3</sub> = 5
+--- d
+2<i>x</i><sub>1</sub> − <i>x</i><sub>2</sub> = 5 and <i>x</i><sub>1</sub> + 4<i>x</i><sub>2</sub> + 3<i>x</i><sub>3</sub> = −2
+=== 2.2 #16 pg=12 key=d
+Let \(\mathbf{A} = \begin{bmatrix}3 & 1\\ 5 & 2\end{bmatrix}\) and \(\mathbf{B} = \begin{bmatrix}2 & -1\\ -5 & 3\end{bmatrix}\). Compute <b>AB</b> and <b>BA</b>. What do you conclude?
+--- a
+<b>AB</b> = \(\begin{bmatrix}6 & -1\\ -25 & 6\end{bmatrix}\), so <b>B</b> ≠ <b>A</b><sup>−1</sup>
+--- b
+<b>AB</b> = <b>BA</b> = −<b>I</b>, so −<b>B</b> = <b>A</b><sup>−1</sup>
+--- c
+<b>AB</b> = <b>I</b> but <b>BA</b> ≠ <b>I</b>, so <b>B</b> ≠ <b>A</b><sup>−1</sup>
+--- d
+<b>AB</b> = <b>BA</b> = <b>I</b>, so <b>B</b> = <b>A</b><sup>−1</sup>
+=== 2.2 #17 pg=12 key=c
+What is <i>ad</i> − <i>bc</i> for the matrix \(\begin{bmatrix}a & b\\ c & d\end{bmatrix} = \begin{bmatrix}3 & -2\\ 4 & 1\end{bmatrix}\)?
+--- a
+−10
+--- b
+14
+--- c
+11
+--- d
+−5
+=== 2.2 #18 pg=12 key=a
+\(\mathbf{A} = \begin{bmatrix}\mathbf{u}^{\mathsf T}\\ \mathbf{v}^{\mathsf T}\end{bmatrix}\) is 2 × 3 with rows <b>u</b><sup>T</sup>, <b>v</b><sup>T</sup>, and \(\mathbf{B} = \begin{bmatrix}\mathbf{s} & \mathbf{t}\end{bmatrix}\) is 3 × 2 with columns <b>s</b>, <b>t</b>. What is the (2, 1) entry of <b>AB</b>?
+--- a
+<b>v</b><sup>T</sup><b>s</b>
+--- b
+<b>v</b><sup>T</sup><b>t</b>
+--- c
+<b>u</b><sup>T</sup><b>s</b>
+--- d
+<b>u</b><sup>T</sup><b>t</b>
+=== 2.2 #20 pg=12 key=b
+Which 2 × 2 matrix has no inverse?
+--- a
+\(\begin{bmatrix}0 & 1\\ 1 & 0\end{bmatrix}\)
+--- b
+\(\begin{bmatrix}0 & 0\\ 0 & 0\end{bmatrix}\)
+--- c
+\(\begin{bmatrix}1 & 0\\ 0 & 1\end{bmatrix}\)
+--- d
+\(\begin{bmatrix}2 & 0\\ 0 & 2\end{bmatrix}\)
+=== 2.2 #21 pg=13 key=a
+Let \(\mathbf{A} = \begin{bmatrix}1 & 1\\ 0 & 1\end{bmatrix}\) and \(\mathbf{B} = \begin{bmatrix}1 & 0\\ 1 & 1\end{bmatrix}\). What is <b>AB</b> − <b>BA</b>?
+--- a
+\(\begin{bmatrix}1 & 0\\ 0 & -1\end{bmatrix}\)
+--- b
+\(\begin{bmatrix}-1 & 0\\ 0 & 1\end{bmatrix}\)
+--- c
+\(\begin{bmatrix}0 & 0\\ 0 & 0\end{bmatrix}\)
+--- d
+\(\begin{bmatrix}3 & 2\\ 2 & 3\end{bmatrix}\)
+=== 2.2 #22 pg=13 key=c
+Let \(\mathbf{A} = \begin{bmatrix}4 & 7\\ 2 & 6\end{bmatrix}\). What is <b>A</b><sup>−1</sup>?
+--- a
+\(\dfrac{1}{10}\begin{bmatrix}4 & -7\\ -2 & 6\end{bmatrix}\)
+--- b
+\(\dfrac{1}{10}\begin{bmatrix}6 & 7\\ 2 & 4\end{bmatrix}\)
+--- c
+\(\dfrac{1}{10}\begin{bmatrix}6 & -7\\ -2 & 4\end{bmatrix}\)
+--- d
+\(\dfrac{1}{38}\begin{bmatrix}6 & -7\\ -2 & 4\end{bmatrix}\)
+=== 2.2 #23 pg=13 key=b
+<b>A</b> has columns <b>a</b><sub>1</sub>, <b>a</b><sub>2</sub>, …, <b>a</b><sub><i>n</i></sub> and <b>x</b> = (<i>x</i><sub>1</sub>, …, <i>x</i><sub><i>n</i></sub>). Which expression equals <b>Ax</b>?
+--- a
+(<i>x</i><sub>1</sub> + <i>x</i><sub>2</sub> + ⋯ + <i>x</i><sub><i>n</i></sub>)(<b>a</b><sub>1</sub> + <b>a</b><sub>2</sub> + ⋯ + <b>a</b><sub><i>n</i></sub>)
+--- b
+<i>x</i><sub>1</sub><b>a</b><sub>1</sub> + <i>x</i><sub>2</sub><b>a</b><sub>2</sub> + ⋯ + <i>x</i><sub><i>n</i></sub><b>a</b><sub><i>n</i></sub>
+--- c
+<i>x</i><sub>1</sub><b>a</b><sub><i>n</i></sub> + <i>x</i><sub>2</sub><b>a</b><sub><i>n</i>−1</sub> + ⋯ + <i>x</i><sub><i>n</i></sub><b>a</b><sub>1</sub>
+--- d
+\(\mathbf{a}_1^{\mathsf T}\mathbf{x} + \mathbf{a}_2^{\mathsf T}\mathbf{x} + \cdots + \mathbf{a}_n^{\mathsf T}\mathbf{x}\)
+=== 2.2 #24 pg=13 key=a
+Let \(\mathbf{A} = \begin{bmatrix}1 & 3 & 1\\ 2 & -1 & 1\end{bmatrix}\) and <b>b</b> = (1, 1). Which vector <b>x</b> satisfies <b>Ax</b> = <b>b</b>?
+--- a
+(4, 1, −6)
+--- b
+(0, 1, 2)
+--- c
+(1, 0, 0)
+--- d
+(1, 1, −3)
+=== 2.2 #27 pg=14 key=c
+Let \(\mathbf{A} = \begin{bmatrix}2 & 1\\ 1 & 1\end{bmatrix}\). What is <b>A</b><sup>−1</sup>?
+--- a
+\(\begin{bmatrix}-1 & 1\\ 1 & -2\end{bmatrix}\)
+--- b
+\(\begin{bmatrix}1 & 1\\ 1 & 2\end{bmatrix}\)
+--- c
+\(\begin{bmatrix}1 & -1\\ -1 & 2\end{bmatrix}\)
+--- d
+\(\begin{bmatrix}2 & -1\\ -1 & 1\end{bmatrix}\)
+=== 2.2 #28 pg=14 key=a
+Let \(\mathbf{A} = \begin{bmatrix}1 & 3 & 1\\ 2 & -1 & 1\end{bmatrix}\) and <b>x</b> = (2, −1, 3). Writing <b>Ax</b> as a combination of the columns of <b>A</b>, what is <b>Ax</b>?
+--- a
+(2, 8)
+--- b
+(2, −3, 3)
+--- c
+(8, 2)
+--- d
+(8, 6)
+=== 2.2 #29 pg=14 key=d
+Compute \(\begin{bmatrix}2 & -1 & 0\\ 1 & -1 & 1\end{bmatrix}\begin{bmatrix}0 & -2\\ 1 & 0\\ 1 & -1\end{bmatrix}\).
+--- a
+\(\begin{bmatrix}-1 & 0\\ -4 & -3\end{bmatrix}\)
+--- b
+\(\begin{bmatrix}-1 & -4\\ -2 & -3\end{bmatrix}\)
+--- c
+\(\begin{bmatrix}1 & -4\\ 0 & -3\end{bmatrix}\)
+--- d
+\(\begin{bmatrix}-1 & -4\\ 0 & -3\end{bmatrix}\)
+=== 2.1 #30 pg=8 key=b
+<b>A</b> and <b>B</b> are symmetric <i>n</i> × <i>n</i> matrices. Is <b>A</b> + <b>B</b> symmetric?
+--- a
+Never, unless <b>A</b> + <b>B</b> is the zero matrix
+--- b
+Always, since (<b>A</b> + <b>B</b>)<sup>T</sup> = <b>A</b> + <b>B</b>
+--- c
+Only when <b>A</b> and <b>B</b> are the same matrix
+--- d
+Only when <b>A</b> and <b>B</b> are both diagonal matrices
