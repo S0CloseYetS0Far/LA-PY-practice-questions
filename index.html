@@ -488,7 +488,7 @@ table.mini th { background: var(--paper); font-weight: 500; }
   }
   // A set key is "all", "past", a chapter id such as "py3", or a section such as "la4:4.2".
   function parseKey(key) {
-    if (key === "all" || key === "past") return { kind: key };
+    if (key === "all" || key === "past" || key === "mistakes") return { kind: key };
     var p = String(key).split(":");
     return { kind: p.length > 1 ? "sub" : "ch", ch: p[0], sub: p.length > 1 ? p.slice(1).join(":") : null };
   }
@@ -496,6 +496,7 @@ table.mini th { background: var(--paper); font-weight: 500; }
   function chTitle(key) {
     var k = parseKey(key), C = COURSES[saved.course];
     if (k.kind === "all") return "All " + C.units;
+    if (k.kind === "mistakes") return "My mistakes";
     if (k.kind === "past") return "Selected past questions";
     var c = D.chapters[k.ch];
     if (k.kind === "sub") return c.label + " · " + k.sub + " " + subOf(k.ch, k.sub).title;
@@ -548,12 +549,21 @@ table.mini th { background: var(--paper); font-weight: 500; }
   function baseFor(key) {   // the set before the type and source filters
     var k = parseKey(key);
     if (k.kind === "all") return courseQs(saved.course);
+    if (k.kind === "mistakes") return courseQs(saved.course).filter(isMistake);
     if (k.kind === "past") return courseQs(saved.course).filter(function (q) { return q.src === "past"; })
       .sort(function (a, b) { return qnum(a) - qnum(b); });   // exam order
     var list = byCh[k.ch] || [];
     return k.kind === "sub" ? list.filter(function (q) { return q.sub === k.sub; }) : list.slice();
   }
+  // A mistake is a question you answered and got wrong: a wrong option, or a written question you marked
+  // "No, review later". Questions you skipped or only opened the solution for are not mistakes.
+  function isMistake(q) {
+    var r = saved.answers[q.id];
+    if (!r || !r.done || r.ok !== false) return false;
+    return q.t === "short" || r.choice >= 0;
+  }
   function poolFor(key) {   // "Selected past questions" is its own entry, so the source filter does not hide it
+    if (key === "mistakes") return baseFor(key);   // every mistake in this course, whatever the filters
     return baseFor(key).filter(function (q) { return typeOk(q) && (key === "past" || srcOk(q)); });
   }
   function start(key, ids) {
@@ -582,7 +592,7 @@ table.mini th { background: var(--paper); font-weight: 500; }
     var C = COURSES[saved.course], py = saved.course === "py";
     var cq = courseQs(saved.course), chs = chIds(saved.course);
     var n = countBy(cq), nt = countBy(cq.filter(typeOk));
-    var st = answeredStats(cq);
+    var st = answeredStats(cq), nMistakes = baseFor("mistakes").length;
     document.getElementById("courseLbl").textContent = C.name;
     var h = '<section class="hero"><div class="course" role="group" aria-label="Course">' +
       Object.keys(COURSES).map(function (c) {
@@ -609,7 +619,8 @@ table.mini th { background: var(--paper); font-weight: 500; }
       (st.done
         ? (resetArmed
           ? '<span style="font-size:.9rem">Clear all ' + st.done + ' saved ' + C.name + ' answers?</span><button type="button" class="chip" id="resetYes">Yes, reset</button><button type="button" class="chip" id="resetNo">Cancel</button>'
-          : '<button type="button" class="chip" id="resetBtn">Reset my answers</button>')
+          : (nMistakes ? '<button type="button" class="chip" id="mistakesBtn">Retry my ' + nMistakes + ' mistake' + (nMistakes === 1 ? '' : 's') + '</button>' : '') +
+            '<button type="button" class="chip" id="resetBtn">Reset my answers</button>')
         : '<span style="font-size:.9rem;color:var(--muted)">No ' + C.name + ' answers saved yet</span>') +
       '</div></section>';
 
@@ -634,6 +645,12 @@ table.mini th { background: var(--paper); font-weight: 500; }
     });
     document.getElementById("shuffleSw").addEventListener("click", function () {
       saved.shuffle = !saved.shuffle; persist(); renderHome();
+    });
+    var mb = document.getElementById("mistakesBtn");
+    if (mb) mb.addEventListener("click", function () {
+      var ids = baseFor("mistakes").map(function (q) { return q.id; });
+      ids.forEach(function (id) { delete saved.answers[id]; }); persist();
+      start("mistakes", ids);
     });
     var rb = document.getElementById("resetBtn");
     if (rb) rb.addEventListener("click", function () { resetArmed = true; renderHome(); });
@@ -935,11 +952,13 @@ table.mini th { background: var(--paper); font-weight: 500; }
     var st = answeredStats(list);
     var missed = [];
     S.order.forEach(function (id, i) { var r = saved.answers[id]; if (!r || !r.done || r.ok !== true) missed.push(i); });
+    var wrong = S.order.filter(function (id) { return isMistake(byId[id]); });
     var h = '<section class="done"><span class="label">' + esc(chTitle(S.chapter)) + '</span>' +
       '<div class="score">' + st.ok + ' / ' + list.length + '</div>' +
       '<p style="margin:0;color:var(--muted)">' + st.done + ' of ' + list.length + ' questions answered. Written questions count as correct when you mark them “I got it”.</p>' +
       '<div class="reveal">' +
-      (missed.length ? '<button type="button" class="btn accent" id="retryMissed">Retry the ' + missed.length + ' not marked correct</button>' : '') +
+      (wrong.length ? '<button type="button" class="btn accent" id="retryWrong">Retry only my ' + wrong.length + ' mistake' + (wrong.length === 1 ? '' : 's') + '</button>' : '') +
+      (missed.length ? '<button type="button" class="btn' + (wrong.length ? '' : ' accent') + '" id="retryMissed">Retry the ' + missed.length + ' not marked correct</button>' : '') +
       '<button type="button" class="btn" id="again">Reshuffle this set</button>' +
       '<button type="button" class="btn ghost" id="back">All ' + COURSES[saved.course].units + '</button></div>';
     if (missed.length) {
@@ -950,6 +969,11 @@ table.mini th { background: var(--paper); font-weight: 500; }
     }
     h += '</section>';
     app.innerHTML = h;
+    var rw = document.getElementById("retryWrong");
+    if (rw) rw.addEventListener("click", function () {
+      wrong.forEach(function (id) { delete saved.answers[id]; }); persist();
+      start(S.chapter, wrong);
+    });
     var rm = document.getElementById("retryMissed");
     if (rm) rm.addEventListener("click", function () {
       var ids = missed.map(function (i) { return S.order[i]; });
@@ -958,7 +982,7 @@ table.mini th { background: var(--paper); font-weight: 500; }
     });
     document.getElementById("again").addEventListener("click", function () {
       S.order.forEach(function (id) { delete saved.answers[id]; }); persist();
-      start(S.chapter);
+      start(S.chapter, S.chapter === "mistakes" ? S.order.slice() : null);
     });
     document.getElementById("back").addEventListener("click", goHome);
     app.querySelectorAll("[data-jump]").forEach(function (b) {

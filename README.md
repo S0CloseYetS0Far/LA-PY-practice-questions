@@ -12,6 +12,7 @@
 - Filter by question type (multiple choice, true/false, written) and by source (assessments, past paper, AI-made).
 - Each question shows its source and the lecture or section it comes from. AI-made questions also show a difficulty.
 - **Print** on a card makes a paper exam with an answer key at the end.
+- **Retry only my mistakes** (on the end screen and in Progress on the home page) brings back only the questions you answered wrong. Questions you skipped, or only opened the solution for, are left out.
 - Your answers are saved in your own browser only.
 
 
