@@ -265,6 +265,9 @@ table.mini th { background: var(--paper); font-weight: 500; }
   background: var(--sheet); border: 1px solid var(--rule); border-radius: 999px; padding: .38rem .65rem;
 }
 .pbtn:hover { border-color: var(--accent); color: var(--ink); }
+/* Reset under Print: clears the saved answers of this lecture / module only; the first click asks, the second clears */
+.pbtn.rbtn { top: 2.55rem; }
+.pbtn.rbtn.armed { color: var(--bad); border-color: var(--bad); }
 
 /* Paper-exam print view: built into #printSheet by a chapter's Print button, shown only while printing it */
 #printSheet { display: none; }
@@ -535,6 +538,7 @@ table.mini th { background: var(--paper); font-weight: 500; }
   // ---------- state ----------
   var S = { view: "home", chapter: null, order: [], idx: 0 };
   var resetArmed = false;
+  var chResetArmed = null;   // the card whose Reset is waiting for its confirming click
 
   function typeOk(q) { return saved.types.indexOf(q.t) >= 0; }
   function srcOk(q) { return saved.srcs.indexOf(q.src) >= 0; }
@@ -670,6 +674,15 @@ table.mini th { background: var(--paper); font-weight: 500; }
     app.querySelectorAll("[data-print]").forEach(function (b) {
       b.addEventListener("click", function () { printSet(b.getAttribute("data-print")); });
     });
+    app.querySelectorAll("[data-chreset]").forEach(function (b) {
+      b.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        var key = b.getAttribute("data-chreset");
+        if (chResetArmed !== key) { chResetArmed = key; renderHome(); return; }
+        baseFor(key).forEach(function (q) { delete saved.answers[q.id]; });   // this card's questions only
+        chResetArmed = null; persist(); renderHome();
+      });
+    });
     app.querySelectorAll("[data-ch]").forEach(function (b) {
       b.addEventListener("click", function () { start(b.getAttribute("data-ch")); });
     });
@@ -709,7 +722,10 @@ table.mini th { background: var(--paper); font-weight: 500; }
       '<span class="meta">' + esc(meta) + (st.done ? " · " + st.done + " done" : "") + '</span>' +
       '<span class="srcs">' + extra + '</span>' +
       '<span class="bar" aria-hidden="true"><span style="width:' + pct + '%"></span></span></button>' + subs +
-      (printable && list.length ? '<button type="button" class="pbtn" data-print="' + esc(key) + '" aria-label="Print ' + esc(k.kind === "past" ? "the selected past questions" : D.chapters[k.ch].label) + ' as a paper exam">Print</button>' : '') + '</div>';
+      (printable && list.length ? '<button type="button" class="pbtn" data-print="' + esc(key) + '" aria-label="Print ' + esc(k.kind === "past" ? "the selected past questions" : D.chapters[k.ch].label) + ' as a paper exam">Print</button>' : '') +
+      (printable && st.done ? (chResetArmed === key
+        ? '<button type="button" class="pbtn rbtn armed" data-chreset="' + esc(key) + '" aria-label="Confirm: clear the ' + st.done + ' saved answers of ' + esc(k.kind === "past" ? "the selected past questions" : D.chapters[k.ch].label) + '">Clear ' + st.done + '?</button>'
+        : '<button type="button" class="pbtn rbtn" data-chreset="' + esc(key) + '" aria-label="Reset the saved answers of ' + esc(k.kind === "past" ? "the selected past questions" : D.chapters[k.ch].label) + ' only">Reset</button>') : '') + '</div>';
   }
 
   // ---------- question ----------
@@ -990,6 +1006,11 @@ table.mini th { background: var(--paper); font-weight: 500; }
   }
   function goHome() { S.view = "home"; render(); }
 
+  document.addEventListener("click", function (ev) {
+    if (chResetArmed === null || (ev.target.closest && ev.target.closest("[data-chreset]"))) return;
+    chResetArmed = null;
+    if (S.view === "home") renderHome();
+  });
   document.getElementById("homeBtn").addEventListener("click", goHome);
   document.getElementById("prevBtn").addEventListener("click", function () { if (S.idx > 0) { S.idx--; render(); } });
   document.getElementById("nextBtn").addEventListener("click", function () {
