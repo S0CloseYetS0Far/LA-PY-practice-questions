@@ -363,6 +363,10 @@ table.mini th { background: var(--paper); font-weight: 500; }
 }
 .subrow button:hover:not([disabled]) { border-color: var(--accent); color: var(--ink); }
 .subrow button[disabled] { opacity: .45; cursor: default; }
+.mockrow { align-items: center; }
+.mockrow .label { margin-right: .2rem; }
+.mockrow button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.mockrow button[aria-pressed="false"] { text-decoration: line-through; }
 
 .tag.src { background: var(--paper); }
 .tag.d-easy { color: var(--ok); border-color: currentColor; }
@@ -436,7 +440,7 @@ table.mini th { background: var(--paper); font-weight: 500; }
   var STORE = "kaustpractice.v1";
 
   // ---------- persistence (per-viewer convenience only) ----------
-  var saved = { answers: {}, shuffle: false, types: ["mcq", "tf", "short"], srcs: ["assess", "past", "ai"], course: "py" };
+  var saved = { answers: {}, shuffle: false, types: ["mcq", "tf", "short"], srcs: ["assess", "past", "ai"], course: "py", mock: {} };
   try { var raw = localStorage.getItem(STORE); if (raw) saved = Object.assign(saved, JSON.parse(raw)); } catch (e) {}
   function persist() { try { localStorage.setItem(STORE, JSON.stringify(saved)); } catch (e) {} }
 
@@ -498,7 +502,7 @@ table.mini th { background: var(--paper); font-weight: 500; }
   function subOf(ch, id) { return D.chapters[ch].subs.filter(function (s) { return s.id === id; })[0]; }
   function chTitle(key) {
     var k = parseKey(key), C = COURSES[saved.course];
-    if (k.kind === "all") return "All " + C.units;
+    if (k.kind === "all") { var m = mockChs(); return m.length === chIds(saved.course).length ? "All " + C.units : "Mock exam · " + m.map(function (c) { return D.chapters[c].label; }).join(", "); }
     if (k.kind === "mistakes") return "My mistakes";
     if (k.kind === "past") return "Selected past questions";
     var c = D.chapters[k.ch];
@@ -552,12 +556,19 @@ table.mini th { background: var(--paper); font-weight: 500; }
   function srcOk(q) { return saved.srcs.indexOf(q.src) >= 0; }
   function baseFor(key) {   // the set before the type and source filters
     var k = parseKey(key);
-    if (k.kind === "all") return courseQs(saved.course);
+    if (k.kind === "all") { var m = mockChs(); return courseQs(saved.course).filter(function (q) { return m.indexOf(q.ch) >= 0; }); }
     if (k.kind === "mistakes") return courseQs(saved.course).filter(isMistake);
     if (k.kind === "past") return courseQs(saved.course).filter(function (q) { return q.src === "past"; })
       .sort(function (a, b) { return qnum(a) - qnum(b); });   // exam order
     var list = byCh[k.ch] || [];
     return k.kind === "sub" ? list.filter(function (q) { return q.sub === k.sub; }) : list.slice();
+  }
+  // The lectures / modules picked for the full mock exam ("All ... mixed"); none saved means all of them
+  function mockChs() {
+    var all = chIds(saved.course), sel = (saved.mock || {})[saved.course];
+    if (!sel) return all;
+    var m = all.filter(function (c) { return sel.indexOf(c) >= 0; });
+    return m.length ? m : all;
   }
   // A mistake is a question you answered and got wrong: a wrong option, or a written question you marked
   // "No, review later". Questions you skipped or only opened the solution for are not mistakes.
@@ -691,6 +702,17 @@ table.mini th { background: var(--paper); font-weight: 500; }
         chResetArmed = null; persist(); renderHome();
       });
     });
+    app.querySelectorAll("[data-mock]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var c = b.getAttribute("data-mock"), cur = mockChs().slice(), i = cur.indexOf(c);
+        if (c === "*") cur = chIds(saved.course);
+        else if (i >= 0) { if (cur.length > 1) cur.splice(i, 1); }   // keep at least one
+        else cur.push(c);
+        saved.mock = saved.mock || {};
+        if (cur.length === chIds(saved.course).length) delete saved.mock[saved.course]; else saved.mock[saved.course] = cur;
+        persist(); renderHome();
+      });
+    });
     app.querySelectorAll("[data-ch]").forEach(function (b) {
       b.addEventListener("click", function () { start(b.getAttribute("data-ch")); });
     });
@@ -709,8 +731,16 @@ table.mini th { background: var(--paper); font-weight: 500; }
     var plural = list.length === 1 ? "" : "s";
     var num, title, meta, extra, subs = "", printable = false;
     if (k.kind === "all") {
-      num = "∗"; title = "All " + C.units + " mixed"; meta = list.length + " questions · good for a full mock exam";
+      var allChs = chIds(saved.course), picked = mockChs(), whole = picked.length === allChs.length;
+      num = "∗"; title = whole ? "All " + C.units + " mixed" : "Mock exam · " + picked.length + " of " + allChs.length + " " + C.units;
+      meta = list.length + " questions · good for a full mock exam";
       extra = srcLine(all.filter(typeOk));
+      subs = '<div class="subrow mockrow" role="group" aria-label="' + C.Units + ' in the mock exam">' +
+        '<span class="label">In the exam</span>' +
+        allChs.map(function (c) {
+          return '<button type="button" data-mock="' + esc(c) + '" aria-pressed="' + (picked.indexOf(c) >= 0) + '">' + esc(D.chapters[c].label) + '</button>';
+        }).join("") +
+        (whole ? '' : '<button type="button" data-mock="*">All</button>') + '</div>';
     } else if (k.kind === "past") {
       num = "P"; title = "KAUST 2025 past paper"; meta = list.length + " question" + plural + " · in exam order";
       extra = all.map(function (q) { return esc(q.from[0].qn + " · " + q.tp); }).join("<br>");
