@@ -585,7 +585,11 @@ table.mini th { background: var(--paper); font-weight: 500; }
     var list = ids ? ids.map(function (id) { return byId[id]; }) : poolFor(key);
     if (!list.length) return;
     S.chapter = key;
-    S.order = (saved.shuffle ? shuffled(list) : list).map(function (q) { return q.id; });
+    if (saved.shuffle) {   // shuffled, but questions you already answered come first so you can skip past them
+      var isDone = function (q) { var r = saved.answers[q.id]; return !!(r && r.done); };
+      list = shuffled(list.filter(isDone)).concat(shuffled(list.filter(function (q) { return !isDone(q); })));
+    }
+    S.order = list.map(function (q) { return q.id; });
     S.idx = 0;
     S.view = "quiz";
     render();
