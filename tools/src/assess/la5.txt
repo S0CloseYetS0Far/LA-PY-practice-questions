@@ -88,7 +88,7 @@ Only then is the error zero at every data point
 Only then does <b>b</b> lie in Col(<b>A</b>), so the system is consistent
 --- d
 Only then is <b>A</b> square, so it can be inverted directly
-=== 5.1 #10 pg=3 key=c
+=== 5.1 #10 pg=3 key=d
 For the four points (0, 0), (1, 2), (2, 1), (3, 3), the least-squares line is <i>ŷ</i> = 0.3 + 0.8<i>t</i>. What is ‖<b>Ax̂</b> − <b>b</b>‖<sup>2</sup> (exact or rounded to two decimal places)?
 --- a
 2.4
@@ -248,7 +248,7 @@ The line must pass through (0, 0), so it cannot fit data that do not start there
 The normal equations have no solution, because <b>A</b> has only one column
 --- d
 The line must be horizontal, so it ignores how <i>y</i> changes with <i>t</i>
-=== 5.1 #26 pg=5 key=b
+=== 5.1 #26 pg=5 key=a
 For the data (0, 1), (1, 2), (2, 2) with least-squares line <i>ŷ</i> = 7/6 + (1/2)<i>t</i>, what is ‖<b>Ax̂</b> − <b>b</b>‖<sup>2</sup>?
 --- a
 1/6
