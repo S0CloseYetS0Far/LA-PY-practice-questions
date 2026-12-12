@@ -456,18 +456,22 @@ table.mini th { background: var(--paper); font-weight: 500; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   var COURSES = {
     py: { name: "Python", unit: "Lecture", units: "lectures", Units: "Lectures" },
-    la: { name: "Linear Algebra", unit: "Module", units: "modules", Units: "Modules" }
+    la: { name: "Linear Algebra", unit: "Module", units: "modules", Units: "Modules" },
+    ex: { name: "12 December exam", unit: "Part", units: "parts", Units: "Parts" }
   };
   var TYPE_LABEL = { mcq: "Multiple choice", tf: "True / False", short: "Written" };
-  var SRCS = ["assess", "past", "ai"];
-  var SRC_LABEL = { assess: "Assessment", past: "Past paper", ai: "AI-made" };
-  var SRC_CHIP = { assess: "Assessments", past: "Past paper", ai: "AI-made" };
-  var SRC_SHORT = { assess: "assessment", past: "past paper", ai: "AI-made" };
+  var ALL_SRCS = ["assess", "past", "ai", "shot", "recall"];
+  var SRC_LABEL = { assess: "Assessment", past: "Past paper", ai: "AI-made", shot: "Exam screenshot", recall: "Recalled" };
+  var SRC_CHIP = { assess: "Assessments", past: "Past paper", ai: "AI-made", shot: "Screenshots", recall: "Recalled" };
+  var SRC_SHORT = { assess: "assessment", past: "past paper", ai: "AI-made", shot: "from screenshots", recall: "recalled" };
+  function srcsOf(course) { return course === "ex" ? ["shot", "recall"] : ["assess", "past", "ai"]; }
   if (!COURSES[saved.course]) saved.course = "py";
   saved.types = saved.types.filter(function (t) { return TYPE_LABEL[t]; });
   if (!saved.types.length) saved.types = ["mcq", "tf", "short"];
   saved.srcs = (saved.srcs || []).filter(function (s) { return SRC_LABEL[s]; });
-  if (!saved.srcs.length) saved.srcs = SRCS.slice();
+  if (!saved.exSrcs) { ["shot", "recall"].forEach(function (s) { if (saved.srcs.indexOf(s) < 0) saved.srcs.push(s); }); saved.exSrcs = true; }
+  if (!srcsOf("py").some(function (s) { return saved.srcs.indexOf(s) >= 0; })) saved.srcs = saved.srcs.concat(srcsOf("py"));
+  if (!srcsOf("ex").some(function (s) { return saved.srcs.indexOf(s) >= 0; })) saved.srcs = saved.srcs.concat(srcsOf("ex"));
 
   var byCh = {};
   D.questions.forEach(function (q) { (byCh[q.ch] = byCh[q.ch] || []).push(q); });
@@ -494,7 +498,7 @@ table.mini th { background: var(--paper); font-weight: 500; }
   function subOf(ch, id) { return D.chapters[ch].subs.filter(function (s) { return s.id === id; })[0]; }
   function chTitle(key) {
     var k = parseKey(key), C = COURSES[saved.course];
-    if (k.kind === "all") { var m = mockChs(); return m.length === chIds(saved.course).length ? "All " + C.units : "Mock exam · " + m.map(function (c) { return D.chapters[c].label; }).join(", "); }
+    if (k.kind === "all") { var m = mockChs(); return m.length === chIds(saved.course).length ? "All " + C.units : "Mock exam · " + m.map(function (c) { return D.chapters[c].short || D.chapters[c].label; }).join(", "); }
     if (k.kind === "mistakes") return "My mistakes";
     if (k.kind === "past") return "Selected past questions";
     var c = D.chapters[k.ch];
@@ -535,7 +539,7 @@ table.mini th { background: var(--paper); font-weight: 500; }
     (code || pre).innerHTML = out;
   }
   function decorate(el) {
-    [].forEach.call(el.querySelectorAll("pre"), function (p) { if (saved.course === "py") highlight(p); });
+    [].forEach.call(el.querySelectorAll("pre"), function (p) { if (saved.course !== "la") highlight(p); });
     renderMath(el);
   }
 
@@ -594,13 +598,14 @@ table.mini th { background: var(--paper); font-weight: 500; }
     return { ok: ok, done: done };
   }
   function countBy(list) {
-    var n = { assess: 0, past: 0, ai: 0 };
+    var n = {};
+    ALL_SRCS.forEach(function (s) { n[s] = 0; });
     list.forEach(function (q) { n[q.src]++; });
     return n;
   }
   function renderHome() {
     navbar.hidden = true;
-    var C = COURSES[saved.course], py = saved.course === "py";
+    var C = COURSES[saved.course], py = saved.course === "py", ex = saved.course === "ex", SRCS = srcsOf(saved.course);
     var cq = courseQs(saved.course), chs = chIds(saved.course);
     var n = countBy(cq), nt = countBy(cq.filter(typeOk));
     var st = answeredStats(cq), nMistakes = baseFor("mistakes").length;
@@ -610,14 +615,17 @@ table.mini th { background: var(--paper); font-weight: 500; }
         return '<button type="button" class="chip" data-course="' + c + '" aria-pressed="' + (c === saved.course) + '">' + COURSES[c].name + '</button>';
       }).join("") + '</div>' +
       '<span class="label">' + C.name + ' · ' + chs.length + ' ' + C.units + '</span>' +
-      '<h1>Practice every ' + C.name + ' assessment question, ' + C.unit.toLowerCase() + ' by ' + C.unit.toLowerCase() + '.</h1>' +
-      '<p>Each question is solved and explained, with the ' + (py ? 'lecture' : 'module and section') + ' it comes from. Pick a ' + C.unit.toLowerCase() +
-      ', answer one question at a time, and use Next to move on. AI-made practice questions and a few past-paper questions sit next to the assessments; the source filter below turns each group on or off.</p>' +
-      '<div class="stats"><span><b>' + cq.length + '</b> questions</span><span><b>' + n.assess + '</b> assessment · <b>' + n.past + '</b> past paper · <b>' + n.ai + '</b> AI-made</span><span><b>' + st.done + '</b> answered · <b>' + st.ok + '</b> correct</span></div></section>';
+      (ex
+        ? '<h1>Practice the questions from the 12 December exam, sorted by topic.</h1>' +
+          '<p>Each question is solved and explained. Some were copied exactly from screenshots of the exam; the others were recalled by a student afterwards, so their idea is real but the numbers and options were written for practice. The source filter below turns each group on or off.</p>'
+        : '<h1>Practice every ' + C.name + ' assessment question, ' + C.unit.toLowerCase() + ' by ' + C.unit.toLowerCase() + '.</h1>' +
+          '<p>Each question is solved and explained, with the ' + (py ? 'lecture' : 'module and section') + ' it comes from. Pick a ' + C.unit.toLowerCase() +
+          ', answer one question at a time, and use Next to move on. AI-made practice questions and a few past-paper questions sit next to the assessments; the source filter below turns each group on or off.</p>') +
+      '<div class="stats"><span><b>' + cq.length + '</b> questions</span><span>' + SRCS.map(function (s) { return '<b>' + n[s] + '</b> ' + SRC_SHORT[s]; }).join(" · ") + '</span><span><b>' + st.done + '</b> answered · <b>' + st.ok + '</b> correct</span></div></section>';
 
     h += '<section class="controls" aria-label="Practice settings">' +
       '<div class="ctl-row"><span class="label">Order</span>' +
-      '<button type="button" class="switch" id="shuffleSw" role="switch" aria-checked="' + (saved.shuffle ? "true" : "false") + '"><i></i>Shuffle questions</button><span class="label">' + (saved.shuffle ? 'random order' : 'assessments first') + '</span></div>' +
+      '<button type="button" class="switch" id="shuffleSw" role="switch" aria-checked="' + (saved.shuffle ? "true" : "false") + '"><i></i>Shuffle questions</button><span class="label">' + (saved.shuffle ? 'random order' : ex ? 'exam order' : 'assessments first') + '</span></div>' +
       '<div class="ctl-row"><span class="label">Question types</span>' +
       ["mcq", "tf", "short"].map(function (t) {
         return '<button type="button" class="chip" data-type="' + t + '" aria-pressed="' + (saved.types.indexOf(t) >= 0) + '">' + TYPE_LABEL[t] + '</button>';
@@ -682,7 +690,8 @@ table.mini th { background: var(--paper); font-weight: 500; }
     app.querySelectorAll("[data-src]").forEach(function (b) {
       b.addEventListener("click", function () {
         var s = b.getAttribute("data-src"), i = saved.srcs.indexOf(s);
-        if (i >= 0) { if (saved.srcs.length > 1) saved.srcs.splice(i, 1); } else saved.srcs.push(s);
+        var on = SRCS.filter(function (x) { return saved.srcs.indexOf(x) >= 0; }).length;   // keep at least one on in this course
+        if (i >= 0) { if (on > 1) saved.srcs.splice(i, 1); } else saved.srcs.push(s);
         persist(); renderHome();
       });
     });
@@ -715,7 +724,7 @@ table.mini th { background: var(--paper); font-weight: 500; }
   }
   function srcLine(list) {
     var n = countBy(list);
-    return SRCS.filter(function (s) { return n[s]; }).map(function (s) {
+    return srcsOf(saved.course).filter(function (s) { return n[s]; }).map(function (s) {
       return '<span' + (saved.srcs.indexOf(s) >= 0 ? '' : ' class="off"') + '>' + n[s] + ' ' + SRC_SHORT[s] + '</span>';
     }).join(" · ");
   }
@@ -734,7 +743,7 @@ table.mini th { background: var(--paper); font-weight: 500; }
       subs = '<div class="subrow mockrow" role="group" aria-label="' + C.Units + ' in the mock exam">' +
         '<span class="label">In the exam</span>' +
         allChs.map(function (c) {
-          return '<button type="button" data-mock="' + esc(c) + '" aria-pressed="' + (picked.indexOf(c) >= 0) + '">' + esc(D.chapters[c].label) + '</button>';
+          return '<button type="button" data-mock="' + esc(c) + '" aria-pressed="' + (picked.indexOf(c) >= 0) + '">' + esc(D.chapters[c].short || D.chapters[c].label) + '</button>';
         }).join("") +
         (whole ? '' : '<button type="button" data-mock="*">All</button>') + '</div>';
     } else if (k.kind === "past") {
@@ -864,8 +873,9 @@ table.mini th { background: var(--paper); font-weight: 500; }
   }
   function buildPrint(key) {
     var list = poolFor(key), C = COURSES[saved.course];   // follows the type and source filters, in course order
-    var from = SRCS.filter(function (s) { return list.some(function (q) { return q.src === s; }); })
-      .map(function (s) { return { assess: "the lecture assessments", past: "the KAUST 2025 past paper", ai: "AI-made practice questions" }[s]; });
+    var from = ALL_SRCS.filter(function (s) { return list.some(function (q) { return q.src === s; }); })
+      .map(function (s) { return { assess: "the lecture assessments", past: "the KAUST 2025 past paper", ai: "AI-made practice questions",
+        shot: "screenshots of the 12 December exam", recall: "questions recalled from the 12 December exam" }[s]; });
     var sections = [
       { t: "mcq", title: "Choose the correct answer" },
       { t: "tf", title: "Mark each statement True or False" },
@@ -959,7 +969,7 @@ table.mini th { background: var(--paper); font-weight: 500; }
     // where it came from
     var lect = '<span class="slideref">' + esc(q.ref).replace(/section (\S+(?: &amp; \S+)?)/, 'section <mark>$1</mark>') + '</span>';
     if (q.nb) lect += '<span class="file">' + esc(q.nb) + '</span>';
-    h += '<div class="where"><div class="item"><span class="label">' + (q.course === "py" ? "Lecture" : "Module") + '</span><div>' + lect + '</div></div>' +
+    h += '<div class="where"><div class="item"><span class="label">' + (q.course === "py" ? "Lecture" : q.course === "ex" ? "Topic" : "Module") + '</span><div>' + lect + '</div></div>' +
       '<div class="item"><span class="label">Source' + (q.from.length > 1 ? "s" : "") + '</span><ul>' +
       q.from.map(function (f) {
         var s = D.sources[f.s];

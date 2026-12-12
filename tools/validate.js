@@ -23,7 +23,7 @@ if (!katex) throw new Error("vendor/katex/katex.min.js did not load");
 const errors = [];
 const err = (q, msg) => errors.push(`${q && q.id ? q.id : "?"}: ${msg}`);
 const ids = new Set();
-const TYPES = ["mcq", "tf", "short"], SRCS = ["assess", "past", "ai"], DIFFS = ["easy", "medium", "hard"];
+const TYPES = ["mcq", "tf", "short"], SRCS = ["assess", "past", "ai", "shot", "recall"], DIFFS = ["easy", "medium", "hard"];
 const TAGS = ["b", "i", "sub", "sup", "code", "pre", "br", "u", "em", "strong", "span", "table", "tr", "td", "th"];
 let formulas = 0;
 
@@ -115,7 +115,8 @@ for (const q of D.questions.filter(q => q.src === "ai"))
 // Every chapter / section has questions of each source it should have.
 for (const [id, ch] of Object.entries(D.chapters)) {
   const n = D.questions.filter(q => q.ch === id);
-  if (!n.some(q => q.src === "assess")) err({ id }, "chapter without assessment questions");
+  if (ch.course !== "ex" && !n.some(q => q.src === "assess")) err({ id }, "chapter without assessment questions");
+  if (ch.course === "ex" && !n.length) err({ id }, "exam part without questions");
   for (const s of ch.subs) if (D.questions.filter(q => q.ch === id && q.sub === s.id && q.src === "ai").length !== 10)
     err({ id }, `section ${s.id} does not have 10 AI-made questions`);
   if (ch.course === "py" && n.filter(q => q.src === "ai").length !== 10) err({ id }, "lecture does not have 10 AI-made questions");

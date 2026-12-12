@@ -7,7 +7,8 @@
 | Selected 2025 past-paper questions | 5 | 2 |
 | AI-made practice questions | 80 | 110 |
 
-- Switch between the two courses at the top of the home page.
+- **12 December exam:** the 43 solved questions from the 12 December exam (19 copied from screenshots, 24 recalled afterwards), sorted into Python (21), Linear Algebra (11), Calculus (6) and Statistics & Probability (5). Open it with the third button at the top of the home page.
+- Switch between the courses at the top of the home page.
 - Practise a whole lecture or module, all of them mixed, a single Linear Algebra section, or the selected past questions in paper order.
 - Filter by question type (multiple choice, true/false, written) and by source (assessments, past paper, AI-made).
 - Each question shows its source and the lecture or section it comes from. AI-made questions also show a difficulty.

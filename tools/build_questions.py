@@ -11,11 +11,12 @@ Sources
   tools/src/past.txt          selected past questions                        (=== <ch> <sub> #n pg=P key=x)
   tools/src/expl/past.txt     their explanations                             (=== #n)
   tools/src/ai/<ch>.txt       AI-made questions, explanation included        (=== <sub> #n t=.. d=.. [key=x])
+  tools/src/exam/dec12.txt    the 12 December exam                           (=== <ch> #n pg=P src=.. key=x)
 
 Schema of one question (the OS site's fields, extended):
   id, ch, tp, t, q, o, a, e, from   as in the OS site; from is a list of {s, qn, pg}
-  course  "py" | "la"
-  src     "assess" | "past" | "ai"
+  course  "py" | "la" | "ex" (the 12 December exam)
+  src     "assess" | "past" | "ai" | "shot" | "recall" (exam: from a screenshot / recalled afterwards)
   sub     LA section such as "4.2" (null for Python)
   ref     lecture / section reference, shown in place of the OS site's slide reference (sl)
   d       difficulty of an AI-made question: "easy" | "medium" | "hard"
@@ -69,6 +70,11 @@ PDF_LA = {
 PAST_TP = {4: "Linear independence", 9: "Quotes inside strings", 13: "Linear vs non-linear systems",
            14: "Operator precedence", 20: "Dictionary keys()", 25: "Deleting from a list",
            31: "Nested list indexing"}
+# 12 December exam: one chapter per topic, in the order of the solved PDF
+EXAM = {"ex1": "Python", "ex2": "Linear Algebra", "ex3": "Calculus", "ex4": "Statistics & Probability"}
+EXAM_FILE = "Today's Exam Questions - Solved.pdf"
+EXAM_NOTE = {"recall": "Recalled by a student after the exam: the idea is from the real exam, but the exact numbers and options were written for practice.",
+             "shot": "Copied exactly from a screenshot of the exam."}
 PAST_NOTE = "The past paper has no answer key. This answer was worked out and checked here; it is not an official key."
 
 HEAD = re.compile(r"^=== ", re.M)
@@ -113,6 +119,8 @@ def chapter_list():
         n = int(k[2:])
         ch[k] = {"course": "la", "n": n, "title": title, "label": f"Module {n}",
                  "subs": [{"id": s, "title": t} for s, t in subs.items()]}
+    for k, title in EXAM.items():
+        ch[k] = {"course": "ex", "n": int(k[2:]), "title": title, "label": f"Part {k[2:]}", "short": title, "subs": []}
     return ch
 
 
@@ -190,6 +198,17 @@ def build():
             else:
                 q["a"] = d["ans"]
             questions.append(q)
+
+    # 4. the 12 December exam
+    sources["X12"] = {"id": "X12", "label": "12 December exam (solved)", "file": EXAM_FILE}
+    for head, d in blocks(SRC / "exam" / "dec12.txt"):
+        m = re.match(r"(ex\d) #(\d+) pg=(\d+) src=(shot|recall) key=(\w)$", head)
+        ch, n, pg, src, key = m.group(1), int(m.group(2)), int(m.group(3)), m.group(4), m.group(5)
+        keys, o = opts(d, "abcd")
+        questions.append({"id": f"ex-{n}", "course": "ex", "ch": ch, "sub": None, "src": src,
+                          "tp": EXAM[ch], "ref": f"12 December exam — {EXAM[ch]}", "t": kind(o), "q": d["q"],
+                          "o": o, "a": keys.index(key), "e": d["e"], "note": EXAM_NOTE[src],
+                          "from": [{"s": "X12", "qn": f"Q{n}", "pg": pg}]})
 
     return {"chapters": chapter_list(), "sources": sources, "questions": questions}
 

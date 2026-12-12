@@ -1,0 +1,572 @@
+# 12 December exam, from "Today's Exam Questions - Solved.pdf" (43 questions, in the PDF's order).
+# Header: === <ch> #<n> pg=<pdf page> src=<shot|recall> key=<a-d>
+#   shot   = copied exactly from screenshots of the exam
+#   recall = remembered by a student after the exam; the idea is real, the numbers and options were written for practice
+# Every answer was checked again: Python outputs were run, the math was worked by hand.
+=== ex1 #1 pg=1 src=shot key=b
+What is the output of this code?
+<pre><code>x = 10
+def find():
+    x = 5
+find()
+print(x)</code></pre>
+--- a
+5
+--- b
+10
+--- c
+<code>None</code>
+--- d
+It raises an error
+--- e
+The <code>x = 5</code> inside the function makes a new local variable. The global <code>x</code> is not changed, so it prints 10.
+=== ex1 #2 pg=2 src=shot key=b
+What is the output of this code?
+<pre><code>count = 0
+for i in range(3):
+    for j in range(2):
+        count += 1
+print(count)</code></pre>
+--- a
+5
+--- b
+6
+--- c
+3
+--- d
+2
+--- e
+The outer loop runs 3 times, and each time the inner loop runs 2 times: 3 × 2 = 6.
+=== ex1 #3 pg=2 src=shot key=c
+What is the output of this code?
+<pre><code>def double(x):
+    x + 5
+print(double(5))</code></pre>
+--- a
+10
+--- b
+5
+--- c
+<code>None</code>
+--- d
+It raises an error
+--- e
+The function calculates <code>x + 5</code> but has no <code>return</code>. A function without <code>return</code> gives back <code>None</code>.
+=== ex1 #4 pg=2 src=shot key=b
+What is the output of this code?
+<pre><code>scores = [1, 2, 4]
+l = [x*2 for x in scores]
+print(l)</code></pre>
+--- a
+<code>[1, 2, 4]</code>
+--- b
+<code>[2, 4, 8]</code>
+--- c
+<code>[1, 2, 4, 1, 2, 4]</code>
+--- d
+14
+--- e
+The list comprehension multiplies each number by 2. (Compare: <code>scores * 2</code> would repeat the list.)
+=== ex1 #5 pg=2 src=shot key=a
+What is the output of <code>print(3 == 3.0)</code>?
+--- a
+<code>True</code>
+--- b
+<code>False</code>
+--- c
+It raises a <code>TypeError</code>
+--- d
+3
+--- e
+<code>==</code> compares values. The int 3 and the float 3.0 have the same value, so the result is <code>True</code>.
+=== ex1 #6 pg=3 src=shot key=b
+What is the output of this code?
+<pre><code>class Dog:
+    def __init__(self, name):
+        self.name = name
+    def sound(self):
+        print(f"{self.name} woof")
+my_dog = Dog("Rex")
+my_dog.sound()</code></pre>
+--- a
+<code>woof</code>
+--- b
+<code>Rex woof</code>
+--- c
+<code>name woof</code>
+--- d
+It raises an error
+--- e
+<code>__init__</code> stores <code>"Rex"</code> in <code>self.name</code>. The f-string puts it before "woof".
+=== ex1 #7 pg=3 src=shot key=b
+How many attributes are defined in the following Python class?
+<pre><code>class Car:
+    def __init__(self, brand, year):
+        self.brand = brand
+        self.year = year
+    def start_engine(self):
+        print("Engine started")</code></pre>
+--- a
+1
+--- b
+2
+--- c
+3
+--- d
+4
+--- e
+The attributes are the variables stored on <code>self</code>: <code>brand</code> and <code>year</code>. <code>start_engine</code> is a method, not an attribute.
+=== ex1 #8 pg=3 src=shot key=b
+What is the output of this code?
+<pre><code>L = {"a": [1, 2, 3, 4]}
+print(L["a"][1])</code></pre>
+--- a
+1
+--- b
+2
+--- c
+<code>[1, 2, 3, 4]</code>
+--- d
+<code>KeyError</code>
+--- e
+<code>L["a"]</code> gets the list <code>[1, 2, 3, 4]</code>, then <code>[1]</code> takes index 1 (the second item), which is 2.
+=== ex1 #9 pg=4 src=shot key=c
+What is the output of this code?
+<pre><code>class Counter:
+    def __init__(self):
+        self.count = 0
+    def add(self):
+        self.count += 1
+c = Counter()
+c.add()
+c.add()
+print(c.count)</code></pre>
+--- a
+0
+--- b
+1
+--- c
+2
+--- d
+Error
+--- e
+<code>count</code> starts at 0, and each call to <code>add()</code> adds 1. Two calls give 2.
+=== ex1 #10 pg=4 src=shot key=c
+Which of the following Python boolean expressions evaluates to <code>True</code>?
+--- a
+<code>(3 > 2) and (1 > 2)</code>
+--- b
+<code>(4 > 5) or (2 > 3)</code>
+--- c
+<code>(1 > 2) or (3 > 2)</code>
+--- d
+<code>(2 > 3) and (3 > 2)</code>
+--- e
+<code>or</code> needs only one <code>True</code> side: <code>False or True</code> = <code>True</code>. <code>and</code> needs both sides to be <code>True</code>.
+=== ex1 #11 pg=4 src=recall key=b
+What is the output of this code?
+<pre><code>print("a", "b", "c", end="-")</code></pre>
+--- a
+<code>abc-</code>
+--- b
+<code>a b c-</code>
+--- c
+<code>a b c</code>
+--- d
+<code>a-b-c-</code>
+--- e
+The items are separated by the default <code>sep=" "</code> (a space), and <code>end="-"</code> replaces the newline at the end.
+=== ex1 #12 pg=5 src=recall key=a
+If the user types <code>2</code>, what is the output of this code?
+<pre><code>x = input()
+print(x * 5)</code></pre>
+--- a
+<code>22222</code>
+--- b
+It raises a <code>TypeError</code>
+--- c
+2
+--- d
+10
+--- e
+<code>input()</code> always returns a string. A string × 5 repeats it: <code>"2" * 5</code> = <code>"22222"</code>. To get 10, use <code>int(input())</code>.
+=== ex1 #13 pg=5 src=recall key=a
+Before the Python Virtual Machine runs your code, what is it turned into?
+--- a
+Bytecode
+--- b
+Machine code
+--- c
+HTML
+--- d
+Assembly language
+--- e
+Python first compiles the source (<code>.py</code>) into bytecode (<code>.pyc</code>), and the Python Virtual Machine then runs that bytecode.
+=== ex1 #14 pg=5 src=recall key=d
+What is the file extension of a Jupyter notebook?
+--- a
+<code>.jpy</code>
+--- b
+<code>.nb</code>
+--- c
+<code>.py</code>
+--- d
+<code>.ipynb</code>
+--- e
+Jupyter notebooks are saved as <code>.ipynb</code> (IPython notebook).
+=== ex1 #15 pg=5 src=recall key=d
+Which part of the computer is responsible for executing instructions?
+--- a
+Keyboard
+--- b
+Memory
+--- c
+Device
+--- d
+CPU
+--- e
+The CPU (processor) fetches and executes instructions. Memory only stores data and programs.
+=== ex1 #16 pg=6 src=recall key=c
+What is the output of this code?
+<pre><code>import numpy as np
+a = np.array([9, 2, 5, 1, 6])
+print(a[a > 4])</code></pre>
+--- a
+<code>[2 1]</code>
+--- b
+<code>[9 2 5 1 6]</code>
+--- c
+<code>[9 5 6]</code>
+--- d
+<code>[True False True False True]</code>
+--- e
+<code>a > 4</code> makes a True/False mask, and <code>a[mask]</code> keeps only the values where it is <code>True</code> (boolean indexing).
+=== ex1 #17 pg=6 src=recall key=b
+Which Python collection stores data as key–value pairs?
+--- a
+tuple
+--- b
+dictionary
+--- c
+set
+--- d
+list
+--- e
+A dictionary maps keys to values, e.g. <code>{"name": "Ali"}</code>.
+=== ex1 #18 pg=6 src=recall key=d
+What is the output of this code?
+<pre><code>x = {"a": [1, 2, 3], "b": [4, 5, 6]}
+print(x["a"][1])</code></pre>
+--- a
+5
+--- b
+1
+--- c
+<code>[1, 2, 3]</code>
+--- d
+2
+--- e
+<code>x["a"]</code> is <code>[1, 2, 3]</code>, and index 1 is the second item: 2.
+=== ex1 #19 pg=6 src=recall key=a
+What is the output of this code?
+<pre><code>s = "PYTHON"
+print(s[1])</code></pre>
+--- a
+<code>Y</code>
+--- b
+<code>T</code>
+--- c
+<code>P</code>
+--- d
+It raises an <code>IndexError</code>
+--- e
+Indexing starts at 0: <code>P</code> is index 0, so index 1 is <code>Y</code>.
+=== ex1 #20 pg=7 src=recall key=b
+What is the output of this code?
+<pre><code>print("data".toUpper())</code></pre>
+--- a
+<code>Data</code>
+--- b
+It raises an <code>AttributeError</code>
+--- c
+<code>data</code>
+--- d
+<code>DATA</code>
+--- e
+Python strings have <code>.upper()</code>, not <code>toUpper()</code> (that name is from other languages). Calling a method that does not exist raises an <code>AttributeError</code>.
+=== ex1 #21 pg=7 src=recall key=c
+What is the main purpose of the <code>__init__</code> method in a class?
+--- a
+It makes the class inherit from another class
+--- b
+It deletes an object
+--- c
+It runs automatically when a new object is created, to set its starting attributes
+--- d
+It prints the object
+--- e
+<code>__init__</code> is the constructor: Python calls it automatically when you create an object, and it usually sets the attributes on <code>self</code>.
+=== ex2 #22 pg=8 src=shot key=c
+What is the rank of the matrix \(A = \begin{bmatrix} 8 & 1 \\ 3 & 2 \end{bmatrix}\)?
+--- a
+0
+--- b
+1
+--- c
+2
+--- d
+3
+--- e
+\(\det A = 8 \cdot 2 - 1 \cdot 3 = 13 \neq 0\), so both rows are independent and the rank is 2 (full rank).
+=== ex2 #23 pg=8 src=shot key=b
+Which of the following 2×2 matrices is symmetric?
+--- a
+\(\begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}\)
+--- b
+\(\begin{bmatrix} 3 & -5 \\ -5 & 8 \end{bmatrix}\)
+--- c
+\(\begin{bmatrix} 0 & 4 \\ -4 & 0 \end{bmatrix}\)
+--- d
+\(\begin{bmatrix} 6 & 1 \\ 7 & 6 \end{bmatrix}\)
+--- e
+Symmetric means \(A = A^T\): the entries mirror across the diagonal. Only the second matrix has the same value (−5) in both off-diagonal corners.
+=== ex2 #24 pg=8 src=shot key=b
+Which of the following pairs of vectors is linearly dependent?
+--- a
+\(u = (1, 0),\ v = (0, 1)\)
+--- b
+\(u = (2, 3),\ v = (4, 6)\)
+--- c
+\(u = (1, 2),\ v = (2, 1)\)
+--- d
+\(u = (3, 1),\ v = (1, 4)\)
+--- e
+(4, 6) = 2 × (2, 3), so one vector is a multiple of the other.
+=== ex2 #25 pg=8 src=shot key=a
+Consider the system \(2x - y = 1\) and \(3x + 4y = 5\). If it is written as \(Ax = b\), what is the coefficient matrix \(A\)?
+--- a
+\(\begin{bmatrix} 2 & -1 \\ 3 & 4 \end{bmatrix}\)
+--- b
+\(\begin{bmatrix} 2 & 1 \\ 3 & 4 \end{bmatrix}\)
+--- c
+\(\begin{bmatrix} 2 & -1 & 1 \\ 3 & 4 & 5 \end{bmatrix}\)
+--- d
+\(\begin{bmatrix} 2 & 3 \\ -1 & 4 \end{bmatrix}\)
+--- e
+Each row holds the coefficients of one equation, with signs: (2, −1) and (3, 4). The constants 1 and 5 go in \(b\), not in \(A\).
+=== ex2 #26 pg=9 src=shot key=b
+Given \(A = \begin{bmatrix} 1 & 2 \\ 3 & 6 \end{bmatrix}\) and \(b = (b_1, b_2)\), for which \(b\) is the system \(Ax = b\) consistent (has a solution)?
+--- a
+\(b = (2, 3)\)
+--- b
+\(b = (2, 6)\)
+--- c
+\(b = (1, 5)\)
+--- d
+\(b = (4, 8)\)
+--- e
+Row 2 = 3 × row 1, so a solution exists only if \(b_2 = 3b_1\). Only (2, 6) satisfies 6 = 3 × 2.
+=== ex2 #27 pg=9 src=shot key=b
+In least squares, which equations give the best approximate solution \(\hat{x}\) of \(Ax = b\)?
+--- a
+\(A\hat{x} = b\)
+--- b
+\(A^TA\hat{x} = A^Tb\)
+--- c
+\(AA^T\hat{x} = b\)
+--- d
+\(\hat{x} = A^Tb\)
+--- e
+These are the <b>normal equations</b>: \(A^TA\hat{x} = A^Tb\), so \(\hat{x} = (A^TA)^{-1}A^Tb\).
+=== ex2 #28 pg=9 src=shot key=b
+The method of Least Squares tries to find the minimum of which quantity?
+--- a
+Sum of errors
+--- b
+Sum of squared errors
+--- c
+Sum of absolute errors
+--- d
+Product of squared errors
+--- e
+Least squares minimises the <b>sum of squared errors</b> \(\sum (y_i - \hat{y}_i)^2\), the same idea as MSE.
+=== ex2 #29 pg=9 src=shot key=b
+In \(\mathbb{R}^3\), what is the standard basis vector \(e_2\)?
+--- a
+(1, 0, 0)
+--- b
+(0, 1, 0)
+--- c
+(0, 0, 1)
+--- d
+(1, 1, 0)
+--- e
+\(e_k\) has a 1 in position \(k\) and 0 elsewhere, so \(e_2 = (0, 1, 0)\).
+=== ex2 #30 pg=9 src=shot key=a
+What is the orthogonal projection of the point (0, 1, 3) onto the xy-plane?
+--- a
+(0, 1, 0)
+--- b
+(0, 0, 3)
+--- c
+(0, 1, 3)
+--- d
+(1, 0, 3)
+--- e
+Projecting onto the xy-plane keeps x and y and sets z to 0: (0, 1, 0).
+=== ex2 #31 pg=10 src=recall key=b
+What is the main benefit of putting a matrix in (row) echelon form?
+--- a
+It changes the solution of the system
+--- b
+It turns the matrix into an upper-triangular form, so the system is easy to solve by back substitution
+--- c
+It always makes the determinant 1
+--- d
+It makes the matrix symmetric
+--- e
+Row reduction creates zeros below the pivots (upper triangle). Then you can solve by back substitution and read off the rank. Row operations do <b>not</b> change the solution.
+=== ex2 #32 pg=10 src=recall key=d
+If A is 2×3 and B is 3×2, what is the size of AB?
+--- a
+Undefined
+--- b
+2×3
+--- c
+3×3
+--- d
+2×2
+--- e
+(2×3)(3×2): the inner sizes match (3 = 3), and the result takes the <b>outer</b> sizes, 2×2. (BA would be 3×3, so be careful with the order.)
+=== ex3 #33 pg=10 src=recall key=a
+What is the derivative of \(\sin x\)?
+--- a
+\(\cos x\)
+--- b
+\(\tan x\)
+--- c
+\(-\cos x\)
+--- d
+\(-\sin x\)
+--- e
+\((\sin x)' = \cos x\). (And \((\cos x)' = -\sin x\).)
+=== ex3 #34 pg=10 src=recall key=a
+What is the derivative of \((6x + 2)^3\)?
+--- a
+\(18(6x + 2)^2\)
+--- b
+\(18(6x + 2)^3\)
+--- c
+\(6(6x + 2)^3\)
+--- d
+\(3(6x + 2)^2\)
+--- e
+Chain rule: \(3(6x + 2)^2 \cdot 6 = 18(6x + 2)^2\). Do not forget to multiply by the inside's derivative (6).
+=== ex3 #35 pg=11 src=recall key=b
+What is the second derivative of \(f(x) = x^3 + 2x^2\)?
+--- a
+\(3x^2 + 4x\)
+--- b
+\(6x + 4\)
+--- c
+\(6\)
+--- d
+\(x^4\)
+--- e
+\(f'(x) = 3x^2 + 4x\), then differentiate again: \(f''(x) = 6x + 4\).
+=== ex3 #36 pg=11 src=recall key=c
+If \(f(x) = x^2 + 3x\), what is \(f'(2)\)?
+--- a
+10
+--- b
+4
+--- c
+7
+--- d
+5
+--- e
+First differentiate: \(f'(x) = 2x + 3\). Then substitute \(x = 2\): 4 + 3 = 7.
+=== ex3 #37 pg=11 src=recall key=c
+What is \(\int 2x\,dx\)?
+--- a
+\(\frac{x^2}{2} + C\)
+--- b
+\(2 + C\)
+--- c
+\(x^2 + C\)
+--- d
+\(2x^2 + C\)
+--- e
+Power rule: \(\int 2x\,dx = 2 \cdot \frac{x^2}{2} = x^2 + C\). Check: \((x^2)' = 2x\).
+=== ex3 #38 pg=11 src=recall key=d
+What is \(\lim_{x \to 3} (x^2 + 1)\)?
+--- a
+Does not exist
+--- b
+9
+--- c
+4
+--- d
+10
+--- e
+A polynomial is continuous, so just substitute \(x = 3\): 9 + 1 = 10.
+=== ex4 #39 pg=11 src=recall key=b
+A bag has 5 white balls and 3 red balls. If you pick one ball at random, what is P(red)?
+--- a
+1/3
+--- b
+3/8
+--- c
+5/8
+--- d
+3/5
+--- e
+P = favourable / total = 3 red out of 8 balls = 3/8.
+=== ex4 #40 pg=12 src=recall key=b
+A coin is tossed twice. What is the probability of getting at least one head?
+--- a
+1/4
+--- b
+3/4
+--- c
+1/2
+--- d
+1
+--- e
+Outcomes: HH, HT, TH, TT. Three of the four contain a head: 3/4 (or 1 − P(TT) = 1 − 1/4). If the question asks for <i>exactly</i> one head, the answer is 2/4 = 1/2.
+=== ex4 #41 pg=12 src=recall key=b
+What is the mode of 2, 4, 7, 4, 9, 4, 1?
+--- a
+7
+--- b
+4
+--- c
+9
+--- d
+4.43
+--- e
+The mode is the value that appears most often: 4 appears 3 times.
+=== ex4 #42 pg=12 src=recall key=b
+What is the range of 4, 2, 15, 7?
+--- a
+7
+--- b
+13
+--- c
+15
+--- d
+11
+--- e
+Range = max − min = 15 − 2 = 13.
+=== ex4 #43 pg=12 src=recall key=d
+The mean of 4 numbers is 6. Three of them are 4, 5 and 8. What is the fourth number?
+--- a
+5
+--- b
+6
+--- c
+17
+--- d
+7
+--- e
+Total = mean × count = 6 × 4 = 24. The three known numbers sum to 17, so the fourth is 24 − 17 = 7.
