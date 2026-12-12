@@ -23,7 +23,7 @@ if (!katex) throw new Error("vendor/katex/katex.min.js did not load");
 const errors = [];
 const err = (q, msg) => errors.push(`${q && q.id ? q.id : "?"}: ${msg}`);
 const ids = new Set();
-const TYPES = ["mcq", "tf", "short"], SRCS = ["assess", "past", "ai", "shot", "recall"], DIFFS = ["easy", "medium", "hard"];
+const TYPES = ["mcq", "tf", "short"], SRCS = ["assess", "past", "ai", "shot", "recall", "sqb"], DIFFS = ["easy", "medium", "hard"];
 const TAGS = ["b", "i", "sub", "sup", "code", "pre", "br", "u", "em", "strong", "span", "table", "tr", "td", "th"];
 let formulas = 0;
 

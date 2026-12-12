@@ -1,0 +1,4536 @@
+[
+ {
+  "id": "py1-s-2",
+  "ch": "py1",
+  "sub": null,
+  "q": "Yesterday a Colab notebook read a CSV file that you had uploaded to the runtime (not to Google Drive) and displayed a table. Today you reopen the notebook: the table is still visible, but running the cell again gives an error saying the file cannot be found. Why?",
+  "o": [
+   "The output was saved in the notebook; the file ended with the old runtime",
+   "Google Drive deletes every uploaded CSV file after one day",
+   "The CSV file was turned into byte code, so it cannot be read again",
+   "A cell's output can be shown only once, after which the file is locked"
+  ],
+  "a": 0,
+  "e": "The notebook file (<code>.ipynb</code>) stores cell outputs, so yesterday's table is still displayed. But files uploaded to the Colab runtime live on a temporary cloud machine. When that runtime shut down, the uploaded CSV was deleted with it. Today's new runtime does not have the file, so reading it fails.",
+  "from": "p2",
+  "their_id": "py-002",
+  "note": null
+ },
+ {
+  "id": "py1-s-4",
+  "ch": "py1",
+  "sub": null,
+  "q": "Why does the lecture say notebooks are well suited to machine learning and AI work?",
+  "o": [
+   "Notebooks fix errors automatically when cells run in the wrong order",
+   "Notebooks keep every trained model permanently on the runtime",
+   "Code, explanations and outputs can all be seen in a single window",
+   "Code in a notebook always runs faster than code in a script"
+  ],
+  "a": 2,
+  "e": "A notebook mixes code cells, text (Markdown) cells and their outputs (tables, plots) in one document. ML work is experimental, so seeing code, notes and results together makes it easy to explore and explain. Notebooks do not fix errors, keep models permanently, or run faster.",
+  "from": "p4",
+  "their_id": "py-004",
+  "note": null
+ },
+ {
+  "id": "py1-s-6",
+  "ch": "py1",
+  "sub": null,
+  "q": "Which statement about running cells in a notebook is correct?",
+  "o": [
+   "Clicking one cell always runs every cell in the notebook together",
+   "Markdown cells must be run first, or code cells will not work",
+   "Cells can run one by one in any order, so the run order matters",
+   "Each cell runs in its own separate Python, so cells share nothing"
+  ],
+  "a": 2,
+  "e": "You run cells individually, in whatever order you choose. All cells share one Python session (memory), so a variable created by one cell is visible to others. That is why the order in which you ran them, not their position on the page, decides the result.",
+  "from": "p6",
+  "their_id": "py-006",
+  "note": null
+ },
+ {
+  "id": "py1-s-9",
+  "ch": "py1",
+  "sub": null,
+  "q": "A team needs one small part of a program to run as fast as possible and is willing to accept code that is longer and harder to write. Based on the trade-off described in the lecture, which kind of language fits that part best?",
+  "o": [
+   "Any language, because all languages run at the same speed",
+   "A low-level language, because its code runs faster",
+   "A high-level language, because shorter code runs faster",
+   "Natural language, because the computer reads it most easily"
+  ],
+  "a": 1,
+  "e": "The trade-off: high-level languages are short and easy to write but run slower; low-level languages are longer and harder but closer to the machine, so they run faster. For a speed-critical part, choose low-level.",
+  "from": "p9",
+  "their_id": "py-009",
+  "note": null
+ },
+ {
+  "id": "py2-s-11",
+  "ch": "py2",
+  "sub": null,
+  "q": "Which expression computes 2 to the power of 3 (that is, 8) in Python?",
+  "o": [
+   "<code>2 ^ 3</code>",
+   "<code>2 ** 3</code>",
+   "<code>2 // 3</code>",
+   "<code>2 * 3</code>"
+  ],
+  "a": 1,
+  "e": "<code>**</code> is the exponent operator: <code>2 ** 3 = 8</code>. Careful: <code>^</code> is bitwise XOR (<code>2 ^ 3 = 1</code>), <code>//</code> is floor division (<code>2 // 3 = 0</code>), and <code>*</code> is multiplication (<code>6</code>).",
+  "from": "p11",
+  "their_id": "py-011",
+  "note": null
+ },
+ {
+  "id": "py2-s-13",
+  "ch": "py2",
+  "sub": null,
+  "q": "What does this code print?<pre><code>print(\"The answer is\", 42)</code></pre>",
+  "o": [
+   "<code>The answer is, 42</code>",
+   "<code>The answer is42</code>",
+   "An error, because 42 is not a string",
+   "<code>The answer is 42</code>"
+  ],
+  "a": 3,
+  "e": "<code>print()</code> accepts several values of any type, converts each to text, and separates them with one space (<code>sep=\" \"</code>). The comma separates arguments; it is not printed.",
+  "from": "p13",
+  "their_id": "py-013",
+  "note": null
+ },
+ {
+  "id": "py2-s-14",
+  "ch": "py2",
+  "sub": null,
+  "q": "Running this program shows the traceback below. What does the traceback tell you?<pre><code>1  Name = \"Aisha\"\n2  age = 20\n3  print(name, age)\n\nTraceback (most recent call last):\n  File \"greet.py\", line 3, in &lt;module&gt;\n    print(name, age)\n          ^^^^\nNameError: name 'name' is not defined. Did you mean: 'Name'?</code></pre>",
+  "o": [
+   "Line 1 is wrong, because names cannot start with a capital",
+   "Line 2 needs quotation marks around the 20",
+   "Line 3 uses <code>name</code>, but only <code>Name</code> was created",
+   "Line 3 cannot print a string and an int together"
+  ],
+  "a": 2,
+  "e": "Python names are case-sensitive: <code>Name</code> and <code>name</code> are different variables. Line 1 created <code>Name</code>, but line 3 asks for <code>name</code>, which does not exist, so Python raises <code>NameError</code> and even suggests <code>'Name'</code>.",
+  "from": "p14",
+  "their_id": "py-014",
+  "note": null
+ },
+ {
+  "id": "py2-s-18",
+  "ch": "py2",
+  "sub": null,
+  "q": "What does this code print?<pre><code>print(\"2026\".isnumeric(), \"-5\".isnumeric(), \"3.5\".isnumeric())</code></pre>",
+  "o": [
+   "<code>True False True</code>",
+   "<code>True True True</code>",
+   "<code>True True False</code>",
+   "<code>True False False</code>"
+  ],
+  "a": 3,
+  "e": "<code>isnumeric()</code> is <code>True</code> only if <b>every</b> character is a digit.<br>1. <code>\"2026\"</code> → all digits → <code>True</code><br>2. <code>\"-5\"</code> → <code>-</code> is not a digit → <code>False</code><br>3. <code>\"3.5\"</code> → <code>.</code> is not a digit → <code>False</code>",
+  "from": "p18",
+  "their_id": "py-018",
+  "note": null
+ },
+ {
+  "id": "py2-s-19",
+  "ch": "py2",
+  "sub": null,
+  "q": "Which statement about the quotation marks around a string is correct?",
+  "o": [
+   "Either kind of quote works, but both ends must match",
+   "Only double quotes can be used to create a string",
+   "A string may open with <code>\"</code> and close with <code>'</code>",
+   "Single quotes can hold only one character"
+  ],
+  "a": 0,
+  "e": "Python accepts <code>'text'</code> and <code>\"text\"</code> equally, but the closing quote must be the same kind as the opening one. Single-quoted strings can be any length.",
+  "from": "p19",
+  "their_id": "py-019",
+  "note": null
+ },
+ {
+  "id": "py2-s-90",
+  "ch": "py2",
+  "sub": null,
+  "q": "What will be the output of the following Python code:<pre><code>print(20//6)</code></pre>",
+  "o": [
+   "4",
+   "3",
+   "2",
+   "1",
+   "None of the above"
+  ],
+  "a": 1,
+  "e": "<code>//</code> is floor division: \\(20 / 6 \\approx 3.33\\), rounded down to <code>3</code>.",
+  "from": "Old exams (KAUST test bank) p.34 Q19",
+  "their_id": "py-090",
+  "note": null
+ },
+ {
+  "id": "py2-s-91",
+  "ch": "py2",
+  "sub": null,
+  "q": "Which of the following is not a valid Python data type?",
+  "o": [
+   "String",
+   "Integer",
+   "Float",
+   "Char"
+  ],
+  "a": 3,
+  "e": "Python has <code>str</code>, <code>int</code> and <code>float</code>, but no separate character type: a single character is just a string of length 1 (<code>\"a\"</code> is a <code>str</code>).",
+  "from": "Old exams (KAUST test bank) p.43 Q16",
+  "their_id": "py-091",
+  "note": null
+ },
+ {
+  "id": "py2-s-92",
+  "ch": "py2",
+  "sub": null,
+  "q": "What will be the output of the following Python code:<pre><code>print(29//6)</code></pre>",
+  "o": [
+   "5",
+   "4",
+   "3",
+   "2",
+   "None of the above"
+  ],
+  "a": 1,
+  "e": "\\(29 / 6 \\approx 4.83\\), and <code>//</code> rounds <b>down</b>, giving <code>4</code> (not 5).",
+  "from": "Old exams (KAUST test bank) p.44 Q17",
+  "their_id": "py-092",
+  "note": null
+ },
+ {
+  "id": "py2-s-93",
+  "ch": "py2",
+  "sub": null,
+  "q": "Which of the following is a valid variable name in Python?",
+  "o": [
+   "1variable",
+   "variable_name",
+   "variable-name",
+   "variable name"
+  ],
+  "a": 1,
+  "e": "Names may contain letters, digits and <code>_</code>, and cannot start with a digit. <code>1variable</code> starts with a digit, <code>-</code> would be read as minus, and a space splits it into two names.",
+  "from": "Old exams (KAUST test bank) p.44 Q18",
+  "their_id": "py-093",
+  "note": null
+ },
+ {
+  "id": "py2-s-94",
+  "ch": "py2",
+  "sub": null,
+  "q": "What will the expression <code>10 % 3</code> return?",
+  "o": [
+   "3",
+   "1",
+   "0",
+   "10"
+  ],
+  "a": 1,
+  "e": "<code>%</code> gives the remainder: \\(10 = 3 \\times 3 + 1\\), so <code>10 % 3</code> is <code>1</code>.",
+  "from": "Old exams (KAUST test bank) p.44 Q19",
+  "their_id": "py-094",
+  "note": null
+ },
+ {
+  "id": "py2-s-95",
+  "ch": "py2",
+  "sub": null,
+  "q": "Given <code>x = 5</code>, what will be the value of <code>x</code> after <code>x += 3</code>?",
+  "o": [
+   "5",
+   "8",
+   "3",
+   "15"
+  ],
+  "a": 1,
+  "e": "<code>x += 3</code> is shorthand for <code>x = x + 3</code>, so <code>x</code> becomes <code>5 + 3 = 8</code>.",
+  "from": "Old exams (KAUST test bank) p.47 Q27",
+  "their_id": "py-095",
+  "note": null
+ },
+ {
+  "id": "py2-s-96",
+  "ch": "py2",
+  "sub": null,
+  "q": "Given <code>a = \"Hello\"</code>, what will <code>a * 3</code> produce?",
+  "o": [
+   "HelloHelloHello",
+   "Hello3",
+   "Error",
+   "Hello"
+  ],
+  "a": 0,
+  "e": "Multiplying a string by an integer repeats it, with no spaces: <code>\"HelloHelloHello\"</code>. Only <code>\"Hello\" + 3</code> would be an error.",
+  "from": "Old exams (KAUST test bank) p.47 Q28",
+  "their_id": "py-096",
+  "note": null
+ },
+ {
+  "id": "py2-s-97",
+  "ch": "py2",
+  "sub": null,
+  "q": "What is the result of the expression <code>3 * (2 + 3)</code>?",
+  "o": [
+   "15",
+   "11",
+   "21",
+   "6"
+  ],
+  "a": 0,
+  "e": "Parentheses first: <code>2 + 3 = 5</code>, then <code>3 * 5 = 15</code>. (Without parentheses, <code>3 * 2 + 3</code> would be 9.)",
+  "from": "Old exams (KAUST test bank) p.48 Q29",
+  "their_id": "py-097",
+  "note": null
+ },
+ {
+  "id": "py2-s-98",
+  "ch": "py2",
+  "sub": null,
+  "q": "What is the result of the expression <code>7 // 3</code>?",
+  "o": [
+   "2.33",
+   "2",
+   "3",
+   "2.0"
+  ],
+  "a": 1,
+  "e": "<code>//</code> is integer (floor) division: \\(7/3 \\approx 2.33 \\to 2\\). Both operands are <code>int</code>, so the result is the <code>int</code> <code>2</code>, not <code>2.0</code>.",
+  "from": "Old exams (KAUST test bank) p.48 Q30",
+  "their_id": "py-098",
+  "note": null
+ },
+ {
+  "id": "py2-s-99",
+  "ch": "py2",
+  "sub": null,
+  "q": "What will the following code output: <code>print(\"Hello \" + \"World\")</code>?",
+  "o": [
+   "Hello World",
+   "HelloWorld",
+   "Hello+World",
+   "Error"
+  ],
+  "a": 0,
+  "e": "<code>+</code> joins (concatenates) strings. The space is already inside <code>\"Hello \"</code>, so the result is <code>Hello World</code>.",
+  "from": "Old exams (KAUST test bank) p.50 Q36",
+  "their_id": "py-099",
+  "note": null
+ },
+ {
+  "id": "py2-s-100",
+  "ch": "py2",
+  "sub": null,
+  "q": "What will be the output of the following code: <code>print(\"Hello {name}\".format(name=\"World\"))</code>?",
+  "o": [
+   "Hello World",
+   "Hello {name}",
+   "Hello {World}",
+   "Error"
+  ],
+  "a": 0,
+  "e": "<code>.format()</code> replaces each <code>{placeholder}</code> with the matching argument, so <code>{name}</code> becomes <code>World</code> and the braces disappear.",
+  "from": "Old exams (KAUST test bank) p.51 Q41 (also Collections Q37)",
+  "their_id": "py-100",
+  "note": null
+ },
+ {
+  "id": "py2-s-101",
+  "ch": "py2",
+  "sub": null,
+  "q": "What does this code print?<pre><code>print(17 % 5, 2 ** 3, 10 // 3)</code></pre>",
+  "o": [
+   "3 6 3.33",
+   "2 8 3",
+   "2 6 3",
+   "3 8 3"
+  ],
+  "a": 1,
+  "e": "1. <code>17 % 5</code> → remainder <code>2</code><br>2. <code>2 ** 3</code> → power, <code>8</code> (not \\(2 \\times 3\\))<br>3. <code>10 // 3</code> → floor division, <code>3</code>",
+  "from": "SEVENTEEN test bank (Python) Q2",
+  "their_id": "py-101",
+  "note": null
+ },
+ {
+  "id": "py2-s-105",
+  "ch": "py2",
+  "sub": null,
+  "q": "The user types 20 and presses Enter. What does this code print?<pre><code>age = input(\"Enter your age: \")\nprint(type(age), age == 20)</code></pre>",
+  "o": [
+   "&lt;class 'int'&gt; True",
+   "&lt;class 'str'&gt; False",
+   "&lt;class 'str'&gt; True",
+   "&lt;class 'int'&gt; False"
+  ],
+  "a": 1,
+  "e": "<code>input()</code> always returns a string, so <code>age</code> is <code>\"20\"</code>. A string is never equal to the integer <code>20</code>, so the comparison is <code>False</code>. Use <code>int(input(...))</code> to get a number.",
+  "from": "SEVENTEEN test bank (Python) Q6",
+  "their_id": "py-105",
+  "note": null
+ },
+ {
+  "id": "py2-s-106",
+  "ch": "py2",
+  "sub": null,
+  "q": "What happens when this code runs?<pre><code>price_text = \"3.5\"\nprice = int(price_text)\nprint(price * 2)</code></pre>",
+  "o": [
+   "It prints 7",
+   "It prints 6",
+   "It raises a ValueError",
+   "It raises a TypeError"
+  ],
+  "a": 2,
+  "e": "<code>int()</code> can convert <code>\"3\"</code> but not a string that contains a decimal point, so <code>int(\"3.5\")</code> raises <b>ValueError</b> (right type, invalid value). <code>int(float(\"3.5\"))</code> would give 3.",
+  "from": "SEVENTEEN test bank (Python) Q7",
+  "their_id": "py-106",
+  "note": null
+ },
+ {
+  "id": "py2-s-107",
+  "ch": "py2",
+  "sub": null,
+  "q": "What is the output of the following Python code: <code>print(10 // 3)</code>?",
+  "o": [
+   "2",
+   "3",
+   "4",
+   "3.33"
+  ],
+  "a": 1,
+  "e": "\\(10 / 3 \\approx 3.33\\), and <code>//</code> rounds down to the integer <code>3</code>.",
+  "from": "Collections questions Q1",
+  "their_id": "py-107",
+  "note": null
+ },
+ {
+  "id": "py2-s-108",
+  "ch": "py2",
+  "sub": null,
+  "q": "Which of the following operators performs integer division in Python?",
+  "o": [
+   "<code>/</code>",
+   "<code>//</code>",
+   "<code>%</code>",
+   "<code>*</code>"
+  ],
+  "a": 1,
+  "e": "<code>//</code> is floor (integer) division. <code>/</code> always gives a float (<code>7/2 = 3.5</code>), <code>%</code> gives the remainder, and <code>*</code> multiplies.",
+  "from": "Collections questions Q2",
+  "their_id": "py-108",
+  "note": null
+ },
+ {
+  "id": "py2-s-109",
+  "ch": "py2",
+  "sub": null,
+  "q": "What is the result of <code>print(len(\"hello world\"))</code>?",
+  "o": [
+   "11",
+   "12",
+   "10",
+   "5"
+  ],
+  "a": 0,
+  "e": "<code>len</code> counts every character, including the space: 5 + 1 + 5 = 11.",
+  "from": "Collections questions Q5",
+  "their_id": "py-109",
+  "note": null
+ },
+ {
+  "id": "py2-s-110",
+  "ch": "py2",
+  "sub": null,
+  "q": "What appears in the output window when <code>print(\"Hello World!\")</code> executes?",
+  "o": [
+   "Nothing (Runtime Error)",
+   "\"Hello World!\"",
+   "Hello World!",
+   "Syntax Error"
+  ],
+  "a": 2,
+  "e": "The quotes only mark where the string starts and ends in the code; <code>print</code> shows the text itself, without quotes: <code>Hello World!</code>.",
+  "from": "Collections questions Q6",
+  "their_id": "py-110",
+  "note": "Review note from the source bank: The source answer key says (b) \"Hello World!\" (with quotes). print() does not show the quotes, so the answer here is (c). Please double-check against your course."
+ },
+ {
+  "id": "py2-s-111",
+  "ch": "py2",
+  "sub": null,
+  "q": "How can you determine the type of a variable in Python?",
+  "o": [
+   "Print the value",
+   "Use the type() function",
+   "Use the typeof operator",
+   "Look at the declaration"
+  ],
+  "a": 1,
+  "e": "<code>type(x)</code> returns the type, e.g. <code>type(5)</code> → <code>&lt;class 'int'&gt;</code>. <code>typeof</code> is JavaScript, and Python has no type declarations to look at.",
+  "from": "Collections questions Q7",
+  "their_id": "py-111",
+  "note": null
+ },
+ {
+  "id": "py2-s-112",
+  "ch": "py2",
+  "sub": null,
+  "q": "What value is printed by <code>print(int(53.785))</code>?",
+  "o": [
+   "54",
+   "53",
+   "53.785",
+   "Error"
+  ],
+  "a": 1,
+  "e": "<code>int()</code> on a float <b>truncates</b> (drops the decimal part) — it does not round. So <code>int(53.785)</code> is <code>53</code>. (<code>round(53.785)</code> would give 54.)",
+  "from": "Collections questions Q8",
+  "their_id": "py-112",
+  "note": null
+ },
+ {
+  "id": "py2-s-113",
+  "ch": "py2",
+  "sub": null,
+  "q": "What is printed by the following code?<pre><code>day = \"Thursday\"; day = 32.5; day = 19;\nprint(day)</code></pre>",
+  "o": [
+   "Thursday",
+   "32.5",
+   "19",
+   "Error"
+  ],
+  "a": 2,
+  "e": "A variable keeps only its latest value, and Python allows changing its type (dynamic typing). The last assignment is <code>day = 19</code>.",
+  "from": "Collections questions Q9",
+  "their_id": "py-113",
+  "note": null
+ },
+ {
+  "id": "py2-s-114",
+  "ch": "py2",
+  "sub": null,
+  "q": "What is printed by: <code>s = \"python rocks\"; print(s[3:8])</code>?",
+  "o": [
+   "python",
+   "rocks",
+   "hon r",
+   "hon ro"
+  ],
+  "a": 2,
+  "e": "Indices 3 to 7 (8 excluded): <code>h</code>(3) <code>o</code>(4) <code>n</code>(5) space(6) <code>r</code>(7) → <code>\"hon r\"</code>.",
+  "from": "Collections questions Q11",
+  "their_id": "py-114",
+  "note": null
+ },
+ {
+  "id": "py2-s-115",
+  "ch": "py2",
+  "sub": null,
+  "q": "What does <code>\"hello\".upper()</code> do?",
+  "o": [
+   "Capitalizes the first letter only",
+   "Converts all letters to uppercase",
+   "Reverses the string",
+   "Counts uppercase letters"
+  ],
+  "a": 1,
+  "e": "<code>upper()</code> returns a new string with every letter in uppercase: <code>\"HELLO\"</code>. Capitalizing only the first letter is <code>capitalize()</code>.",
+  "from": "Collections questions Q17",
+  "their_id": "py-115",
+  "note": null
+ },
+ {
+  "id": "py2-s-116",
+  "ch": "py2",
+  "sub": null,
+  "q": "What does <code>\"python\".find(\"o\")</code> return?",
+  "o": [
+   "0",
+   "4",
+   "-1",
+   "1"
+  ],
+  "a": 1,
+  "e": "<code>find</code> returns the index of the first match: p(0) y(1) t(2) h(3) <b>o(4)</b>. It returns <code>-1</code> only when the text is not found.",
+  "from": "Collections questions Q18",
+  "their_id": "py-116",
+  "note": null
+ },
+ {
+  "id": "py2-s-117",
+  "ch": "py2",
+  "sub": null,
+  "q": "Which method checks if a string contains only numbers?",
+  "o": [
+   "isdigit()",
+   "isnumber()",
+   "isalpha()",
+   "to_int()"
+  ],
+  "a": 0,
+  "e": "<code>\"2026\".isdigit()</code> → <code>True</code>. <code>isalpha()</code> checks for letters only; <code>isnumber()</code> and <code>to_int()</code> do not exist.",
+  "from": "Collections questions Q19",
+  "their_id": "py-117",
+  "note": null
+ },
+ {
+  "id": "py2-s-118",
+  "ch": "py2",
+  "sub": null,
+  "q": "Which type of error can be handled using try/except?",
+  "o": [
+   "Syntax errors",
+   "Runtime errors",
+   "Logic errors",
+   "Compilation errors"
+  ],
+  "a": 1,
+  "e": "<code>try/except</code> catches exceptions raised <b>while the program runs</b> (ZeroDivisionError, ValueError…). A syntax error stops the file before it runs, and a logic error raises nothing to catch.",
+  "from": "Collections questions Q33",
+  "their_id": "py-118",
+  "note": null
+ },
+ {
+  "id": "py2-s-119",
+  "ch": "py2",
+  "sub": null,
+  "q": "What happens if an error occurs in the try block?",
+  "o": [
+   "The program crashes immediately",
+   "The code in the except block is executed",
+   "The code restarts",
+   "The error is ignored completely"
+  ],
+  "a": 1,
+  "e": "Python stops the rest of the <code>try</code> block and jumps to the matching <code>except</code> block; then the program continues after it.",
+  "from": "Collections questions Q34",
+  "their_id": "py-119",
+  "note": null
+ },
+ {
+  "id": "py2-s-120",
+  "ch": "py2",
+  "sub": null,
+  "q": "What data type is returned by <code>input()</code> in Python 3?",
+  "o": [
+   "int",
+   "str",
+   "float",
+   "list"
+  ],
+  "a": 1,
+  "e": "<code>input()</code> always returns a <code>str</code>, even if the user types digits. Convert with <code>int()</code> or <code>float()</code> when you need a number.",
+  "from": "Collections questions Q77",
+  "their_id": "py-120",
+  "note": null
+ },
+ {
+  "id": "py2-s-121",
+  "ch": "py2",
+  "sub": null,
+  "q": "Which statement is used to handle exceptions effectively?",
+  "o": [
+   "if/else",
+   "try/except",
+   "do/catch",
+   "check/error"
+  ],
+  "a": 1,
+  "e": "Python handles exceptions with <code>try/except</code>. <code>if/else</code> is for conditions; <code>do/catch</code> and <code>check/error</code> are not Python.",
+  "from": "Collections questions Q79",
+  "their_id": "py-121",
+  "note": null
+ },
+ {
+  "id": "py2-s-122",
+  "ch": "py2",
+  "sub": null,
+  "q": "How do you comment a single line in Python?",
+  "o": [
+   "<code>//</code>",
+   "<code>/* */</code>",
+   "<code>#</code>",
+   "<code>&lt;!-- --&gt;</code>"
+  ],
+  "a": 2,
+  "e": "Python comments start with <code>#</code>. <code>//</code> is floor division in Python (a comment in C/Java/JS), <code>/* */</code> is C-style and <code>&lt;!-- --&gt;</code> is HTML.",
+  "from": "Collections questions Q94",
+  "their_id": "py-122",
+  "note": null
+ },
+ {
+  "id": "py2-s-123",
+  "ch": "py2",
+  "sub": null,
+  "q": "What is the output of <code>print(3 ** 2)</code>?",
+  "o": [
+   "6",
+   "9",
+   "5",
+   "32"
+  ],
+  "a": 1,
+  "e": "<code>**</code> is exponentiation: \\(3^2 = 9\\). (<code>3 * 2</code> would be 6.)",
+  "from": "Collections questions Q124",
+  "their_id": "py-123",
+  "note": null
+ },
+ {
+  "id": "py2-s-124",
+  "ch": "py2",
+  "sub": null,
+  "q": "What is the result of <code>'abc' + 'def'</code>?",
+  "o": [
+   "'abcdef'",
+   "'abc def'",
+   "Error",
+   "['abc', 'def']"
+  ],
+  "a": 0,
+  "e": "<code>+</code> concatenates strings directly, with no space added: <code>'abcdef'</code>.",
+  "from": "Collections questions Q133",
+  "their_id": "py-124",
+  "note": null
+ },
+ {
+  "id": "py2-s-125",
+  "ch": "py2",
+  "sub": null,
+  "q": "Which is NOT a valid variable name?",
+  "o": [
+   "my_var",
+   "var2",
+   "2var",
+   "_var"
+  ],
+  "a": 2,
+  "e": "A variable name cannot start with a digit. Starting with <code>_</code> and containing digits later are both allowed.",
+  "from": "Collections questions Q134",
+  "their_id": "py-125",
+  "note": null
+ },
+ {
+  "id": "py2-s-126",
+  "ch": "py2",
+  "sub": null,
+  "q": "What does <code>\\n</code> represent in a string?",
+  "o": [
+   "New tab",
+   "New line",
+   "Null character",
+   "Number"
+  ],
+  "a": 1,
+  "e": "<code>\\n</code> is the newline escape: <code>print(\"a\\nb\")</code> prints <code>a</code> and <code>b</code> on separate lines. A tab is <code>\\t</code>.",
+  "from": "Collections questions Q139",
+  "their_id": "py-126",
+  "note": null
+ },
+ {
+  "id": "py2-s-127",
+  "ch": "py2",
+  "sub": null,
+  "q": "What is a \"syntax error\"?",
+  "o": [
+   "The code runs but gives wrong results",
+   "The code violates the grammar rules of the language",
+   "The computer runs out of memory",
+   "Division by zero"
+  ],
+  "a": 1,
+  "e": "A syntax error means Python cannot even parse the code (missing colon, unclosed quote…), so nothing runs. Wrong results are a logic error; division by zero is a runtime error.",
+  "from": "Collections questions Q147",
+  "their_id": "py-127",
+  "note": null
+ },
+ {
+  "id": "py3-s-23",
+  "ch": "py3",
+  "sub": null,
+  "q": "What does this code print?<pre><code>grades = {\"Aisha\": 88, \"Omar\": 92}\nprint(\"Aisha\" in grades, 88 in grades, 88 in grades.values())</code></pre>",
+  "o": [
+   "<code>True False True</code>",
+   "<code>False False True</code>",
+   "<code>True True True</code>",
+   "<code>True True False</code>"
+  ],
+  "a": 0,
+  "e": "<code>in</code> on a dictionary checks <b>keys</b> only.<br>- <code>\"Aisha\" in grades</code> → key exists → <code>True</code><br>- <code>88 in grades</code> → 88 is a value, not a key → <code>False</code><br>- <code>88 in grades.values()</code> → <code>True</code>",
+  "from": "p23",
+  "their_id": "py-023",
+  "note": null
+ },
+ {
+  "id": "py3-s-24",
+  "ch": "py3",
+  "sub": null,
+  "q": "What does this code print?<pre><code>scores = [88, 92, 75]\nscores[0] = 95\nprint(scores)</code></pre>",
+  "o": [
+   "<code>[88, 92, 75]</code>",
+   "<code>[95, 88, 92, 75]</code>",
+   "<code>[95, 92, 75]</code>",
+   "A <code>TypeError</code> is raised"
+  ],
+  "a": 2,
+  "e": "Lists are mutable. <code>scores[0] = 95</code> <b>replaces</b> the element at index 0 (it does not insert), so the list becomes <code>[95, 92, 75]</code>.",
+  "from": "p24",
+  "their_id": "py-024",
+  "note": null
+ },
+ {
+  "id": "py3-s-26",
+  "ch": "py3",
+  "sub": null,
+  "q": "Which line makes <code>b</code> a separate copy of the list <code>a</code>, so that later changes to <code>b</code> do not show up in <code>a</code>?",
+  "o": [
+   "<code>b = a.copy()</code>",
+   "<code>b = a</code>",
+   "<code>b = [a]</code>",
+   "<code>b = a.sort()</code>"
+  ],
+  "a": 0,
+  "e": "<code>a.copy()</code> creates a new list with the same items. <code>b = a</code> only makes a second name for the <b>same</b> list. <code>[a]</code> is a new list that contains <code>a</code> itself, and <code>a.sort()</code> sorts <code>a</code> in place and returns <code>None</code>.",
+  "from": "p26",
+  "their_id": "py-026",
+  "note": null
+ },
+ {
+  "id": "py3-s-27",
+  "ch": "py3",
+  "sub": null,
+  "q": "What does this code print?<pre><code>grades = {\"Aisha\": 88, \"Omar\": 92}\na = grades.get(\"Aisha\")\nb = grades.get(\"Sara\")\nc = grades.get(\"Sara\", 0)\nprint(a, b, c)</code></pre>",
+  "o": [
+   "<code>88 None None</code>",
+   "<code>88 0 0</code>",
+   "Line 3 raises a <code>KeyError</code>",
+   "<code>88 None 0</code>"
+  ],
+  "a": 3,
+  "e": "<code>get(key)</code> never raises <code>KeyError</code>. It returns the value if the key exists, otherwise <code>None</code>, or the default you pass.<br>- <code>a = 88</code><br>- <code>b = None</code> (no <code>\"Sara\"</code>)<br>- <code>c = 0</code> (default given)",
+  "from": "p27",
+  "their_id": "py-027",
+  "note": null
+ },
+ {
+  "id": "py3-s-131",
+  "ch": "py3",
+  "sub": null,
+  "q": "What is the difference between shallow and deep copies in Python?",
+  "o": [
+   "Shallow copies create a new object, but do not copy the elements within the object, while deep copies copy the object and the elements within it.",
+   "Shallow copies create a new object and copy the elements within the object, while deep copies do not copy the elements within the object.",
+   "Shallow copies and deep copies are the same.",
+   "There is no difference between shallow and deep copies."
+  ],
+  "a": 0,
+  "e": "A shallow copy (<code>a.copy()</code>, <code>a[:]</code>) makes a new outer list that still points to the <b>same</b> inner objects, so changing a nested list shows up in both. <code>copy.deepcopy(a)</code> also copies the nested objects, so the two are fully independent.",
+  "from": "Old exams (KAUST test bank) p.22",
+  "their_id": "py-131",
+  "note": null
+ },
+ {
+  "id": "py3-s-132",
+  "ch": "py3",
+  "sub": null,
+  "q": "What will be the output of the following Python code:<pre><code>x = [\"cat\", \"dog\", \"elephant\"]\nprint(x[1])</code></pre>",
+  "o": [
+   "cat",
+   "dog",
+   "elephant",
+   "All of the above",
+   "None of the above"
+  ],
+  "a": 1,
+  "e": "Indexing starts at 0: <code>x[0]</code> is \"cat\", <code>x[1]</code> is \"dog\". <code>print</code> shows the string without quotes.",
+  "from": "Old exams (KAUST test bank) p.36 Q23",
+  "their_id": "py-132",
+  "note": null
+ },
+ {
+  "id": "py3-s-133",
+  "ch": "py3",
+  "sub": null,
+  "q": "Given <code>a = [1,2,3,4,5]</code> and <code>b = a</code>, if you execute <code>b[2] = 10</code>, what will be the value of <code>a[2]</code>?",
+  "o": [
+   "3",
+   "10",
+   "Error",
+   "None"
+  ],
+  "a": 1,
+  "e": "<code>b = a</code> does not copy the list: both names refer to the <b>same</b> list object. Changing <code>b[2]</code> changes <code>a[2]</code> too. Use <code>a.copy()</code> or <code>a[:]</code> to get an independent copy.",
+  "from": "Old exams (KAUST test bank) p.51 Q40",
+  "their_id": "py-133",
+  "note": null
+ },
+ {
+  "id": "py3-s-134",
+  "ch": "py3",
+  "sub": null,
+  "q": "Given <code>nums = [10, 20, 30, 40, 50]</code>, which line makes <code>sub = [20, 30, 40]</code>?",
+  "o": [
+   "<code>nums[2:5]</code>",
+   "<code>nums[1:4]</code>",
+   "<code>nums[1:3]</code>",
+   "<code>nums[1:5:2]</code>"
+  ],
+  "a": 1,
+  "e": "In <code>list[start:stop]</code> the start is included and the stop is not. <code>[1:4]</code> takes indices 1, 2, 3 → 20, 30, 40. (<code>[2:5]</code> → [30, 40, 50]; <code>[1:3]</code> → [20, 30]; <code>[1:5:2]</code> → [20, 40].)",
+  "from": "Review PDF (slides-matched), Python Q3",
+  "their_id": "py-134",
+  "note": null
+ },
+ {
+  "id": "py3-s-135",
+  "ch": "py3",
+  "sub": null,
+  "q": "What does this print?<pre><code>print([1, 2] * 3)</code></pre>",
+  "o": [
+   "Error",
+   "(1, 2, 1, 2, 1, 2)",
+   "[3, 6]",
+   "[1, 2, 1, 2, 1, 2]"
+  ],
+  "a": 3,
+  "e": "Multiplying a list by an integer <b>repeats</b> it; it does not multiply the values (that would need NumPy). The result is still a list, not a tuple.",
+  "from": "Review PDF (slides-matched), Python Q4",
+  "their_id": "py-135",
+  "note": null
+ },
+ {
+  "id": "py3-s-136",
+  "ch": "py3",
+  "sub": null,
+  "q": "What does this print?<pre><code>print({'a': 1}.keys())</code></pre>",
+  "o": [
+   "<code>{'a'}</code>",
+   "<code>dict_keys(['a'])</code>"
+  ],
+  "a": 1,
+  "e": "<code>keys()</code> returns a special view object, <code>dict_keys</code>, which prints as <code>dict_keys(['a'])</code>. It is not a set or a list; use <code>list(d.keys())</code> if you need a list.",
+  "from": "Review PDF (slides-matched), Python Q8",
+  "their_id": "py-136",
+  "note": "Only two options are shown in the source."
+ },
+ {
+  "id": "py3-s-140",
+  "ch": "py3",
+  "sub": null,
+  "q": "Which line raises a TypeError when creating dictionary keys?",
+  "o": [
+   "<code>d[\"name\"] = \"Aisha\"</code>",
+   "<code>d[2026] = \"year\"</code>",
+   "<code>d[(3, 7)] = \"point\"</code>",
+   "<code>d[[3, 7]] = \"point\"</code>"
+  ],
+  "a": 3,
+  "e": "Dictionary keys must be hashable (immutable). Strings, numbers and tuples are fine, but a list is mutable → <code>TypeError: unhashable type: 'list'</code>.",
+  "from": "SEVENTEEN test bank (Python) Q14",
+  "their_id": "py-140",
+  "note": null
+ },
+ {
+  "id": "py3-s-142",
+  "ch": "py3",
+  "sub": null,
+  "q": "What is printed by the following code?<pre><code>alist = [3, 67, \"cat\", [56, 57, \"dog\"], [], 3.14, False]\nprint(alist[4:])</code></pre>",
+  "o": [
+   "[[], 3.14, False]",
+   "[[], 3.14]",
+   "[[56, 57, \"dog\"], [], 3.14, False]",
+   "Error"
+  ],
+  "a": 0,
+  "e": "Count indices: 0→3, 1→67, 2→\"cat\", 3→[56, 57, \"dog\"], <b>4→[]</b>, 5→3.14, 6→False. <code>[4:]</code> runs from index 4 to the end.",
+  "from": "Collections questions Q12",
+  "their_id": "py-142",
+  "note": null
+ },
+ {
+  "id": "py3-s-143",
+  "ch": "py3",
+  "sub": null,
+  "q": "What is the type of <code>m</code> in: <code>l = ['w', '7', 0, 9]; m = l[1:2]</code>?",
+  "o": [
+   "string",
+   "integer",
+   "list",
+   "tuple"
+  ],
+  "a": 2,
+  "e": "Slicing a list always returns a <b>list</b>, even with one element: <code>m</code> is <code>['7']</code>. Indexing (<code>l[1]</code>) would give the string <code>'7'</code>.",
+  "from": "Collections questions Q13",
+  "their_id": "py-143",
+  "note": null
+ },
+ {
+  "id": "py3-s-144",
+  "ch": "py3",
+  "sub": null,
+  "q": "What is the purpose of the <code>.sort()</code> method?",
+  "o": [
+   "To reverse a list",
+   "To sort a list in ascending order inplace",
+   "To return a sorted copy of the list",
+   "To shuffle the list"
+  ],
+  "a": 1,
+  "e": "<code>list.sort()</code> reorders the list itself (ascending by default) and returns <code>None</code>. A sorted <b>copy</b> comes from <code>sorted(list)</code>.",
+  "from": "Collections questions Q23",
+  "their_id": "py-144",
+  "note": null
+ },
+ {
+  "id": "py3-s-145",
+  "ch": "py3",
+  "sub": null,
+  "q": "How does a set differ from a list?",
+  "o": [
+   "A set is ordered",
+   "A set allows duplicates",
+   "A set is unordered and unique",
+   "A set is immutable"
+  ],
+  "a": 2,
+  "e": "A set has no order (no indexing) and keeps each value once: <code>{1, 1, 2}</code> → <code>{1, 2}</code>. Sets are mutable (<code>add</code>, <code>remove</code>); the immutable version is <code>frozenset</code>.",
+  "from": "Collections questions Q24",
+  "their_id": "py-145",
+  "note": null
+ },
+ {
+  "id": "py3-s-146",
+  "ch": "py3",
+  "sub": null,
+  "q": "How do you access the value associated with key <code>'A'</code> in dictionary <code>d = {'A': 1, 'B': 2}</code>?",
+  "o": [
+   "<code>d</code>",
+   "<code>d['A']</code>",
+   "<code>d.get(1)</code>",
+   "<code>d.A</code>"
+  ],
+  "a": 1,
+  "e": "Use square brackets with the key: <code>d['A']</code> → <code>1</code>. <code>d.get(1)</code> looks for the key <code>1</code> (returns <code>None</code>), and <code>d.A</code> is attribute syntax, which dictionaries do not support.",
+  "from": "Collections questions Q78",
+  "their_id": "py-146",
+  "note": null
+ },
+ {
+  "id": "py3-s-147",
+  "ch": "py3",
+  "sub": null,
+  "q": "Which of the following is an immutable data type in Python?",
+  "o": [
+   "List",
+   "Dictionary",
+   "Set",
+   "Tuple"
+  ],
+  "a": 3,
+  "e": "A tuple cannot be changed after creation. Lists, dictionaries and sets can all be modified in place.",
+  "from": "Collections questions Q103",
+  "their_id": "py-147",
+  "note": null
+ },
+ {
+  "id": "py3-s-148",
+  "ch": "py3",
+  "sub": null,
+  "q": "Which Python error occurs if you try to access a key that doesn't exist in a dictionary?",
+  "o": [
+   "IndexError",
+   "ValueError",
+   "KeyError",
+   "NameError"
+  ],
+  "a": 2,
+  "e": "A missing dictionary key raises <b>KeyError</b>. IndexError is for list/tuple positions out of range. Use <code>d.get(key)</code> to get <code>None</code> instead of an error.",
+  "from": "Collections questions Q117",
+  "their_id": "py-148",
+  "note": null
+ },
+ {
+  "id": "py3-s-149",
+  "ch": "py3",
+  "sub": null,
+  "q": "How do you remove the last item from a list?",
+  "o": [
+   "<code>list.remove_last()</code>",
+   "<code>list.pop()</code>",
+   "<code>list.delete(-1)</code>",
+   "<code>list.end()</code>"
+  ],
+  "a": 1,
+  "e": "<code>pop()</code> with no argument removes and returns the last item. (<code>pop(0)</code> removes the first.) The other methods do not exist.",
+  "from": "Collections questions Q118",
+  "their_id": "py-149",
+  "note": null
+ },
+ {
+  "id": "py3-s-150",
+  "ch": "py3",
+  "sub": null,
+  "q": "Can a tuple be a dictionary key?",
+  "o": [
+   "Yes, because it is immutable",
+   "No, because it is a sequence",
+   "Yes, but only if empty",
+   "No, never"
+  ],
+  "a": 0,
+  "e": "Keys must be hashable, and tuples are immutable, so <code>d[(3, 7)] = \"point\"</code> works. (Exception: a tuple that contains a list is not hashable.)",
+  "from": "Collections questions Q123",
+  "their_id": "py-150",
+  "note": null
+ },
+ {
+  "id": "py3-s-151",
+  "ch": "py3",
+  "sub": null,
+  "q": "What is the value of <code>len({'a': 1, 'b': 2})</code>?",
+  "o": [
+   "1",
+   "2",
+   "4",
+   "0"
+  ],
+  "a": 1,
+  "e": "<code>len</code> of a dictionary counts its key–value <b>pairs</b>: there are 2.",
+  "from": "Collections questions Q135",
+  "their_id": "py-151",
+  "note": null
+ },
+ {
+  "id": "py3-s-152",
+  "ch": "py3",
+  "sub": null,
+  "q": "Can you modify a tuple after creation?",
+  "o": [
+   "Yes",
+   "No",
+   "Only if it contains a list",
+   "Only using special methods"
+  ],
+  "a": 1,
+  "e": "Tuples are immutable: <code>t[0] = 5</code> raises a TypeError. (A list *inside* a tuple can still change, but the tuple itself — which objects it holds — cannot.)",
+  "from": "Collections questions Q156",
+  "their_id": "py-152",
+  "note": null
+ },
+ {
+  "id": "py3-s-376",
+  "ch": "py3",
+  "sub": null,
+  "q": "A data scientist processes hierarchical data. What is the output?<pre><code>data = {\n    'level1': {\n        'level2a': {'value': 10},\n        'level2b': {'value': 20}\n    }\n}\nresult = sum(v['value'] for k, v in data['level1'].items())\nprint(result)</code></pre>",
+  "o": [
+   "10",
+   "20",
+   "30",
+   "40"
+  ],
+  "a": 2,
+  "e": "<code>data['level1']</code> has two inner dictionaries; their <code>'value'</code> entries are 10 and 20, and <code>sum</code> adds them: 30.",
+  "from": "KA AI Mock Placement Exam Q18",
+  "their_id": "py-376",
+  "note": null
+ },
+ {
+  "id": "py4-s-32",
+  "ch": "py4",
+  "sub": null,
+  "q": "The rule is: a discount needs a card, and the person must also be a member or older than 65. Which condition matches this rule?",
+  "o": [
+   "<code>is_member and age &gt; 65 or has_card</code>",
+   "<code>is_member or (age &gt; 65 and has_card)</code>",
+   "<code>(is_member or age &gt; 65) and has_card</code>",
+   "<code>is_member or age &gt; 65 and has_card</code>"
+  ],
+  "a": 2,
+  "e": "The card is always required, and it is combined with (member <b>or</b> over 65). <code>and</code> binds tighter than <code>or</code>, so parentheses are needed: <code>(is_member or age &gt; 65) and has_card</code>. Options B and D give a discount to any member without a card.",
+  "from": "p32",
+  "their_id": "py-032",
+  "note": null
+ },
+ {
+  "id": "py4-s-36",
+  "ch": "py4",
+  "sub": null,
+  "q": "Which line reads a whole number typed by the user so that it can be used in arithmetic?",
+  "o": [
+   "<code>n = int(input(\"Number: \"))</code>",
+   "<code>n = input(\"Number: \")</code>",
+   "<code>n = input(int(\"Number: \"))</code>",
+   "<code>n = int(\"Number: \")</code>"
+  ],
+  "a": 0,
+  "e": "<code>input()</code> always returns a <b>string</b>. Wrap it in <code>int(...)</code> to convert the typed text to an integer. Option B keeps a string; options C and D try to convert the prompt text <code>\"Number: \"</code> to int, which raises <code>ValueError</code>.",
+  "from": "p36",
+  "their_id": "py-036",
+  "note": null
+ },
+ {
+  "id": "py4-s-153",
+  "ch": "py4",
+  "sub": null,
+  "q": "What will be the output of the Python code:<pre><code>x = 5\nif x%2 ==0:\n    print(\"True\")\n\nelse:\n    print(\"False\")</code></pre>",
+  "o": [
+   "True",
+   "False",
+   "5",
+   "2",
+   "None of the above"
+  ],
+  "a": 1,
+  "e": "<code>5 % 2</code> is <code>1</code>, so <code>x % 2 == 0</code> is False and the <code>else</code> branch runs, printing the string <code>False</code>.",
+  "from": "Old exams (KAUST test bank) p.32 Q17",
+  "their_id": "py-153",
+  "note": null
+ },
+ {
+  "id": "py4-s-158",
+  "ch": "py4",
+  "sub": null,
+  "q": "What is the purpose of <code>elif</code>?",
+  "o": [
+   "To start a loop",
+   "To specify additional conditions after an if",
+   "To handle errors",
+   "To define a function"
+  ],
+  "a": 1,
+  "e": "<code>elif</code> (\"else if\") adds another condition that is checked only if the previous <code>if</code>/<code>elif</code> conditions were False.",
+  "from": "Collections questions Q16",
+  "their_id": "py-158",
+  "note": null
+ },
+ {
+  "id": "py4-s-159",
+  "ch": "py4",
+  "sub": null,
+  "q": "What is the output of <code>bool([])</code>?",
+  "o": [
+   "True",
+   "False",
+   "None",
+   "Error"
+  ],
+  "a": 1,
+  "e": "Empty containers (<code>[]</code>, <code>{}</code>, <code>\"\"</code>, <code>()</code>) are \"falsy\", so <code>bool([])</code> is <code>False</code>. A non-empty list is <code>True</code>.",
+  "from": "Collections questions Q95",
+  "their_id": "py-159",
+  "note": null
+ },
+ {
+  "id": "py4-s-160",
+  "ch": "py4",
+  "sub": null,
+  "q": "What is the output of <code>100 &gt; 50 and 50 &gt; 10</code>?",
+  "o": [
+   "True",
+   "False",
+   "100",
+   "Error"
+  ],
+  "a": 0,
+  "e": "Both comparisons are True, and <code>True and True</code> is <code>True</code>.",
+  "from": "Collections questions Q138",
+  "their_id": "py-160",
+  "note": null
+ },
+ {
+  "id": "py4-s-161",
+  "ch": "py4",
+  "sub": null,
+  "q": "What is the result of <code>bool(0)</code>?",
+  "o": [
+   "True",
+   "False",
+   "None",
+   "Error"
+  ],
+  "a": 1,
+  "e": "Zero (<code>0</code>, <code>0.0</code>) is falsy, so <code>bool(0)</code> is <code>False</code>. Every other number is <code>True</code>.",
+  "from": "Collections questions Q157",
+  "their_id": "py-161",
+  "note": null
+ },
+ {
+  "id": "py5-s-41",
+  "ch": "py5",
+  "sub": null,
+  "q": "What does this code print?<pre><code>total = 0\ntotal += 5\ntotal += 3\ntotal -= 2\nprint(total)</code></pre>",
+  "o": [
+   "<code>6</code>",
+   "<code>-2</code>",
+   "<code>8</code>",
+   "<code>10</code>"
+  ],
+  "a": 0,
+  "e": "Step by step:<br>1. <code>total = 0</code><br>2. <code>total += 5</code> → 5<br>3. <code>total += 3</code> → 8<br>4. <code>total -= 2</code> → 6",
+  "from": "p42",
+  "their_id": "py-041",
+  "note": null
+ },
+ {
+  "id": "py5-s-46",
+  "ch": "py5",
+  "sub": null,
+  "q": "What is the second line printed by this code?<pre><code>names = [\"Aisha\", \"Omar\", \"Laila\"]\nfor name in names:\n    print(\"Hello\", name)</code></pre>",
+  "o": [
+   "<code>Hello names</code>",
+   "<code>Hello Aisha</code>",
+   "<code>Hello Omar</code>",
+   "<code>Hello Aisha Omar Laila</code>"
+  ],
+  "a": 2,
+  "e": "The loop prints one line per element: <code>Hello Aisha</code>, <code>Hello Omar</code>, <code>Hello Laila</code>. The second line is <code>Hello Omar</code>.",
+  "from": "p48",
+  "their_id": "py-046",
+  "note": null
+ },
+ {
+  "id": "py5-s-48",
+  "ch": "py5",
+  "sub": null,
+  "q": "How many lines does this code print in total?<pre><code>for row in range(1, 4):\n    for col in range(1, 4):\n        print(row, \"x\", col, \"=\", row * col)\n    print(\"---\")</code></pre>",
+  "o": [
+   "<code>9</code>",
+   "<code>12</code>",
+   "<code>18</code>",
+   "<code>6</code>"
+  ],
+  "a": 1,
+  "e": "<code>range(1, 4)</code> gives 1, 2, 3 (3 values). For each of the 3 rows, the inner loop prints 3 lines and then <code>print(\"---\")</code> prints 1 more line (it is inside the outer loop).<br>Total = 3 × (3 + 1) = <b>12</b>.",
+  "from": "p50",
+  "their_id": "py-048",
+  "note": null
+ },
+ {
+  "id": "py5-s-49",
+  "ch": "py5",
+  "sub": null,
+  "q": "What does <code>pass</code> do when it is the body of a loop?",
+  "o": [
+   "It skips the rest of the current iteration and moves on",
+   "It ends the loop at once, in the same way as <code>break</code>",
+   "It makes the loop body run one extra time at the end",
+   "Nothing; it is a placeholder so the empty body is valid"
+  ],
+  "a": 3,
+  "e": "Python does not allow an empty block, so <code>pass</code> is a statement that does nothing. Skipping to the next iteration is <code>continue</code>; ending the loop is <code>break</code>.",
+  "from": "p51",
+  "their_id": "py-049",
+  "note": null
+ },
+ {
+  "id": "py5-s-50",
+  "ch": "py5",
+  "sub": null,
+  "q": "What does this code print?<pre><code>x = 2\nfor i in range(3):\n    x *= 3\nprint(x)</code></pre>",
+  "o": [
+   "<code>6</code>",
+   "<code>162</code>",
+   "<code>18</code>",
+   "<code>54</code>"
+  ],
+  "a": 3,
+  "e": "The loop runs 3 times, multiplying by 3 each time:<br>1. 2 × 3 = 6<br>2. 6 × 3 = 18<br>3. 18 × 3 = 54",
+  "from": "p52",
+  "their_id": "py-050",
+  "note": null
+ },
+ {
+  "id": "py5-s-162",
+  "ch": "py5",
+  "sub": null,
+  "q": "What will be the output of the following Python code:<pre><code>x = 1\ny = [ ]\nwhile x&lt;5:\n  y.append(x)\n  x+=1\n\nprint(y)</code></pre>",
+  "o": [
+   "[1, 2, 3, 4]",
+   "[1, 2, 3, 4,5]",
+   "[1, 2, 3]",
+   "5",
+   "None of the above"
+  ],
+  "a": 0,
+  "e": "The loop appends x while x &lt; 5: 1, 2, 3, 4. When x reaches 5 the condition fails, so 5 is never appended.",
+  "from": "Old exams (KAUST test bank) p.35 Q20",
+  "their_id": "py-162",
+  "note": null
+ },
+ {
+  "id": "py5-s-163",
+  "ch": "py5",
+  "sub": null,
+  "q": "The output for the Python code below is<pre><code>[val for val in np.arange(10) if val%5 ==0]</code></pre>",
+  "o": [
+   "[0,1,2,3,4,5,6,7,8,9]",
+   "[0,5,10]",
+   "[0,5]",
+   "None of the above"
+  ],
+  "a": 2,
+  "e": "<code>np.arange(10)</code> gives 0…9 (10 excluded). The <code>if</code> keeps values divisible by 5: 0 and 5.",
+  "from": "Old exams (KAUST test bank) p.37 Q25",
+  "their_id": "py-163",
+  "note": "In NumPy 2 the items print as np.int64(0), np.int64(5); the values are 0 and 5."
+ },
+ {
+  "id": "py5-s-164",
+  "ch": "py5",
+  "sub": null,
+  "q": "What does this code print?<pre><code>numbers = [4, 7, -1, 3, 8]\nfor n in numbers:\n    if n &lt; 0:\n        break\n    print(n, end=\" \")</code></pre>",
+  "o": [
+   "4 7 -1",
+   "4 7",
+   "4 7 3 8",
+   "4"
+  ],
+  "a": 1,
+  "e": "4 and 7 are printed. At -1, <code>break</code> ends the whole loop <b>before</b> the print, so neither -1 nor anything after it is printed.",
+  "from": "SEVENTEEN test bank (Python) Q21",
+  "their_id": "py-164",
+  "note": null
+ },
+ {
+  "id": "py5-s-166",
+  "ch": "py5",
+  "sub": null,
+  "q": "How many elements will this list comprehension generate: <code>[x for x in range(5) if x % 2 == 0]</code>?",
+  "o": [
+   "5",
+   "2",
+   "3",
+   "4"
+  ],
+  "a": 2,
+  "e": "<code>range(5)</code> is 0–4; the even ones are 0, 2, 4 → 3 elements. (0 is even.)",
+  "from": "Collections questions Q4",
+  "their_id": "py-166",
+  "note": null
+ },
+ {
+  "id": "py5-s-167",
+  "ch": "py5",
+  "sub": null,
+  "q": "Which loop is best for iterating over a fixed sequence or iterable?",
+  "o": [
+   "for",
+   "while",
+   "do-while",
+   "if"
+  ],
+  "a": 0,
+  "e": "<code>for</code> walks through each item of a sequence directly. <code>while</code> suits loops that run until a condition changes; Python has no <code>do-while</code>, and <code>if</code> is not a loop.",
+  "from": "Collections questions Q14",
+  "their_id": "py-167",
+  "note": null
+ },
+ {
+  "id": "py5-s-168",
+  "ch": "py5",
+  "sub": null,
+  "q": "How does <code>break</code> differ from <code>continue</code>?",
+  "o": [
+   "break stops the loop, continue skips an iteration",
+   "continue exits the loop entirely",
+   "They are the same",
+   "break restarts the loop"
+  ],
+  "a": 0,
+  "e": "<code>break</code> exits the loop completely. <code>continue</code> skips the rest of the current iteration and moves on to the next one.",
+  "from": "Collections questions Q15",
+  "their_id": "py-168",
+  "note": null
+ },
+ {
+  "id": "py5-s-169",
+  "ch": "py5",
+  "sub": null,
+  "q": "What does <code>range(3)</code> generate?",
+  "o": [
+   "1, 2, 3",
+   "0, 1, 2",
+   "0, 1, 2, 3",
+   "1, 2"
+  ],
+  "a": 1,
+  "e": "<code>range(n)</code> starts at 0 and stops <b>before</b> n: 0, 1, 2 (three numbers).",
+  "from": "Collections questions Q136",
+  "their_id": "py-169",
+  "note": null
+ },
+ {
+  "id": "py5-s-377",
+  "ch": "py5",
+  "sub": null,
+  "q": "A data scientist processes nested dictionaries. What is the output?<pre><code>data = {'A': {'x': 1, 'y': 2},\n        'B': {'x': 3, 'y': 4}}\nresult = {k: v['x'] * v['y']\n          for k, v in data.items()\n          if v['x'] &gt; 1}\nprint(sum(result.values()))</code></pre>",
+  "o": [
+   "7",
+   "12",
+   "10",
+   "14"
+  ],
+  "a": 1,
+  "e": "The <code>if v['x'] &gt; 1</code> filter drops 'A' (x = 1) and keeps 'B' (x = 3). So <code>result = {'B': 3 * 4}</code> = <code>{'B': 12}</code>, and the sum of its values is 12.",
+  "from": "KA AI Mock Placement Exam Q1",
+  "their_id": "py-377",
+  "note": null
+ },
+ {
+  "id": "py5-s-378",
+  "ch": "py5",
+  "sub": null,
+  "q": "A student manipulates lists with list comprehensions. What is printed?<pre><code>matrix = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]\nresult = [row[i] for i in range(3)\n          for row in matrix if i &lt; len(row)]\nprint(len(result))</code></pre>",
+  "o": [
+   "3",
+   "6",
+   "9",
+   "12"
+  ],
+  "a": 2,
+  "e": "The comprehension has two loops: 3 values of <code>i</code> × 3 rows. The condition <code>i &lt; len(row)</code> is always True (each row has 3 items), so 9 items are collected.",
+  "from": "KA AI Mock Placement Exam Q3",
+  "their_id": "py-378",
+  "note": null
+ },
+ {
+  "id": "py5-s-379",
+  "ch": "py5",
+  "sub": null,
+  "q": "A student processes a list of dictionaries. What is the output?<pre><code>students = [\n    {'name': 'Ali', 'score': 85},\n    {'name': 'Sara', 'score': 92},\n    {'name': 'Ahmed', 'score': 78}\n]\nresult = [s['name'] for s in students if s['score'] &gt; 80]\nprint(len(result))</code></pre>",
+  "o": [
+   "1",
+   "2",
+   "3",
+   "0"
+  ],
+  "a": 1,
+  "e": "Only Ali (85) and Sara (92) have a score above 80, so the list has 2 names.",
+  "from": "KA AI Mock Placement Exam Q26",
+  "their_id": "py-379",
+  "note": null
+ },
+ {
+  "id": "py6-s-52",
+  "ch": "py6",
+  "sub": null,
+  "q": "What does this code print?<pre><code>def double(n):\n    return n * 2\nx = double(5)\nprint(x + 1)</code></pre>",
+  "o": [
+   "<code>10</code>",
+   "<code>12</code>",
+   "<code>6</code>",
+   "<code>11</code>"
+  ],
+  "a": 3,
+  "e": "<code>double(5)</code> returns <code>10</code>, so <code>x = 10</code> and <code>x + 1 = 11</code>.",
+  "from": "p54",
+  "their_id": "py-052",
+  "note": null
+ },
+ {
+  "id": "py6-s-55",
+  "ch": "py6",
+  "sub": null,
+  "q": "What does this code print?<pre><code>count = 0\ndef increment():\n    global count\n    count = count + 1\nincrement()\nincrement()\nprint(count)</code></pre>",
+  "o": [
+   "<code>2</code>",
+   "It raises a <code>NameError</code>",
+   "<code>0</code>",
+   "<code>1</code>"
+  ],
+  "a": 0,
+  "e": "<code>global count</code> tells the function to use the module-level <code>count</code> instead of creating a local one. Each call adds 1 to the global variable, so after two calls it is <code>2</code>.",
+  "from": "p57",
+  "their_id": "py-055",
+  "note": null
+ },
+ {
+  "id": "py6-s-56",
+  "ch": "py6",
+  "sub": null,
+  "q": "What does this code print?<pre><code>def introduce(name, city):\n    print(name, \"lives in\", city)\nintroduce(city=\"Jeddah\", name=\"Omar\")</code></pre>",
+  "o": [
+   "<code>Omar lives in Jeddah</code>",
+   "<code>Jeddah lives in Omar</code>",
+   "It raises a <code>SyntaxError</code>",
+   "It raises a <code>TypeError</code>"
+  ],
+  "a": 0,
+  "e": "Keyword arguments are matched by <b>name</b>, not by position, so their order in the call does not matter: <code>name=\"Omar\"</code>, <code>city=\"Jeddah\"</code>.",
+  "from": "p58",
+  "their_id": "py-056",
+  "note": null
+ },
+ {
+  "id": "py6-s-57",
+  "ch": "py6",
+  "sub": null,
+  "q": "What does this code print?<pre><code>def top_score(scores):\n    scores.sort()\n    return scores[-1]\nmarks = [70, 95, 80]\nbest = top_score(marks)\nprint(best, marks)</code></pre>",
+  "o": [
+   "<code>95 [70, 95, 80]</code>",
+   "<code>80 [70, 95, 80]</code>",
+   "<code>None [70, 80, 95]</code>",
+   "<code>95 [70, 80, 95]</code>"
+  ],
+  "a": 3,
+  "e": "<code>scores.sort()</code> sorts the caller's list <b>in place</b> (same object as <code>marks</code>), making it <code>[70, 80, 95]</code>. <code>scores[-1]</code> is the last item, <code>95</code>. So the function also changed <code>marks</code> as a side effect.",
+  "from": "p59",
+  "their_id": "py-057",
+  "note": null
+ },
+ {
+  "id": "py6-s-59",
+  "ch": "py6",
+  "sub": null,
+  "q": "What happens when this code runs?<pre><code>def show_add(a, b):\n    print(a + b)\nresult = show_add(2, 3) + 1\nprint(result)</code></pre>",
+  "o": [
+   "It prints 6",
+   "It prints 5, then raises a <code>TypeError</code>",
+   "It raises a <code>TypeError</code> before printing anything",
+   "It prints 5, then 6 on the next line"
+  ],
+  "a": 1,
+  "e": "<code>show_add</code> <b>prints</b> 5 but has no <code>return</code>, so it returns <code>None</code>. Then <code>None + 1</code> raises <code>TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'</code>. Printing is not the same as returning.",
+  "from": "p61 (also p63)",
+  "their_id": "py-059",
+  "note": null
+ },
+ {
+  "id": "py6-s-170",
+  "ch": "py6",
+  "sub": null,
+  "q": "What is the purpose of the map function in Python?",
+  "o": [
+   "To apply a given function to each item of an iterable and return a list of the results.",
+   "To filter elements of an iterable based on a function.",
+   "To create a new list based on an existing list.",
+   "To iterate over two or more iterables in parallel."
+  ],
+  "a": 0,
+  "e": "<code>map(f, items)</code> calls <code>f</code> on every item, e.g. <code>list(map(str.upper, [\"a\", \"b\"]))</code> → <code>['A', 'B']</code>. Filtering is <code>filter()</code>, and walking several iterables in parallel is <code>zip()</code>.",
+  "from": "Old exams (KAUST test bank) p.23",
+  "their_id": "py-170",
+  "note": "In Python 3, map() returns a lazy map object (an iterator), not a list; wrap it in list() to see the results."
+ },
+ {
+  "id": "py6-s-172",
+  "ch": "py6",
+  "sub": null,
+  "q": "What does this code print?<pre><code>message = \"global\"\ndef show():\n    message = \"local\"\n    print(message, end=\" \")\nshow()\nprint(message)</code></pre>",
+  "o": [
+   "local global",
+   "local local",
+   "global global",
+   "global local"
+  ],
+  "a": 0,
+  "e": "Assigning <code>message</code> inside the function creates a new <b>local</b> variable; the global one is untouched. Inside: <code>local</code>; outside: <code>global</code>. (Changing the global would need <code>global message</code>.)",
+  "from": "SEVENTEEN test bank (Python) Q26",
+  "their_id": "py-172",
+  "note": null
+ },
+ {
+  "id": "py6-s-173",
+  "ch": "py6",
+  "sub": null,
+  "q": "Which Python keyword is used to define a function?",
+  "o": [
+   "func",
+   "def",
+   "function",
+   "define"
+  ],
+  "a": 1,
+  "e": "Functions are defined with <code>def name(params):</code>. <code>function</code> is JavaScript and <code>func</code> is Go/Swift.",
+  "from": "Collections questions Q92",
+  "their_id": "py-173",
+  "note": null
+ },
+ {
+  "id": "py6-s-174",
+  "ch": "py6",
+  "sub": null,
+  "q": "<code>lambda x: x + 1</code> is an example of:",
+  "o": [
+   "A named function",
+   "An anonymous function",
+   "A recursive function",
+   "A generator"
+  ],
+  "a": 1,
+  "e": "<code>lambda</code> creates a small function without a name (anonymous), usually passed straight to <code>sorted</code>, <code>map</code>, etc.",
+  "from": "Collections questions Q108",
+  "their_id": "py-174",
+  "note": null
+ },
+ {
+  "id": "py6-s-175",
+  "ch": "py6",
+  "sub": null,
+  "q": "Which keyword is used to return a value from a function?",
+  "o": [
+   "give",
+   "send",
+   "return",
+   "output"
+  ],
+  "a": 2,
+  "e": "<code>return value</code> ends the function and hands <code>value</code> back to the caller. Without it, the function returns <code>None</code>.",
+  "from": "Collections questions Q137",
+  "their_id": "py-175",
+  "note": null
+ },
+ {
+  "id": "py7-s-65",
+  "ch": "py7",
+  "sub": null,
+  "q": "Using the lecture's “say it out loud” test, which relationship calls for composition (one object stored as an attribute of another) rather than inheritance?",
+  "o": [
+   "A course has students",
+   "An instructor is a person",
+   "A rectangle is a shape",
+   "A student is a person"
+  ],
+  "a": 0,
+  "e": "\"<b>is a</b>\" → inheritance (a student *is a* person). \"<b>has a</b>\" → composition. A course *has* students, so <code>Course</code> stores a list of <code>Student</code> objects as an attribute.",
+  "from": "p69",
+  "their_id": "py-065",
+  "note": null
+ },
+ {
+  "id": "py7-s-66",
+  "ch": "py7",
+  "sub": null,
+  "q": "Which statement about <code>self</code> in a method such as <code>def greet(self):</code> is correct?",
+  "o": [
+   "<code>self</code> gets the object the method was called on; the name is a convention",
+   "<code>self</code> has to be passed by hand on every call, as in <code>a.greet(a)</code>",
+   "<code>self</code> gets the class itself, so all objects of the class share a single <code>self</code>",
+   "<code>self</code> is a reserved Python keyword, so renaming it makes the method fail"
+  ],
+  "a": 0,
+  "e": "When you call <code>a.greet()</code>, Python passes <code>a</code> automatically as the first argument. <code>self</code> is just the conventional name for it; it is not a keyword.",
+  "from": "p70",
+  "their_id": "py-066",
+  "note": null
+ },
+ {
+  "id": "py7-s-68",
+  "ch": "py7",
+  "sub": null,
+  "q": "What does this code print?<pre><code>class Person:\n    def __init__(self, name, email):\n        self.name = name\n        self.email = email\nclass Student(Person):\n    def __init__(self, name, email, scores):\n        super().__init__(name, email)\n        self.scores = scores\na = Student(\"Aisha\", \"aisha@kaust.edu.sa\", [88])\nprint(a.name, a.scores)</code></pre>",
+  "o": [
+   "A <code>TypeError</code>, because <code>super().__init__</code> must also be given <code>self</code>",
+   "<code>None [88]</code>",
+   "<code>Aisha [88]</code>",
+   "An <code>AttributeError</code>, because <code>name</code> is set only inside <code>Person</code>"
+  ],
+  "a": 2,
+  "e": "<code>super().__init__(name, email)</code> runs the parent's constructor on the <b>same</b> object (<code>self</code> is passed automatically), so <code>a.name</code> is set. Then <code>self.scores</code> is set in <code>Student</code>.",
+  "from": "p72",
+  "their_id": "py-068",
+  "note": null
+ },
+ {
+  "id": "py7-s-70",
+  "ch": "py7",
+  "sub": null,
+  "q": "What does this code print?<pre><code>class Student:\n    def __init__(self, name, scores=[]):\n        self.name = name\n        self.scores = scores\na = Student(\"Aisha\")\no = Student(\"Omar\")\na.scores.append(88)\nprint(o.scores)</code></pre>",
+  "o": [
+   "An <code>AttributeError</code>, because Omar never got a <code>scores</code> list",
+   "<code>[88]</code>",
+   "<code>None</code>",
+   "<code>[]</code>"
+  ],
+  "a": 1,
+  "e": "A default value is created <b>once</b>, when the function is defined. Both objects therefore share the <b>same</b> default list, so appending through <code>a</code> is visible through <code>o</code>. Fix: <code>scores=None</code> and then <code>self.scores = [] if scores is None else scores</code>.",
+  "from": "p75 (also p76)",
+  "their_id": "py-070",
+  "note": null
+ },
+ {
+  "id": "py7-s-176",
+  "ch": "py7",
+  "sub": null,
+  "q": "Which keyword is used to define a class in Python?",
+  "o": [
+   "struct",
+   "class",
+   "define",
+   "type"
+  ],
+  "a": 1,
+  "e": "Classes start with <code>class Name:</code>. <code>struct</code> is C, and <code>type</code> is a built-in function, not the keyword for defining classes.",
+  "from": "Old exams (KAUST test bank) p.46 Q23",
+  "their_id": "py-176",
+  "note": null
+ },
+ {
+  "id": "py7-s-177",
+  "ch": "py7",
+  "sub": null,
+  "q": "What is the name of a function defined inside a class?",
+  "o": [
+   "Method",
+   "Inner function",
+   "Subfunction",
+   "Nested function"
+  ],
+  "a": 0,
+  "e": "A function defined in a class body is a <b>method</b>, called on an object as <code>obj.method()</code>. A \"nested/inner function\" is a function defined inside another function.",
+  "from": "Old exams (KAUST test bank) p.46 Q24",
+  "their_id": "py-177",
+  "note": null
+ },
+ {
+  "id": "py7-s-178",
+  "ch": "py7",
+  "sub": null,
+  "q": "What is used to define a class variable shared by all instances of the class?",
+  "o": [
+   "<code>@staticmethod</code>",
+   "<code>@classproperty</code>",
+   "<code>@classmethod</code>",
+   "<code>@shared</code>"
+  ],
+  "a": 2,
+  "e": "A class variable is actually created by assigning it directly in the class body (<code>class Student: school = \"KAUST\"</code>). Of the options, <code>@classmethod</code> is the one tied to class-level data: it receives <code>cls</code> and can read or change shared class variables (<code>cls.school = ...</code>).",
+  "from": "Old exams (KAUST test bank) p.46 Q25",
+  "their_id": "py-178",
+  "note": "Review note from the source bank: None of the options literally defines a class variable (that is done by assignment in the class body). (c) @classmethod is the source's answer and the closest option."
+ },
+ {
+  "id": "py7-s-179",
+  "ch": "py7",
+  "sub": null,
+  "q": "What is the name of the method that's automatically executed when an instance of a class is created?",
+  "o": [
+   "<code>__init__</code>",
+   "<code>__main__</code>",
+   "<code>__start__</code>",
+   "<code>__new__</code>"
+  ],
+  "a": 0,
+  "e": "<code>__init__</code> runs automatically after the object is created, to set up its attributes. (<code>__new__</code> exists but is rarely written yourself; it creates the object before <code>__init__</code> initializes it.)",
+  "from": "Old exams (KAUST test bank) p.47 Q26",
+  "their_id": "py-179",
+  "note": null
+ },
+ {
+  "id": "py7-s-180",
+  "ch": "py7",
+  "sub": null,
+  "q": "Which method can be overridden to customize the string representation of an object?",
+  "o": [
+   "<code>__str__()</code>",
+   "<code>__int__()</code>",
+   "<code>__repr__()</code>",
+   "Both a) and c)"
+  ],
+  "a": 3,
+  "e": "Both control how an object turns into text: <code>__str__</code> gives the readable form used by <code>print()</code> and <code>str()</code>, and <code>__repr__</code> gives the detailed developer form (shown in the console and used when <code>__str__</code> is missing). <code>__int__</code> converts to an integer.",
+  "from": "Old exams (KAUST test bank) p.49 Q32",
+  "their_id": "py-180",
+  "note": "Review note from the source bank: The source marks (a) __str__() as correct, but its own note describes both __str__ and __repr__ as string representations, so (d) \"Both a) and c)\" is used here. Check which answer your course expects."
+ },
+ {
+  "id": "py7-s-181",
+  "ch": "py7",
+  "sub": null,
+  "q": "How do you access a method from a parent class in Python?",
+  "o": [
+   "<code>super().method_name()</code>",
+   "<code>parent.method_name()</code>",
+   "<code>base.method_name()</code>",
+   "<code>superclass.method_name()</code>"
+  ],
+  "a": 0,
+  "e": "<code>super()</code> returns a proxy for the parent class, so <code>super().method_name()</code> calls the parent's version — commonly <code>super().__init__(...)</code>. The other names are not Python keywords.",
+  "from": "Old exams (KAUST test bank) p.49 Q33",
+  "their_id": "py-181",
+  "note": null
+ },
+ {
+  "id": "py7-s-182",
+  "ch": "py7",
+  "sub": null,
+  "q": "Which of these is not an instance method type in Python?",
+  "o": [
+   "Regular method",
+   "Class method",
+   "Static method",
+   "Dynamic method"
+  ],
+  "a": 3,
+  "e": "Python classes have three kinds of methods: regular (instance) methods with <code>self</code>, class methods (<code>@classmethod</code>, with <code>cls</code>) and static methods (<code>@staticmethod</code>). \"Dynamic method\" is not one of them.",
+  "from": "Old exams (KAUST test bank) p.49 Q34",
+  "their_id": "py-182",
+  "note": null
+ },
+ {
+  "id": "py7-s-183",
+  "ch": "py7",
+  "sub": null,
+  "q": "If a class has two methods with the same name but different parameters, what is this an example of?",
+  "o": [
+   "Method overloading",
+   "Method overriding",
+   "Method hiding",
+   "Method shadowing"
+  ],
+  "a": 0,
+  "e": "Same name + different parameters <b>in the same class</b> is called overloading. Overriding is when a subclass redefines a parent's method with the same name.",
+  "from": "Old exams (KAUST test bank) p.51 Q39",
+  "their_id": "py-183",
+  "note": "Review note from the source bank: Python does not truly support method overloading: if a class defines the same method name twice, the second definition replaces the first. The term in the answer is the general OOP name for this idea."
+ },
+ {
+  "id": "py7-s-184",
+  "ch": "py7",
+  "sub": null,
+  "q": "What is the value of <code>c.value</code>?<pre><code>class Counter:\n    def __init__(self, start=0):\n        self.value = start\n\nc = Counter(5)</code></pre>",
+  "o": [
+   "TypeError",
+   "5",
+   "None",
+   "0"
+  ],
+  "a": 1,
+  "e": "<code>Counter(5)</code> automatically calls <code>__init__</code> with <code>start = 5</code>, so <code>self.value = 5</code>. The default <code>0</code> is used only when no argument is passed.",
+  "from": "Review PDF (slides-matched), Python Q12",
+  "their_id": "py-184",
+  "note": null
+ },
+ {
+  "id": "py7-s-185",
+  "ch": "py7",
+  "sub": null,
+  "q": "What is the value of <code>s2.school</code>?<pre><code>class Student:\n    school = \"KAUST\"\n    def __init__(self, name):\n        self.name = name\n\ns1 = Student('A'); s2 = Student('B')\ns1.school = \"other\"</code></pre>",
+  "o": [
+   "None",
+   "\"KAUST\"",
+   "AttributeError"
+  ],
+  "a": 1,
+  "e": "<code>school</code> is a class variable shared by all objects. <code>s1.school = \"other\"</code> does not change it — it creates a new attribute on <code>s1</code> only. <code>s2</code> still reads the class value <code>\"KAUST\"</code>.",
+  "from": "Review PDF (slides-matched), Python Q13",
+  "their_id": "py-185",
+  "note": "Only three options are shown in the source."
+ },
+ {
+  "id": "py7-s-186",
+  "ch": "py7",
+  "sub": null,
+  "q": "What is the value of <code>result</code>?<pre><code>class Animal:\n    def sound(self): return \"?\"\n\nclass Dog(Animal):\n    def sound(self): return \"woof\"\n\nd = Dog()\nresult = d.sound()</code></pre>",
+  "o": [
+   "\"Dog\"",
+   "\"?\"",
+   "\"woof\"",
+   "None"
+  ],
+  "a": 2,
+  "e": "<code>Dog</code> inherits from <code>Animal</code> but <b>overrides</b> <code>sound</code>. Python uses the version closest to the object's own class, so <code>d.sound()</code> returns <code>\"woof\"</code>.",
+  "from": "Review PDF (slides-matched), Python Q14",
+  "their_id": "py-186",
+  "note": null
+ },
+ {
+  "id": "py7-s-189",
+  "ch": "py7",
+  "sub": null,
+  "q": "Which type of method in a class receives neither <code>self</code> nor <code>cls</code>, and behaves like a regular helper function grouped inside the class?",
+  "o": [
+   "<code>@property</code>",
+   "<code>@classmethod</code>",
+   "<code>@staticmethod</code>",
+   "<code>__init__</code>"
+  ],
+  "a": 2,
+  "e": "A <code>@staticmethod</code> gets no automatic first argument. <code>@classmethod</code> receives <code>cls</code>; <code>@property</code> and <code>__init__</code> receive <code>self</code>.",
+  "from": "SEVENTEEN test bank (Python) Q32",
+  "their_id": "py-189",
+  "note": null
+ },
+ {
+  "id": "py7-s-190",
+  "ch": "py7",
+  "sub": null,
+  "q": "Which is the correct way to create a new instance of a class named Turtle?",
+  "o": [
+   "<code>turtle.Turtle()</code>",
+   "<code>Turtle.turtle()</code>",
+   "<code>new Turtle()</code>",
+   "<code>def Turtle()</code>"
+  ],
+  "a": 0,
+  "e": "An instance is created by calling the class like a function. The <code>Turtle</code> class lives in Python's <code>turtle</code> module, so after <code>import turtle</code> you write <code>turtle.Turtle()</code>. <code>new</code> is Java/JavaScript, and <code>def</code> defines a function.",
+  "from": "Collections questions Q28",
+  "their_id": "py-190",
+  "note": "Review note from the source bank: The answer key's (a) assumes Turtle comes from the turtle module. For a class you define yourself, the call would simply be Turtle(), which is not among the options."
+ },
+ {
+  "id": "py7-s-191",
+  "ch": "py7",
+  "sub": null,
+  "q": "If a class Dog inherits from Pet, which is true?",
+  "o": [
+   "Dog cannot have its own methods",
+   "Dog inherits methods and attributes from Pet",
+   "Pet inherits methods from Dog",
+   "Dog is the superclass"
+  ],
+  "a": 1,
+  "e": "In <code>class Dog(Pet):</code>, Dog is the child (subclass) and gets Pet's methods and attributes; it can also add or override its own. Pet is the superclass.",
+  "from": "Collections questions Q31",
+  "their_id": "py-191",
+  "note": null
+ },
+ {
+  "id": "py7-s-192",
+  "ch": "py7",
+  "sub": null,
+  "q": "What is \"Method Overriding\"?",
+  "o": [
+   "Writing two methods with the same name in the same class",
+   "A subclass defining a method with the same name as the parent class",
+   "Deleting a method",
+   "Calling a method inside itself"
+  ],
+  "a": 1,
+  "e": "Overriding = the child class redefines a method it inherited, so objects of the child use the new version. Calling a method inside itself is recursion.",
+  "from": "Collections questions Q35",
+  "their_id": "py-192",
+  "note": null
+ },
+ {
+  "id": "py7-s-193",
+  "ch": "py7",
+  "sub": null,
+  "q": "Which method is used to return a string representation of an object for printing?",
+  "o": [
+   "<code>__print__</code>",
+   "<code>__str__</code>",
+   "<code>__string__</code>",
+   "<code>__ascii__</code>"
+  ],
+  "a": 1,
+  "e": "<code>print(obj)</code> calls <code>obj.__str__()</code>. The other dunder names do not exist as special methods.",
+  "from": "Collections questions Q36",
+  "their_id": "py-193",
+  "note": null
+ },
+ {
+  "id": "py7-s-194",
+  "ch": "py7",
+  "sub": null,
+  "q": "In OOP, what is \"Inheritance\"?",
+  "o": [
+   "Creating a new class from an existing class",
+   "Encrypting data",
+   "Hiding private variables",
+   "Converting data types"
+  ],
+  "a": 0,
+  "e": "Inheritance builds a new class on top of an existing one and reuses its code (<code>class Dog(Animal):</code>). Hiding private data is encapsulation.",
+  "from": "Collections questions Q81",
+  "their_id": "py-194",
+  "note": null
+ },
+ {
+  "id": "py7-s-195",
+  "ch": "py7",
+  "sub": null,
+  "q": "What is the purpose of <code>__repr__</code>?",
+  "o": [
+   "To initialize an object",
+   "To provide an unambiguous string representation for developers",
+   "To delete an object",
+   "To copy an object"
+  ],
+  "a": 1,
+  "e": "<code>__repr__</code> gives a precise, developer-facing text (ideally one that could recreate the object), shown in the console and debugger. Initializing is <code>__init__</code>.",
+  "from": "Collections questions Q111",
+  "their_id": "py-195",
+  "note": null
+ },
+ {
+  "id": "py7-s-196",
+  "ch": "py7",
+  "sub": null,
+  "q": "What is the correct syntax to create a class Car?",
+  "o": [
+   "<code>function Car():</code>",
+   "<code>class Car:</code>",
+   "<code>create Car:</code>",
+   "<code>def Car:</code>"
+  ],
+  "a": 1,
+  "e": "A class is declared with <code>class Car:</code> followed by an indented body. <code>def</code> is for functions (and <code>def Car:</code> is missing parentheses anyway).",
+  "from": "Collections questions Q131",
+  "their_id": "py-196",
+  "note": null
+ },
+ {
+  "id": "py7-s-197",
+  "ch": "py7",
+  "sub": null,
+  "q": "What is a \"constructor\" in Python?",
+  "o": [
+   "A function that builds the code",
+   "The <code>__init__</code> method",
+   "The import statement",
+   "A loop"
+  ],
+  "a": 1,
+  "e": "In Python, the constructor is <code>__init__</code>: it runs automatically when an object is created and sets its starting attributes.",
+  "from": "Collections questions Q155",
+  "their_id": "py-197",
+  "note": null
+ },
+ {
+  "id": "py7-s-380",
+  "ch": "py7",
+  "sub": null,
+  "q": "A researcher implements a class hierarchy. What is the output?<pre><code>class Base:\n    def __init__(self, x):\n        self.x = x\n    def process(self):\n        return self.x * 2\n\nclass Derived(Base):\n    def __init__(self, x, y):\n        super().__init__(x)\n        self.y = y\n    def process(self):\n        return super().process() + self.y\n\nobj = Derived(3, 4)\nprint(obj.process())</code></pre>",
+  "o": [
+   "6",
+   "7",
+   "10",
+   "14"
+  ],
+  "a": 2,
+  "e": "<code>super().__init__(x)</code> sets <code>self.x = 3</code>, and <code>self.y = 4</code>. <code>Derived.process</code> calls the parent's version (<code>3 * 2 = 6</code>) and adds <code>y</code>: \\(6 + 4 = 10\\).",
+  "from": "KA AI Mock Placement Exam Q2",
+  "their_id": "py-380",
+  "note": null
+ },
+ {
+  "id": "py7-s-381",
+  "ch": "py7",
+  "sub": null,
+  "q": "A developer implements operator overloading. What is printed?<pre><code>class Vector:\n    def __init__(self, x, y):\n        self.x, self.y = x, y\n    def __add__(self, other):\n        return Vector(self.x + other.x, self.y + other.y)\n    def __mul__(self, scalar):\n        return Vector(self.x * scalar, self.y * scalar)\n    def __repr__(self):\n        return f\"({self.x}, {self.y})\"\n\nv1 = Vector(1, 2)\nv2 = Vector(3, 4)\nresult = v1 + v2 * 2\nprint(result)</code></pre>",
+  "o": [
+   "(4, 6)",
+   "(7, 10)",
+   "(5, 8)",
+   "(6, 9)"
+  ],
+  "a": 1,
+  "e": "<code>*</code> is applied before <code>+</code>, as usual: <code>v2 * 2</code> calls <code>__mul__</code> → (6, 8). Then <code>v1 + (6, 8)</code> calls <code>__add__</code> → (7, 10), printed through <code>__repr__</code>.",
+  "from": "KA AI Mock Placement Exam Q10",
+  "their_id": "py-381",
+  "note": null
+ },
+ {
+  "id": "py7-s-382",
+  "ch": "py7",
+  "sub": null,
+  "q": "A developer implements multiple inheritance. What is printed?<pre><code>class A:\n    def method(self):\n        return \"A\"\n\nclass B(A):\n    def method(self):\n        return \"B\"\n\nclass C(A):\n    def method(self):\n        return \"C\"\n\nclass D(B, C):\n    pass\n\nobj = D()\nprint(obj.method())</code></pre>",
+  "o": [
+   "A",
+   "B",
+   "C",
+   "Error"
+  ],
+  "a": 1,
+  "e": "Python searches the classes in the method resolution order, D → B → C → A, and uses the first <code>method</code> it finds — in B. Parents listed first win.",
+  "from": "KA AI Mock Placement Exam Q23",
+  "their_id": "py-382",
+  "note": null
+ },
+ {
+  "id": "py7-s-383",
+  "ch": "py7",
+  "sub": null,
+  "q": "A developer creates a simple class. What is printed?<pre><code>class Calculator:\n    def __init__(self, value=0):\n        self.value = value\n    def add(self, x):\n        self.value += x\n        return self\n    def multiply(self, x):\n        self.value *= x\n        return self\n\ncalc = Calculator(5)\nresult = calc.add(3).multiply(2).value\nprint(result)</code></pre>",
+  "o": [
+   "10",
+   "16",
+   "20",
+   "26"
+  ],
+  "a": 1,
+  "e": "Each method returns <code>self</code>, so the calls chain on the same object: \\(5 + 3 = 8\\), then \\(8 \\times 2 = 16\\).",
+  "from": "KA AI Mock Placement Exam Q29",
+  "their_id": "py-383",
+  "note": null
+ },
+ {
+  "id": "py8-s-75",
+  "ch": "py8",
+  "sub": null,
+  "q": "Why does the lecture recommend creating the generator with a fixed seed, as in <code>np.random.default_rng(42)</code>?",
+  "o": [
+   "The same numbers come out on every run, so results can be reproduced",
+   "The seed makes the generator run faster on large arrays",
+   "The seed keeps every number between 0 and the seed value",
+   "The seed makes the numbers more random than the default"
+  ],
+  "a": 0,
+  "e": "A pseudo-random generator is deterministic: the same seed always produces the same sequence. Fixing the seed lets you (and others) rerun the code and get identical results, which matters for debugging and experiments.",
+  "from": "p82 (also p91)",
+  "their_id": "py-075",
+  "note": null
+ },
+ {
+  "id": "py8-s-76",
+  "ch": "py8",
+  "sub": null,
+  "q": "What does this print?<pre><code>import numpy as np\na = np.array([[1, 2, 3, 4],\n              [5, 6, 7, 8],\n              [9, 10, 11, 12]])\nprint(a[1, 2], a[2][1])</code></pre>",
+  "o": [
+   "<code>2 5</code>",
+   "A <code>TypeError</code> is raised by <code>a[1, 2]</code>",
+   "<code>10 7</code>",
+   "<code>7 10</code>"
+  ],
+  "a": 3,
+  "e": "Indexing is <code>[row, column]</code>, starting from 0.<br>- <code>a[1, 2]</code> → row 1 <code>[5, 6, 7, 8]</code>, column 2 → <code>7</code><br>- <code>a[2][1]</code> → row 2 <code>[9, 10, 11, 12]</code>, then index 1 → <code>10</code>",
+  "from": "p83",
+  "their_id": "py-076",
+  "note": null
+ },
+ {
+  "id": "py8-s-77",
+  "ch": "py8",
+  "sub": null,
+  "q": "Why does <code>+</code> join two lists end to end, but add two NumPy arrays element by element?",
+  "o": [
+   "Lists of numbers are added too; only lists of strings are joined end to end",
+   "Python checks whether the items are numbers and adds them when they are",
+   "Importing NumPy changes how <code>+</code> behaves for every object in the program",
+   "Each class defines its own <code>__add__</code>; the ndarray version works element-wise"
+  ],
+  "a": 3,
+  "e": "<code>x + y</code> calls <code>x.__add__(y)</code>. <code>list.__add__</code> concatenates; <code>ndarray.__add__</code> adds element-wise. The operator is the same, but each type decides what it means (operator overloading).",
+  "from": "p84",
+  "their_id": "py-077",
+  "note": null
+ },
+ {
+  "id": "py8-s-78",
+  "ch": "py8",
+  "sub": null,
+  "q": "Using the broadcasting rule (line the shapes up from the right; each pair of sizes must be equal or one of them must be 1), which pair of shapes can be broadcast together?",
+  "o": [
+   "<code>(2, 3)</code> and <code>(3, 2)</code>",
+   "<code>(4, 3)</code> and <code>(4,)</code>",
+   "<code>(3, 4)</code> and <code>(4,)</code>",
+   "<code>(3, 4)</code> and <code>(3,)</code>"
+  ],
+  "a": 2,
+  "e": "Compare sizes from the right:<br>- <code>(3, 4)</code> vs <code>(4,)</code>: 4 = 4 ✓, the missing dimension is treated as 1 ✓ → result <code>(3, 4)</code><br>- <code>(2, 3)</code> vs <code>(3, 2)</code>: 3 vs 2 ✗<br>- <code>(4, 3)</code> vs <code>(4,)</code>: 3 vs 4 ✗<br>- <code>(3, 4)</code> vs <code>(3,)</code>: 4 vs 3 ✗",
+  "from": "p85",
+  "their_id": "py-078",
+  "note": null
+ },
+ {
+  "id": "py8-s-79",
+  "ch": "py8",
+  "sub": null,
+  "q": "What does this print?<pre><code>import numpy as np\nscores = np.array([[88, 74, 90],\n                   [60, 70, 80],\n                   [50, 65, 95]])\nbonus = np.array([2, 0, 5])\nprint((scores + bonus)[0])</code></pre>",
+  "o": [
+   "<code>[90 76 92]</code>",
+   "<code>[90 74 90]</code>",
+   "<code>[90 74 95]</code>",
+   "A <code>ValueError</code> is raised (shapes differ)"
+  ],
+  "a": 2,
+  "e": "<code>(3, 3) + (3,)</code> broadcasts: <code>bonus</code> is added to <b>every row</b>, column by column. Row 0: <code>[88+2, 74+0, 90+5]</code> = <code>[90 74 95]</code>.",
+  "from": "p86 (also p93, p98)",
+  "their_id": "py-079",
+  "note": null
+ },
+ {
+  "id": "py8-s-83",
+  "ch": "py8",
+  "sub": null,
+  "q": "What does this print?<pre><code>import numpy as np\nscores = np.array([55, 70, 85])\nprint(np.where(scores &gt;= 70, \"pass\", \"fail\"))</code></pre>",
+  "o": [
+   "<code>[1 2]</code>",
+   "<code>['fail' 'fail' 'pass']</code>",
+   "<code>['fail' 'pass' 'pass']</code>",
+   "<code>['pass' 'pass']</code>"
+  ],
+  "a": 2,
+  "e": "<code>scores &gt;= 70</code> → <code>[False, True, True]</code> (70 counts because of <code>&gt;=</code>). <code>np.where(cond, x, y)</code> picks <code>\"pass\"</code> where True and <code>\"fail\"</code> where False, keeping all 3 positions.",
+  "from": "p90 (also p99)",
+  "their_id": "py-083",
+  "note": null
+ },
+ {
+  "id": "py8-s-84",
+  "ch": "py8",
+  "sub": null,
+  "q": "This is the linear layer <code>X @ W + b</code> from the lecture. What does it print?<pre><code>import numpy as np\nX = np.ones((32, 10))\nW = np.ones((10, 4))\nb = np.zeros(4)\nout = X @ W + b\nprint(out.shape, out[0, 0])</code></pre>",
+  "o": [
+   "<code>(32, 4) 4.0</code>",
+   "<code>(32, 10) 4.0</code>",
+   "A <code>ValueError</code> is raised by <code>+ b</code>",
+   "<code>(32, 4) 10.0</code>"
+  ],
+  "a": 3,
+  "e": "1. Shape: <code>(32, 10) @ (10, 4)</code> → <code>(32, 4)</code>; adding <code>b</code> of shape <code>(4,)</code> broadcasts fine.<br>2. Value: each entry is a dot product of 10 ones with 10 ones = <code>1×1 × 10 = 10.0</code>, plus 0.",
+  "from": "p92",
+  "their_id": "py-084",
+  "note": null
+ },
+ {
+  "id": "py8-s-85",
+  "ch": "py8",
+  "sub": null,
+  "q": "What does this print?<pre><code>import numpy as np\nA = np.array([[1, 2], [3, 4]])\nB = np.array([[1, 0], [0, 1]])\nprint((A * B)[0, 1], (A @ B)[0, 1])</code></pre>",
+  "o": [
+   "<code>2 0</code>",
+   "<code>0 2</code>",
+   "<code>2 2</code>",
+   "<code>0 0</code>"
+  ],
+  "a": 1,
+  "e": "- <code>*</code> is element-wise: <code>(A * B)[0, 1] = 2 × 0 = 0</code><br>- <code>@</code> is matrix multiplication; <code>B</code> is the identity, so <code>A @ B = A</code> and <code>(A @ B)[0, 1] = 2</code>",
+  "from": "p94",
+  "their_id": "py-085",
+  "note": null
+ },
+ {
+  "id": "py8-s-86",
+  "ch": "py8",
+  "sub": null,
+  "q": "What does this print?<pre><code>import numpy as np\nscores = np.array([72, 85, 64, 90])\nprint((scores &gt; 90).any(), (scores &gt; 50).all(), (scores &lt; 0).any())</code></pre>",
+  "o": [
+   "<code>False False False</code>",
+   "<code>True True False</code>",
+   "<code>False True False</code>",
+   "<code>True False True</code>"
+  ],
+  "a": 2,
+  "e": "- <code>scores &gt; 90</code> → no value is <b>greater</b> than 90 (90 is not &gt; 90) → <code>any()</code> = <code>False</code><br>- <code>scores &gt; 50</code> → all True → <code>all()</code> = <code>True</code><br>- <code>scores &lt; 0</code> → none → <code>any()</code> = <code>False</code>",
+  "from": "p96",
+  "their_id": "py-086",
+  "note": null
+ },
+ {
+  "id": "py8-s-198",
+  "ch": "py8",
+  "sub": null,
+  "q": "What will be the shape of x in the code below<pre><code>x = np.random.rand(3,4,5)\nx = x.reshape(-1,1)</code></pre>",
+  "o": [
+   "(3,4,5)",
+   "(60,1)",
+   "(1,60)",
+   "None of the above"
+  ],
+  "a": 1,
+  "e": "The array has \\(3 \\times 4 \\times 5 = 60\\) elements. <code>reshape(-1, 1)</code> asks for 1 column and lets NumPy infer the rows: 60 → <code>(60, 1)</code>.",
+  "from": "Old exams (KAUST test bank) p.37 Q26",
+  "their_id": "py-198",
+  "note": null
+ },
+ {
+  "id": "py8-s-199",
+  "ch": "py8",
+  "sub": null,
+  "q": "What would be shape of x in the code below<pre><code>x = np.random.rand(1,4,5,1,2)\nx = np.squeeze(x)</code></pre>",
+  "o": [
+   "(1,4,5,1,2)",
+   "(4,5,2)",
+   "(4,5,1,2)",
+   "None of the above"
+  ],
+  "a": 1,
+  "e": "<code>np.squeeze</code> removes <b>every</b> axis of size 1. Dropping both 1s from <code>(1, 4, 5, 1, 2)</code> leaves <code>(4, 5, 2)</code>.",
+  "from": "Old exams (KAUST test bank) p.38 Q27",
+  "their_id": "py-199",
+  "note": null
+ },
+ {
+  "id": "py8-s-206",
+  "ch": "py8",
+  "sub": null,
+  "q": "How do you concatenate two NumPy arrays horizontally?",
+  "o": [
+   "<code>np.vstack()</code>",
+   "<code>np.hstack()</code>",
+   "<code>np.concat_h()</code>",
+   "<code>np.append()</code>"
+  ],
+  "a": 1,
+  "e": "<code>np.hstack</code> joins side by side (along columns); <code>np.vstack</code> stacks on top (along rows). <code>np.concat_h</code> does not exist.",
+  "from": "Collections questions Q39",
+  "their_id": "py-206",
+  "note": null
+ },
+ {
+  "id": "py8-s-207",
+  "ch": "py8",
+  "sub": null,
+  "q": "What is the output shape of <code>x.reshape(-1, 1)</code> if <code>x</code> has 12 elements?",
+  "o": [
+   "(1, 12)",
+   "(12, 1)",
+   "(12,)",
+   "Error"
+  ],
+  "a": 1,
+  "e": "1 column is fixed, and <code>-1</code> lets NumPy infer the rows: \\(12 / 1 = 12\\) → a column vector of shape <code>(12, 1)</code>.",
+  "from": "Collections questions Q40",
+  "their_id": "py-207",
+  "note": null
+ },
+ {
+  "id": "py8-s-208",
+  "ch": "py8",
+  "sub": null,
+  "q": "What does <code>np.squeeze()</code> do?",
+  "o": [
+   "Compresses the array memory",
+   "Removes dimensions of size 1",
+   "Flattens the array",
+   "Removes NaN values"
+  ],
+  "a": 1,
+  "e": "<code>squeeze</code> drops axes of length 1: <code>(1, 3, 1)</code> → <code>(3,)</code>. It does not flatten other axes: <code>(2, 1, 3)</code> → <code>(2, 3)</code>.",
+  "from": "Collections questions Q41",
+  "their_id": "py-208",
+  "note": null
+ },
+ {
+  "id": "py8-s-209",
+  "ch": "py8",
+  "sub": null,
+  "q": "Which NumPy function calculates the mean of an array?",
+  "o": [
+   "<code>np.average_val()</code>",
+   "<code>np.mean()</code>",
+   "<code>np.median()</code>",
+   "<code>np.mode()</code>"
+  ],
+  "a": 1,
+  "e": "<code>np.mean(a)</code> (or <code>a.mean()</code>) gives the average. <code>np.median</code> gives the middle value, and NumPy has no <code>np.mode</code> or <code>np.average_val</code>.",
+  "from": "Collections questions Q82",
+  "their_id": "py-209",
+  "note": null
+ },
+ {
+  "id": "py8-s-210",
+  "ch": "py8",
+  "sub": null,
+  "q": "To create a sequence of numbers from 0 to 10 with a step of 2 in NumPy:",
+  "o": [
+   "<code>np.range(0, 10, 2)</code>",
+   "<code>np.arange(0, 11, 2)</code>",
+   "<code>np.linspace(0, 10, 2)</code>",
+   "<code>np.seq(0, 10, 2)</code>"
+  ],
+  "a": 1,
+  "e": "<code>np.arange</code> excludes the stop value, so to include 10 the stop must be past it: <code>np.arange(0, 11, 2)</code> → <code>[0 2 4 6 8 10]</code>. <code>np.linspace(0, 10, 2)</code> gives just 2 points, <code>[0. 10.]</code>.",
+  "from": "Collections questions Q110",
+  "their_id": "py-210",
+  "note": null
+ },
+ {
+  "id": "py8-s-211",
+  "ch": "py8",
+  "sub": null,
+  "q": "What does <code>np.zeros((3,3))</code> create?",
+  "o": [
+   "A 3x3 matrix of null values",
+   "A 3x3 matrix of 0s",
+   "A 3x3 matrix of 1s",
+   "An empty list"
+  ],
+  "a": 1,
+  "e": "<code>np.zeros(shape)</code> fills an array of that shape with <code>0.</code> (float zeros). The 1s version is <code>np.ones</code>.",
+  "from": "Collections questions Q122",
+  "their_id": "py-211",
+  "note": null
+ },
+ {
+  "id": "py8-s-212",
+  "ch": "py8",
+  "sub": null,
+  "q": "How do you import the NumPy library?",
+  "o": [
+   "<code>include numpy</code>",
+   "<code>import numpy as np</code>",
+   "<code>using numpy</code>",
+   "<code>from numpy import *</code>"
+  ],
+  "a": 1,
+  "e": "<code>import numpy as np</code> is the standard convention, giving the short alias <code>np</code>. <code>include</code> (C) and <code>using</code> (C#) are not Python. <code>from numpy import *</code> also runs, but it dumps every name into your namespace and is discouraged.",
+  "from": "Collections questions Q140",
+  "their_id": "py-212",
+  "note": "Review note from the source bank: Option (d) from numpy import is also valid Python. (b) is the standard answer and matches the answer key."
+ },
+ {
+  "id": "py8-s-384",
+  "ch": "py8",
+  "sub": null,
+  "q": "A researcher uses NumPy for array operations. What is the result?<pre><code>import numpy as np\n\narr = np.array([[1, 2, 3], [4, 5, 6], [7, 8, 9]])\nmask = arr &gt; 5\nresult = arr[mask].sum() + arr[~mask].mean()\nprint(int(result))</code></pre>",
+  "o": [
+   "30",
+   "33",
+   "36",
+   "39"
+  ],
+  "a": 1,
+  "e": "<code>arr[mask]</code> keeps 6, 7, 8, 9 → sum 30. <code>~mask</code> keeps 1–5 → mean 3. Total \\(30 + 3 = 33\\).",
+  "from": "KA AI Mock Placement Exam Q5",
+  "their_id": "py-384",
+  "note": null
+ },
+ {
+  "id": "py8-s-385",
+  "ch": "py8",
+  "sub": null,
+  "q": "A student performs advanced NumPy broadcasting. What is the output?<pre><code>import numpy as np\n\na = np.array([[1, 2], [3, 4]])\nb = np.array([10, 20])\nresult = a + b[:, np.newaxis]\nprint(result[1, 0])</code></pre>",
+  "o": [
+   "11",
+   "13",
+   "23",
+   "24"
+  ],
+  "a": 2,
+  "e": "<code>b[:, np.newaxis]</code> turns <code>b</code> into a column <code>[[10], [20]]</code> (shape <code>(2, 1)</code>), so 10 is added to row 0 and 20 to row 1: <code>[[11, 12], [23, 24]]</code>. <code>result[1, 0]</code> is 23.",
+  "from": "KA AI Mock Placement Exam Q9",
+  "their_id": "py-385",
+  "note": null
+ },
+ {
+  "id": "py8-s-386",
+  "ch": "py8",
+  "sub": null,
+  "q": "A researcher uses NumPy for matrix operations. What is the result?<pre><code>import numpy as np\n\nA = np.array([[1, 2], [3, 4]])\nB = np.array([[5, 6], [7, 8]])\nresult = np.trace(A @ B) - np.trace(B @ A)\nprint(result)</code></pre>",
+  "o": [
+   "0",
+   "19",
+   "43",
+   "70"
+  ],
+  "a": 0,
+  "e": "Even though \\(AB \\ne BA\\), their traces are always equal: \\(\\text{tr}(AB) = \\text{tr}(BA)\\). Here both are 69, so the difference is 0.",
+  "from": "KA AI Mock Placement Exam Q14",
+  "their_id": "py-386",
+  "note": null
+ },
+ {
+  "id": "py8-s-387",
+  "ch": "py8",
+  "sub": null,
+  "q": "A student performs NumPy advanced indexing. What is the result?<pre><code>import numpy as np\n\narr = np.array([[1, 2, 3], [4, 5, 6], [7, 8, 9]])\nrows = np.array([0, 2])\ncols = np.array([1, 2])\nresult = arr[rows, cols].sum()\nprint(result)</code></pre>",
+  "o": [
+   "10",
+   "12",
+   "11",
+   "20"
+  ],
+  "a": 2,
+  "e": "Index arrays are paired element by element: <code>arr[0, 1] = 2</code> and <code>arr[2, 2] = 9</code> (not a 2×2 block). Sum \\(2 + 9 = 11\\).",
+  "from": "KA AI Mock Placement Exam Q17",
+  "their_id": "py-387",
+  "note": null
+ },
+ {
+  "id": "py8-s-388",
+  "ch": "py8",
+  "sub": null,
+  "q": "A student performs NumPy array manipulation. What is the output?<pre><code>import numpy as np\n\narr = np.arange(12).reshape(3, 4)\nresult = arr[arr % 3 == 0].sum()\nprint(result)</code></pre>",
+  "o": [
+   "9",
+   "18",
+   "27",
+   "36"
+  ],
+  "a": 1,
+  "e": "The array holds 0–11. The mask keeps the multiples of 3: 0, 3, 6, 9. Their sum is 18 (the reshape does not change the values).",
+  "from": "KA AI Mock Placement Exam Q20",
+  "their_id": "py-388",
+  "note": null
+ },
+ {
+  "id": "py8-s-389",
+  "ch": "py8",
+  "sub": null,
+  "q": "A researcher uses basic NumPy operations. What is the result?<pre><code>import numpy as np\n\narr = np.array([1, 2, 3, 4, 5, 6])\nresult = arr[arr &gt; 3].mean()\nprint(int(result))</code></pre>",
+  "o": [
+   "3",
+   "4",
+   "5",
+   "6"
+  ],
+  "a": 2,
+  "e": "<code>arr &gt; 3</code> keeps 4, 5, 6, whose mean is 5.0; <code>int</code> prints 5.",
+  "from": "KA AI Mock Placement Exam Q27",
+  "their_id": "py-389",
+  "note": null
+ },
+ {
+  "id": "la1-s-1",
+  "ch": "la1",
+  "sub": "1.1",
+  "q": "Which statement about a linear combination \\(c_1\\mathbf{u}_1 + c_2\\mathbf{u}_2 + \\cdots + c_m\\mathbf{u}_m\\) is correct?",
+  "o": [
+   "It must use exactly two vectors, \\(\\mathbf{u}\\) and \\(\\mathbf{v}\\), of the same size",
+   "Each coefficient \\(c_i\\) must be a positive whole number",
+   "It can use any number of same-size vectors, with any real \\(c_i\\)",
+   "The coefficients \\(c_1, \\dots, c_m\\) must add up to 1"
+  ],
+  "a": 2,
+  "e": "A linear combination multiplies each vector by a scalar and adds the results. You may use any number \\(m\\) of vectors (they must have the same size so they can be added), and the scalars \\(c_i\\) can be <b>any real numbers</b> — negative, fractional or zero. Coefficients summing to 1 is a special case (an affine combination), not a requirement.",
+  "from": "p16",
+  "their_id": "la-001",
+  "note": null
+ },
+ {
+  "id": "la1-s-2",
+  "ch": "la1",
+  "sub": "1.1",
+  "q": "A nonzero vector \\(\\mathbf{u}\\) is scaled by \\(c\\). The result is shorter than \\(\\mathbf{u}\\) and points in the opposite direction. Which value could \\(c\\) be?",
+  "o": [
+   "\\(0.5\\)",
+   "\\(2\\)",
+   "\\(-2\\)",
+   "\\(-0.5\\)"
+  ],
+  "a": 3,
+  "e": "\\(\\|c\\mathbf{u}\\| = |c|\\,\\|\\mathbf{u}\\|\\).<br>1. Opposite direction → \\(c \\lt  0\\).<br>2. Shorter → \\(|c| \\lt  1\\).<br>Only \\(c = -0.5\\) satisfies both (\\(-2\\) reverses but doubles the length; \\(0.5\\) shrinks but keeps the direction).",
+  "from": "p17",
+  "their_id": "la-002",
+  "note": null
+ },
+ {
+  "id": "la1-s-3",
+  "ch": "la1",
+  "sub": "1.1",
+  "q": "Find the vector \\(\\mathbf{x}\\) such that \\(\\mathbf{x} + \\mathbf{u} = \\mathbf{v}\\), where \\(\\mathbf{u} = (2, -1)\\) and \\(\\mathbf{v} = (5, 3)\\).",
+  "o": [
+   "\\((-3, -4)\\)",
+   "\\((7, 2)\\)",
+   "\\((3, 4)\\)",
+   "\\((3, 2)\\)"
+  ],
+  "a": 2,
+  "e": "Subtract \\(\\mathbf{u}\\) from both sides:<br>\\[\\mathbf{x} = \\mathbf{v} - \\mathbf{u} = (5-2,\\; 3-(-1)) = (3, 4)\\]<br>Check: \\((3,4) + (2,-1) = (5,3)\\) ✓",
+  "from": "p18",
+  "their_id": "la-003",
+  "note": null
+ },
+ {
+  "id": "la1-s-7",
+  "ch": "la1",
+  "sub": "1.1",
+  "q": "Which statement about the zero vector \\(\\mathbf{0}\\) in \\(\\mathbb{R}^n\\) is correct?",
+  "o": [
+   "It is the scalar 0, so it can be added to vectors of any size",
+   "It has \\(n\\) entries, all equal to 1",
+   "It has \\(n\\) entries, all 0, and \\(\\mathbf{u} + \\mathbf{0} = \\mathbf{u}\\) for every \\(n\\)-vector \\(\\mathbf{u}\\)",
+   "It has \\(n\\) entries, all 0, and \\(\\mathbf{u} + \\mathbf{0} = \\mathbf{0}\\) for every \\(n\\)-vector \\(\\mathbf{u}\\)"
+  ],
+  "a": 2,
+  "e": "The zero vector of \\(\\mathbb{R}^n\\) is \\((0, 0, \\dots, 0)\\) with \\(n\\) entries. It is the additive identity: adding it changes nothing, so \\(\\mathbf{u} + \\mathbf{0} = \\mathbf{u}\\). It is a vector (not a scalar) and can only be added to \\(n\\)-vectors.",
+  "from": "p22",
+  "their_id": "la-007",
+  "note": null
+ },
+ {
+  "id": "la1-s-9",
+  "ch": "la1",
+  "sub": "1.1",
+  "q": "What is the standard unit vector \\(\\mathbf{e}_2\\) in \\(\\mathbb{R}^4\\)?",
+  "o": [
+   "\\((0, 1, 0, 0)\\)",
+   "\\((0, 1)\\)",
+   "\\((0, 0, 1, 0)\\)",
+   "\\((1, 0, 1, 1)\\)"
+  ],
+  "a": 0,
+  "e": "\\(\\mathbf{e}_i\\) in \\(\\mathbb{R}^n\\) has \\(n\\) entries: a 1 in position \\(i\\) and 0 elsewhere. In \\(\\mathbb{R}^4\\), \\(\\mathbf{e}_2 = (0, 1, 0, 0)\\). \\((0,1)\\) is \\(\\mathbf{e}_2\\) in \\(\\mathbb{R}^2\\), and \\((0,0,1,0)\\) is \\(\\mathbf{e}_3\\).",
+  "from": "p24",
+  "their_id": "la-009",
+  "note": null
+ },
+ {
+  "id": "la1-s-10",
+  "ch": "la1",
+  "sub": "1.1",
+  "q": "Which scalar \\(c\\) satisfies \\(c(1, 2) = (3, 5)\\)?",
+  "o": [
+   "\\(c = 3\\)",
+   "No such \\(c\\) exists",
+   "\\(c = 8/3\\)",
+   "\\(c = 5/2\\)"
+  ],
+  "a": 1,
+  "e": "\\(c(1,2) = (c, 2c)\\). Matching entries: \\(c = 3\\) from the first, but then \\(2c = 6 \\ne 5\\). The two equations contradict each other, so <b>no</b> scalar works — \\((3,5)\\) is not on the line spanned by \\((1,2)\\).",
+  "from": "p25",
+  "their_id": "la-010",
+  "note": null
+ },
+ {
+  "id": "la1-s-12",
+  "ch": "la1",
+  "sub": "1.2",
+  "q": "A query \\(\\mathbf{q} = (1, 1)\\) is compared with candidates \\(\\mathbf{a} = (2, 0)\\) and \\(\\mathbf{b} = (3, 3)\\). Using cosine similarity, which candidate is closest in direction to \\(\\mathbf{q}\\)?",
+  "o": [
+   "\\(\\mathbf{a}\\), since its cosine similarity with \\(\\mathbf{q}\\) is the larger one",
+   "Neither; both have the same cosine similarity with \\(\\mathbf{q}\\)",
+   "\\(\\mathbf{b}\\), with cosine similarity 1, against about 0.71 for \\(\\mathbf{a}\\)",
+   "\\(\\mathbf{a}\\), since \\(\\|\\mathbf{q} - \\mathbf{a}\\|\\) is smaller than \\(\\|\\mathbf{q} - \\mathbf{b}\\|\\)"
+  ],
+  "a": 2,
+  "e": "\\(\\cos(\\mathbf{q},\\mathbf{x}) = \\dfrac{\\mathbf{q}\\cdot\\mathbf{x}}{\\|\\mathbf{q}\\|\\|\\mathbf{x}\\|}\\)<br>1. \\(\\cos(\\mathbf{q},\\mathbf{a}) = \\dfrac{2}{\\sqrt2 \\cdot 2} = \\dfrac{1}{\\sqrt2} \\approx 0.71\\)<br>2. \\(\\cos(\\mathbf{q},\\mathbf{b}) = \\dfrac{6}{\\sqrt2 \\cdot \\sqrt{18}} = \\dfrac{6}{6} = 1\\)<br>\\(\\mathbf{b} = 3\\mathbf{q}\\) points in exactly the same direction. Distance is a different measure: it is affected by length, which cosine similarity ignores.",
+  "from": "p27",
+  "their_id": "la-012",
+  "note": null
+ },
+ {
+  "id": "la1-s-16",
+  "ch": "la1",
+  "sub": "1.2",
+  "q": "What is the cosine similarity of \\(\\mathbf{u} = (0, 0)\\) and \\(\\mathbf{v} = (3, 4)\\)?",
+  "o": [
+   "\\(-1\\), since the zero vector has no direction",
+   "Undefined, since \\(\\|\\mathbf{u}\\| = 0\\) in the denominator",
+   "\\(1\\), since the zero vector lies on every line through the origin",
+   "\\(0\\), since \\(\\mathbf{u} \\cdot \\mathbf{v} = 0\\)"
+  ],
+  "a": 1,
+  "e": "\\[\\cos\\theta = \\frac{\\mathbf{u}\\cdot\\mathbf{v}}{\\|\\mathbf{u}\\|\\,\\|\\mathbf{v}\\|} = \\frac{0}{0 \\cdot 5}\\]<br>Division by zero — the zero vector has no direction, so the angle (and cosine similarity) is undefined.",
+  "from": "p31 (also p44, options in a different order)",
+  "their_id": "la-016",
+  "note": null
+ },
+ {
+  "id": "la1-s-19",
+  "ch": "la1",
+  "sub": "1.2",
+  "q": "What is \\(\\|\\mathbf{u}\\|\\) for \\(\\mathbf{u} = (2, -1, 2, 4)\\)?",
+  "o": [
+   "\\(5\\)",
+   "\\(9\\)",
+   "\\(\\sqrt{23}\\)",
+   "\\(25\\)"
+  ],
+  "a": 0,
+  "e": "\\[\\|\\mathbf{u}\\| = \\sqrt{4 + 1 + 4 + 16} = \\sqrt{25} = 5\\]",
+  "from": "p34",
+  "their_id": "la-019",
+  "note": null
+ },
+ {
+  "id": "la1-s-22",
+  "ch": "la1",
+  "sub": "1.2",
+  "q": "What is the cosine similarity of \\(\\mathbf{u} = (2, 1)\\) and \\(\\mathbf{v} = (1, 3)\\)?",
+  "o": [
+   "\\(5\\)",
+   "\\(1/10\\)",
+   "\\(1/\\sqrt{2}\\)",
+   "\\(1/3\\)"
+  ],
+  "a": 2,
+  "e": "1. \\(\\mathbf{u}\\cdot\\mathbf{v} = 2(1) + 1(3) = 5\\)<br>2. \\(\\|\\mathbf{u}\\| = \\sqrt5\\), \\(\\|\\mathbf{v}\\| = \\sqrt{10}\\)<br>3. \\(\\cos\\theta = \\dfrac{5}{\\sqrt5\\,\\sqrt{10}} = \\dfrac{5}{\\sqrt{50}} = \\dfrac{5}{5\\sqrt2} = \\dfrac{1}{\\sqrt2}\\) (angle \\(45^\\circ\\))",
+  "from": "p37",
+  "their_id": "la-022",
+  "note": null
+ },
+ {
+  "id": "la1-s-23",
+  "ch": "la1",
+  "sub": "1.2",
+  "q": "A text is represented by its word-count vector \\(\\mathbf{x} \\ne \\mathbf{0}\\). A second text is the same text pasted twice, so its vector is \\(2\\mathbf{x}\\). Which statement is correct?",
+  "o": [
+   "Cosine similarity 2; distance \\(\\|\\mathbf{x}\\|\\)",
+   "Cosine similarity \\(1/2\\); distance 0",
+   "Cosine similarity 1; distance \\(\\|\\mathbf{x}\\|\\)",
+   "Cosine similarity 1; distance 0"
+  ],
+  "a": 2,
+  "e": "1. \\(2\\mathbf{x}\\) points in the same direction as \\(\\mathbf{x}\\), so cosine similarity \\(= 1\\) (it can never exceed 1).<br>2. Distance: \\(\\|2\\mathbf{x} - \\mathbf{x}\\| = \\|\\mathbf{x}\\| \\gt  0\\).<br>This is why cosine similarity is preferred for comparing documents of different lengths.",
+  "from": "p38",
+  "their_id": "la-023",
+  "note": null
+ },
+ {
+  "id": "la1-s-24",
+  "ch": "la1",
+  "sub": "1.2",
+  "q": "For which pair of nonzero vectors does \\(\\|\\mathbf{u} + \\mathbf{v}\\| = \\|\\mathbf{u}\\| + \\|\\mathbf{v}\\|\\) hold exactly?",
+  "o": [
+   "Vectors in the same direction, such as \\(\\mathbf{u}\\) and \\(\\mathbf{v} = 2\\mathbf{u}\\)",
+   "Perpendicular vectors, such as \\(\\mathbf{u} = (1, 0)\\) and \\(\\mathbf{v} = (0, 1)\\)",
+   "None; for nonzero vectors the inequality is always strict",
+   "Vectors in opposite directions, such as \\(\\mathbf{u}\\) and \\(\\mathbf{v} = -2\\mathbf{u}\\)"
+  ],
+  "a": 0,
+  "e": "Equality in the triangle inequality happens when the vectors point the same way. With \\(\\mathbf{v} = 2\\mathbf{u}\\): \\(\\|3\\mathbf{u}\\| = 3\\|\\mathbf{u}\\| = \\|\\mathbf{u}\\| + 2\\|\\mathbf{u}\\|\\) ✓.<br>Perpendicular: \\(\\|(1,1)\\| = \\sqrt2 \\lt  2\\). Opposite: \\(\\|-\\mathbf{u}\\| = \\|\\mathbf{u}\\| \\lt  3\\|\\mathbf{u}\\|\\).",
+  "from": "p39",
+  "their_id": "la-024",
+  "note": null
+ },
+ {
+  "id": "la1-s-26",
+  "ch": "la1",
+  "sub": "1.2",
+  "q": "The distance between the points \\((1, k)\\) and \\((4, 2)\\) is 5. What are the possible values of \\(k\\)?",
+  "o": [
+   "\\(k = 4\\) or \\(k = 0\\)",
+   "\\(k = 6\\) or \\(k = -2\\)",
+   "\\(k = 7\\) or \\(k = -3\\)",
+   "\\(k = 6\\) only"
+  ],
+  "a": 1,
+  "e": "1. \\(\\sqrt{(4-1)^2 + (2-k)^2} = 5\\)<br>2. \\(9 + (2-k)^2 = 25 \\Rightarrow (2-k)^2 = 16\\)<br>3. \\(2 - k = \\pm 4 \\Rightarrow k = -2\\) or \\(k = 6\\)",
+  "from": "p41",
+  "their_id": "la-026",
+  "note": null
+ },
+ {
+  "id": "la1-s-28",
+  "ch": "la1",
+  "sub": "1.2",
+  "q": "Which of these vectors is a unit vector?",
+  "o": [
+   "\\((0.2, 0.8)\\)",
+   "\\((1, 1)\\)",
+   "\\((0.6, -0.8)\\)",
+   "\\((0.5, 0.5)\\)"
+  ],
+  "a": 2,
+  "e": "A unit vector has norm 1. Check \\(\\|\\cdot\\|^2\\):<br>- \\((0.6,-0.8)\\): \\(0.36 + 0.64 = 1\\) ✓<br>- \\((0.2,0.8)\\): \\(0.04 + 0.64 = 0.68\\)<br>- \\((1,1)\\): \\(2\\)<br>- \\((0.5,0.5)\\): \\(0.5\\)<br>(Entries adding to 1 is not the test.)",
+  "from": "p43",
+  "their_id": "la-028",
+  "note": null
+ },
+ {
+  "id": "la1-s-130",
+  "ch": "la1",
+  "sub": "1.1",
+  "q": "We write \\(\\begin{bmatrix} 4 \\\\ 2 \\end{bmatrix}\\) as a linear combination of \\(\\begin{bmatrix} 1 \\\\ 1 \\end{bmatrix}\\) and \\(\\begin{bmatrix} 1 \\\\ 2 \\end{bmatrix}\\). The coefficients of the linear combination are:",
+  "o": [
+   "\\(2\\) and \\(3\\)",
+   "\\(-1\\) and \\(1\\)",
+   "\\(6\\) and \\(-2\\)",
+   "\\(3\\) and \\(0\\)",
+   "none of the answers"
+  ],
+  "a": 2,
+  "e": "Solve \\(c_1(1,1) + c_2(1,2) = (4,2)\\):<br>1. \\(c_1 + c_2 = 4\\)<br>2. \\(c_1 + 2c_2 = 2\\)<br>3. Subtract: \\(c_2 = -2\\), so \\(c_1 = 6\\).<br>Check: \\(6(1,1) - 2(1,2) = (4, 2)\\) ✓",
+  "from": "Old exams (KAUST test bank) p.10",
+  "their_id": "la-130",
+  "note": null
+ },
+ {
+  "id": "la1-s-131",
+  "ch": "la1",
+  "sub": "1.1",
+  "q": "Given \\(\\mathbf{u} = (2, -1, 4)\\) and \\(\\mathbf{v} = (1, 3, -2)\\), what is \\(2\\mathbf{u} - \\mathbf{v}\\)?",
+  "o": [
+   "\\((3, -5, 10)\\)",
+   "\\((3, 1, 6)\\)",
+   "\\((5, 1, 6)\\)",
+   "\\((3, -5, 6)\\)"
+  ],
+  "a": 0,
+  "e": "1. \\(2\\mathbf{u} = (4, -2, 8)\\)<br>2. \\(2\\mathbf{u} - \\mathbf{v} = (4-1,\\; -2-3,\\; 8-(-2)) = (3, -5, 10)\\)<br>The third entry is \\(8 + 2 = 10\\) (subtracting \\(-2\\) adds 2).",
+  "from": "SEVENTEEN test bank (LA) Q1",
+  "their_id": "la-131",
+  "note": "Review note from the source bank: The source answer key says (d) (3,-5,6), but the calculation gives (3,-5,10), option (a). Please double-check with your instructor."
+ },
+ {
+  "id": "la1-s-132",
+  "ch": "la1",
+  "sub": "1.1",
+  "q": "Which of the following represents a linear combination of \\(\\mathbf{u} = (1, 0, 1)\\) and \\(\\mathbf{v} = (0, 1, 2)\\)?",
+  "o": [
+   "\\(\\mathbf{w} = (3, 1, 5)\\)",
+   "\\(\\mathbf{w} = (3, 1, 4)\\)",
+   "\\(\\mathbf{w} = (1, 1, 1)\\)",
+   "\\(\\mathbf{w} = (2, 2, 3)\\)"
+  ],
+  "a": 0,
+  "e": "\\(a\\mathbf{u} + b\\mathbf{v} = (a,\\; b,\\; a + 2b)\\). The first two entries fix \\(a\\) and \\(b\\); the third must equal \\(a + 2b\\).<br>- \\((3,1,5)\\): \\(3 + 2(1) = 5\\) ✓<br>- \\((3,1,4)\\): needs 5 ✗; \\((1,1,1)\\): needs 3 ✗; \\((2,2,3)\\): needs 6 ✗",
+  "from": "SEVENTEEN test bank (LA) Q2",
+  "their_id": "la-132",
+  "note": null
+ },
+ {
+  "id": "la1-s-134",
+  "ch": "la1",
+  "sub": "1.2",
+  "q": "The value of \\(\\lambda\\) for which \\(\\mathbf{u} = \\begin{bmatrix} 3 \\\\ -2 \\\\ 1 \\end{bmatrix}\\) and \\(\\mathbf{v} = \\begin{bmatrix} 4 \\\\ 3 \\\\ -\\lambda \\end{bmatrix}\\) are orthogonal (perpendicular) is:",
+  "o": [
+   "\\(12\\)",
+   "\\(-6\\)",
+   "\\(6\\)",
+   "\\(-12\\)",
+   "none of the answers"
+  ],
+  "a": 2,
+  "e": "Orthogonal ⇔ \\(\\mathbf{u}\\cdot\\mathbf{v} = 0\\):<br>\\[3(4) + (-2)(3) + 1(-\\lambda) = 12 - 6 - \\lambda = 6 - \\lambda = 0 \\Rightarrow \\lambda = 6\\]",
+  "from": "Old exams (KAUST test bank) p.15",
+  "their_id": "la-134",
+  "note": null
+ },
+ {
+  "id": "la1-s-135",
+  "ch": "la1",
+  "sub": "1.2",
+  "q": "The expression \\(\\|\\mathbf{u} + \\mathbf{v}\\|^2 + \\|\\mathbf{u} - \\mathbf{v}\\|^2 =\\)",
+  "o": [
+   "\\(2\\|\\mathbf{u}\\|^2 - 2\\|\\mathbf{v}\\|^2\\)",
+   "\\(2\\|\\mathbf{u}\\|^2 + 2\\|\\mathbf{v}\\|^2\\)",
+   "\\(2\\|\\mathbf{u}\\|^2 - 4\\|\\mathbf{u}\\|\\|\\mathbf{v}\\| + 2\\|\\mathbf{v}\\|^2\\)",
+   "\\(2\\|\\mathbf{u}\\|^2 + 4\\|\\mathbf{u}\\|\\|\\mathbf{v}\\| + 2\\|\\mathbf{v}\\|^2\\)",
+   "none of the answers"
+  ],
+  "a": 1,
+  "e": "Expand with \\(\\|\\mathbf{x}\\|^2 = \\mathbf{x}\\cdot\\mathbf{x}\\):<br>1. \\(\\|\\mathbf{u}+\\mathbf{v}\\|^2 = \\|\\mathbf{u}\\|^2 + 2\\,\\mathbf{u}\\cdot\\mathbf{v} + \\|\\mathbf{v}\\|^2\\)<br>2. \\(\\|\\mathbf{u}-\\mathbf{v}\\|^2 = \\|\\mathbf{u}\\|^2 - 2\\,\\mathbf{u}\\cdot\\mathbf{v} + \\|\\mathbf{v}\\|^2\\)<br>3. Add: the \\(\\pm 2\\,\\mathbf{u}\\cdot\\mathbf{v}\\) terms cancel → \\(2\\|\\mathbf{u}\\|^2 + 2\\|\\mathbf{v}\\|^2\\) (the parallelogram law).",
+  "from": "Old exams (KAUST test bank) p.39 Q2",
+  "their_id": "la-135",
+  "note": null
+ },
+ {
+  "id": "la1-s-136",
+  "ch": "la1",
+  "sub": "1.2",
+  "q": "Let \\(\\mathbf{u} = \\begin{bmatrix} -3 \\\\ 1 \\end{bmatrix}\\) and \\(\\mathbf{v} = \\begin{bmatrix} 1 \\\\ -3 \\end{bmatrix}\\), then the triangle inequality is:",
+  "o": [
+   "\\(\\sqrt2 \\le 2\\sqrt{10}\\)",
+   "\\(2\\sqrt2 \\le \\sqrt{10}\\)",
+   "\\(1 \\le \\sqrt5\\)",
+   "\\(\\sqrt2 \\le \\sqrt5\\)",
+   "none of the answers"
+  ],
+  "a": 2,
+  "e": "1. \\(\\mathbf{u} + \\mathbf{v} = (-2, -2)\\), so \\(\\|\\mathbf{u}+\\mathbf{v}\\| = 2\\sqrt2\\)<br>2. \\(\\|\\mathbf{u}\\| = \\|\\mathbf{v}\\| = \\sqrt{10}\\), so \\(\\|\\mathbf{u}\\| + \\|\\mathbf{v}\\| = 2\\sqrt{10}\\)<br>3. Triangle inequality: \\(2\\sqrt2 \\le 2\\sqrt{10}\\). Dividing both sides by \\(2\\sqrt2\\) gives the equivalent form \\(1 \\le \\sqrt5\\) — option (c), the answer marked in the source.",
+  "from": "Old exams (KAUST test bank) p.40 Q4",
+  "their_id": "la-136",
+  "note": "Review note from the source bank: The unsimplified inequality 2\\sqrt2 \\le 2\\sqrt{10} is not listed; (c) is its simplified equivalent, so some may argue for \"none of the answers\"."
+ },
+ {
+  "id": "la1-s-137",
+  "ch": "la1",
+  "sub": "1.2",
+  "q": "The angle between \\(\\mathbf{v} = (1, -1, 3)\\) and \\(\\mathbf{u} = (2, 2, 0)\\) is:",
+  "o": [
+   "zero",
+   "\\(\\pi/4\\)",
+   "\\(\\pi/2\\)",
+   "\\(\\pi\\)"
+  ],
+  "a": 2,
+  "e": "\\(\\mathbf{v}\\cdot\\mathbf{u} = 1(2) + (-1)(2) + 3(0) = 0\\), so \\(\\cos\\theta = 0\\) and \\(\\theta = \\pi/2\\) (\\(90^\\circ\\)): the vectors are orthogonal.",
+  "from": "KAUST qualifying exam Q6 (from the review PDF)",
+  "their_id": "la-137",
+  "note": null
+ },
+ {
+  "id": "la1-s-141",
+  "ch": "la1",
+  "sub": "1.2",
+  "q": "Two vectors \\(\\mathbf{u}\\) and \\(\\mathbf{v}\\) are orthogonal (perpendicular) if and only if:",
+  "o": [
+   "\\(\\mathbf{u}^{\\mathsf T}\\mathbf{v} = 1\\)",
+   "\\(\\mathbf{u}^{\\mathsf T}\\mathbf{v} = -1\\)",
+   "\\(\\mathbf{u}^{\\mathsf T}\\mathbf{v} = 0\\)",
+   "\\(\\|\\mathbf{u} - \\mathbf{v}\\| = 0\\)"
+  ],
+  "a": 2,
+  "e": "\\(\\mathbf{u}^{\\mathsf T}\\mathbf{v} = \\|\\mathbf{u}\\|\\|\\mathbf{v}\\|\\cos\\theta\\), and \\(\\cos 90^\\circ = 0\\). So perpendicular ⇔ dot product \\(= 0\\). \\(\\|\\mathbf{u}-\\mathbf{v}\\| = 0\\) means the vectors are equal.",
+  "from": "SEVENTEEN test bank (LA) Q9",
+  "their_id": "la-141",
+  "note": null
+ },
+ {
+  "id": "la1-s-143",
+  "ch": "la1",
+  "sub": "1.2",
+  "q": "What is the cosine similarity between \\(\\mathbf{q} = (1, 1)\\) and \\(\\mathbf{a} = (2, 0)\\)?",
+  "o": [
+   "\\(1\\)",
+   "\\(1/2\\)",
+   "\\(1/\\sqrt2\\)",
+   "\\(0\\)"
+  ],
+  "a": 2,
+  "e": "\\(\\dfrac{\\mathbf{q}\\cdot\\mathbf{a}}{\\|\\mathbf{q}\\|\\|\\mathbf{a}\\|} = \\dfrac{2}{\\sqrt2 \\cdot 2} = \\dfrac{1}{\\sqrt2} \\approx 0.71\\) (an angle of \\(45^\\circ\\)).",
+  "from": "SEVENTEEN test bank (LA) Q11",
+  "their_id": "la-143",
+  "note": null
+ },
+ {
+  "id": "la1-s-147",
+  "ch": "la1",
+  "sub": "1.2",
+  "q": "What is the geometric interpretation of the dot product of two vectors being zero?",
+  "o": [
+   "They are parallel",
+   "They are perpendicular (orthogonal)",
+   "They are equal",
+   "They are opposite"
+  ],
+  "a": 1,
+  "e": "\\(\\mathbf{u}\\cdot\\mathbf{v} = \\|\\mathbf{u}\\|\\|\\mathbf{v}\\|\\cos\\theta = 0\\) for nonzero vectors means \\(\\cos\\theta = 0\\), i.e. \\(\\theta = 90^\\circ\\).",
+  "from": "Collections questions Q114",
+  "their_id": "la-147",
+  "note": null
+ },
+ {
+  "id": "la1-s-456",
+  "ch": "la1",
+  "sub": "1.2",
+  "q": "For a perceptron with sigmoid activation, if the input is \\(\\mathbf{x} = [1, 2]\\), weights are \\(\\mathbf{w} = [0.5, -0.3]\\), and bias is \\(b = 0.1\\), what is the output before activation?",
+  "o": [
+   "0.0",
+   "0.5",
+   "1.0",
+   "1.5"
+  ],
+  "a": 0,
+  "e": "Before activation the output is \\(\\mathbf{w}^{\\mathsf T}\\mathbf{x} + b = 0.5(1) - 0.3(2) + 0.1 = 0.5 - 0.6 + 0.1 = 0\\).",
+  "from": "KA AI Mock Placement Exam Q54",
+  "their_id": "la-456",
+  "note": null
+ },
+ {
+  "id": "la2-s-32",
+  "ch": "la2",
+  "sub": "2.1",
+  "q": "For which values of \\(x\\) and \\(y\\) is the matrix \\(\\begin{bmatrix} 1 & 2x & 4 \\\\ x+3 & 0 & 5 \\\\ 4 & y & 2 \\end{bmatrix}\\) symmetric?",
+  "o": [
+   "\\(x = 1.5, y = 5\\)",
+   "\\(x = -3, y = 5\\)",
+   "\\(x = 3, y = 5\\)",
+   "\\(x = 3, y = 4\\)"
+  ],
+  "a": 2,
+  "e": "Symmetric means \\(a_{ij} = a_{ji}\\).<br>1. \\(a_{12} = a_{21}\\): \\(2x = x + 3 \\Rightarrow x = 3\\)<br>2. \\(a_{23} = a_{32}\\): \\(5 = y\\)<br>3. \\(a_{13} = a_{31} = 4\\) ✓ already",
+  "from": "p48",
+  "their_id": "la-032",
+  "note": null
+ },
+ {
+  "id": "la2-s-35",
+  "ch": "la2",
+  "sub": "2.1",
+  "q": "A square matrix \\(\\mathbf{A}\\) is lower triangular exactly when:",
+  "o": [
+   "\\(a_{ij} = 0\\) whenever \\(i \\gt  j\\)",
+   "\\(a_{ij} \\ne 0\\) whenever \\(i \\ge j\\)",
+   "\\(a_{ij} = 0\\) whenever \\(i \\ne j\\)",
+   "\\(a_{ij} = 0\\) whenever \\(i \\lt  j\\)"
+  ],
+  "a": 3,
+  "e": "Lower triangular: everything <b>above</b> the main diagonal is zero. Above the diagonal means row index &lt; column index, i.e. \\(i \\lt  j\\). Entries on or below the diagonal may be zero or nonzero. (\\(i \\gt  j\\) zero gives upper triangular; \\(i \\ne j\\) zero gives diagonal.)",
+  "from": "p51",
+  "their_id": "la-035",
+  "note": null
+ },
+ {
+  "id": "la2-s-36",
+  "ch": "la2",
+  "sub": "2.1",
+  "q": "\\(\\mathbf{A}\\) is \\(5 \\times 2\\) and \\(\\mathbf{B}\\) is \\(2 \\times 5\\). Which expression is defined?",
+  "o": [
+   "\\(\\mathbf{A} + \\mathbf{B}\\)",
+   "\\(2\\mathbf{A} + \\mathbf{B}\\)",
+   "\\(\\mathbf{A}^{\\mathsf T} + 3\\mathbf{B}\\)",
+   "\\(\\mathbf{A}^{\\mathsf T} + \\mathbf{B}^{\\mathsf T}\\)"
+  ],
+  "a": 2,
+  "e": "Addition needs equal sizes. \\(\\mathbf{A}^{\\mathsf T}\\) is \\(2 \\times 5\\) and \\(3\\mathbf{B}\\) is \\(2 \\times 5\\) ✓. The others add \\(5\\times2\\) to \\(2\\times5\\) (or \\(2\\times5\\) to \\(5\\times2\\)). Scalar multiples don't change the size.",
+  "from": "p52",
+  "their_id": "la-036",
+  "note": null
+ },
+ {
+  "id": "la2-s-40",
+  "ch": "la2",
+  "sub": "2.2",
+  "q": "\\(\\mathbf{A}\\) is a \\(3 \\times 5\\) matrix, and the vector \\(\\mathbf{x}\\) is treated as a matrix with one column. For \\(\\mathbf{A}\\mathbf{x}\\) to be defined:",
+  "o": [
+   "\\(\\mathbf{x}\\) must be \\(5 \\times 1\\), and \\(\\mathbf{A}\\mathbf{x}\\) is \\(5 \\times 1\\)",
+   "\\(\\mathbf{x}\\) must be \\(3 \\times 1\\), and \\(\\mathbf{A}\\mathbf{x}\\) is \\(5 \\times 1\\)",
+   "\\(\\mathbf{x}\\) must be \\(5 \\times 1\\), and \\(\\mathbf{A}\\mathbf{x}\\) is \\(3 \\times 1\\)",
+   "\\(\\mathbf{x}\\) must be \\(1 \\times 5\\), and \\(\\mathbf{A}\\mathbf{x}\\) is \\(3 \\times 5\\)"
+  ],
+  "a": 2,
+  "e": "\\((3 \\times \\underline{5})(\\underline{5} \\times 1)\\): the inner sizes must match, so \\(\\mathbf{x}\\) has 5 entries. The result takes the outer sizes: \\(3 \\times 1\\).",
+  "from": "p57",
+  "their_id": "la-040",
+  "note": null
+ },
+ {
+  "id": "la2-s-45",
+  "ch": "la2",
+  "sub": "2.2",
+  "q": "Let \\(\\mathbf{A} = \\begin{bmatrix} 1 & 3 & 1 \\\\ 2 & -1 & 1 \\end{bmatrix}\\) and \\(\\mathbf{e}_1 = (1, 0, 0)\\). What is \\(\\mathbf{A}\\mathbf{e}_1\\)?",
+  "o": [
+   "\\((1, 0, 0)\\)",
+   "\\((3, -1)\\)",
+   "\\((1, 2)\\)",
+   "\\((1, 3, 1)\\)"
+  ],
+  "a": 2,
+  "e": "\\(\\mathbf{A}\\mathbf{x}\\) is a combination of the columns of \\(\\mathbf{A}\\) with weights \\(x_i\\). With \\(\\mathbf{e}_1\\): \\(1\\cdot(\\text{col }1) + 0 + 0\\) = first column \\(= (1, 2)\\).",
+  "from": "p63",
+  "their_id": "la-045",
+  "note": null
+ },
+ {
+  "id": "la2-s-46",
+  "ch": "la2",
+  "sub": "2.2",
+  "q": "Viewing \\(\\mathbf{A}\\mathbf{x}\\) as a batch of dot products, the \\(i\\)-th entry of \\(\\mathbf{A}\\mathbf{x}\\) is:",
+  "o": [
+   "the dot product of column \\(i\\) of \\(\\mathbf{A}\\) with \\(\\mathbf{x}\\)",
+   "the number \\(x_i\\) times column \\(i\\) of \\(\\mathbf{A}\\)",
+   "the sum of the entries in row \\(i\\) of \\(\\mathbf{A}\\)",
+   "the dot product of row \\(i\\) of \\(\\mathbf{A}\\) with \\(\\mathbf{x}\\)"
+  ],
+  "a": 3,
+  "e": "Row view: \\((\\mathbf{A}\\mathbf{x})_i = \\sum_j a_{ij}x_j = (\\text{row } i) \\cdot \\mathbf{x}\\). (Option B describes one term of the column view, \\(\\mathbf{A}\\mathbf{x} = \\sum_i x_i \\cdot \\text{col}_i\\).)",
+  "from": "p64",
+  "their_id": "la-046",
+  "note": null
+ },
+ {
+  "id": "la2-s-149",
+  "ch": "la2",
+  "sub": "2.1",
+  "q": "Given \\(\\mathbf{A} = \\begin{bmatrix} 1.5 & -1 & 0 & 4 \\\\ 2 & 0.5 & 3.2 & -3 \\\\ -2 & 6 & 1 & 2.2 \\end{bmatrix}\\), what is the entry \\(a_{24}\\)?",
+  "o": [
+   "\\(6\\)",
+   "\\(-3\\)",
+   "\\(3.2\\)",
+   "\\(2.2\\)"
+  ],
+  "a": 1,
+  "e": "\\(a_{24}\\) = row 2, column 4. Row 2 is \\((2,\\; 0.5,\\; 3.2,\\; -3)\\), and its 4th entry is \\(-3\\). (\\(6\\) is \\(a_{32}\\).)",
+  "from": "SEVENTEEN test bank (LA) Q16",
+  "their_id": "la-149",
+  "note": null
+ },
+ {
+  "id": "la2-s-154",
+  "ch": "la2",
+  "sub": "2.1",
+  "q": "What is the Transpose of a matrix?",
+  "o": [
+   "Swapping rows and columns",
+   "Multiplying by -1",
+   "Finding the inverse",
+   "Rotating 90 degrees"
+  ],
+  "a": 0,
+  "e": "\\(\\mathbf{A}^{\\mathsf T}\\) turns each row into a column: \\((\\mathbf{A}^{\\mathsf T})_{ij} = a_{ji}\\). It is not a rotation (a rotation would also reverse the order).",
+  "from": "Collections questions Q67",
+  "their_id": "la-154",
+  "note": null
+ },
+ {
+  "id": "la2-s-155",
+  "ch": "la2",
+  "sub": "2.1",
+  "q": "The identity matrix has:",
+  "o": [
+   "1s everywhere",
+   "1s on the diagonal, 0s elsewhere",
+   "0s on the diagonal, 1s elsewhere",
+   "Random numbers"
+  ],
+  "a": 1,
+  "e": "\\(\\mathbf{I}\\) is square with 1s on the main diagonal and 0s elsewhere, so \\(\\mathbf{A}\\mathbf{I} = \\mathbf{I}\\mathbf{A} = \\mathbf{A}\\).",
+  "from": "Collections questions Q89",
+  "their_id": "la-155",
+  "note": null
+ },
+ {
+  "id": "la2-s-156",
+  "ch": "la2",
+  "sub": "2.1",
+  "q": "If \\(\\mathbf{A} = \\begin{bmatrix} 1 & 2 \\\\ 3 & 4 \\end{bmatrix}\\), what is \\(2\\mathbf{A}\\)?",
+  "o": [
+   "Adds 2 to all elements",
+   "Multiplies every element by 2",
+   "Squares the matrix",
+   "Adds a row of 2s"
+  ],
+  "a": 1,
+  "e": "Scalar multiplication multiplies each entry: \\(2\\mathbf{A} = \\begin{bmatrix} 2 & 4 \\\\ 6 & 8 \\end{bmatrix}\\). Squaring would be \\(\\mathbf{A}\\mathbf{A}\\).",
+  "from": "Collections questions Q98",
+  "their_id": "la-156",
+  "note": null
+ },
+ {
+  "id": "la2-s-158",
+  "ch": "la2",
+  "sub": "2.1",
+  "q": "What is the additive identity for \\(2 \\times 2\\) matrices?",
+  "o": [
+   "<code>[[0,0],[0,0]]</code>",
+   "<code>[[1,0],[0,1]]</code>"
+  ],
+  "a": 0,
+  "e": "The additive identity \\(\\mathbf{0}\\) leaves every matrix unchanged under addition: \\(\\mathbf{A} + \\mathbf{0} = \\mathbf{A}\\). The identity \\(\\mathbf{I}\\) (option B) is the identity for <b>multiplication</b>.",
+  "from": "Review PDF (slides-matched), LA Q1",
+  "their_id": "la-158",
+  "note": "Only two options are shown in the source."
+ },
+ {
+  "id": "la2-s-159",
+  "ch": "la2",
+  "sub": "2.1",
+  "q": "What is the result of scalar multiplication \\(2 \\cdot\\) <code>[[1,2],[3,4]]</code>?",
+  "o": [
+   "<code>[[2,2],[4,4]]</code>",
+   "<code>[[1,4],[3,8]]</code>",
+   "<code>[[2,4],[6,8]]</code>",
+   "<code>[[3,4],[5,6]]</code>"
+  ],
+  "a": 2,
+  "e": "Each entry is multiplied by 2: \\(1\\to2,\\; 2\\to4,\\; 3\\to6,\\; 4\\to8\\). Option B doubles only the second column; option D adds 2.",
+  "from": "Review PDF (slides-matched), LA Q2",
+  "their_id": "la-159",
+  "note": null
+ },
+ {
+  "id": "la2-s-160",
+  "ch": "la2",
+  "sub": "2.2",
+  "q": "Let \\(\\mathbf{A} = \\begin{bmatrix} 2 & 1 \\\\ 1 & 1 \\end{bmatrix}\\) and \\(\\mathbf{B} = \\begin{bmatrix} 3 & x \\\\ x & 1 \\end{bmatrix}\\). The value of \\(x\\) that makes \\(\\mathbf{AB} = \\mathbf{BA}\\) is:",
+  "o": [
+   "\\(x = 3\\)",
+   "\\(x = 2\\)",
+   "\\(x = 1\\)",
+   "\\(x = 0\\)",
+   "None of the answers"
+  ],
+  "a": 1,
+  "e": "1. \\(\\mathbf{AB} = \\begin{bmatrix} 6 + x & 2x + 1 \\\\ 3 + x & x + 1 \\end{bmatrix}\\)<br>2. \\(\\mathbf{BA} = \\begin{bmatrix} 6 + x & 3 + x \\\\ 2x + 1 & x + 1 \\end{bmatrix}\\)<br>3. They match when \\(2x + 1 = 3 + x \\Rightarrow x = 2\\).",
+  "from": "Old exams (KAUST test bank) p.13",
+  "their_id": "la-160",
+  "note": null
+ },
+ {
+  "id": "la2-s-161",
+  "ch": "la2",
+  "sub": "2.2",
+  "q": "If \\(\\mathbf{A} = \\begin{bmatrix} 0 & 1 \\\\ 2 & 1 \\end{bmatrix}\\) then \\(2\\mathbf{A}^{-1} + \\mathbf{A}^{\\mathsf T} =\\)",
+  "o": [
+   "\\(\\begin{bmatrix} -1 & 5 \\\\ 4 & 2 \\end{bmatrix}\\)",
+   "\\(\\begin{bmatrix} -1 & 3 \\\\ 3 & 1 \\end{bmatrix}\\)",
+   "\\(\\begin{bmatrix} -1/2 & 5 \\\\ 1 & 5/2 \\end{bmatrix}\\)",
+   "\\(\\begin{bmatrix} 9/2 & 3/2 \\\\ 1 & 0 \\end{bmatrix}\\)",
+   "none of the answers"
+  ],
+  "a": 1,
+  "e": "1. \\(\\det\\mathbf{A} = 0\\cdot1 - 1\\cdot2 = -2\\)<br>2. \\(\\mathbf{A}^{-1} = \\dfrac{1}{-2}\\begin{bmatrix} 1 & -1 \\\\ -2 & 0 \\end{bmatrix} = \\begin{bmatrix} -\\tfrac12 & \\tfrac12 \\\\ 1 & 0 \\end{bmatrix}\\), so \\(2\\mathbf{A}^{-1} = \\begin{bmatrix} -1 & 1 \\\\ 2 & 0 \\end{bmatrix}\\)<br>3. \\(\\mathbf{A}^{\\mathsf T} = \\begin{bmatrix} 0 & 2 \\\\ 1 & 1 \\end{bmatrix}\\)<br>4. Sum \\(= \\begin{bmatrix} -1 & 3 \\\\ 3 & 1 \\end{bmatrix}\\)",
+  "from": "Old exams (KAUST test bank) p.39 Q1",
+  "their_id": "la-161",
+  "note": null
+ },
+ {
+  "id": "la2-s-162",
+  "ch": "la2",
+  "sub": "2.2",
+  "q": "Let \\(\\mathbf{A}\\) and \\(\\mathbf{B}\\) be two square matrices, then \\((\\mathbf{A} - \\mathbf{B})(\\mathbf{A} + \\mathbf{B}) - (\\mathbf{A} + \\mathbf{B})^2\\) is equal to:",
+  "o": [
+   "\\(-2(\\mathbf{BA} + \\mathbf{AB})\\)",
+   "\\(-2(\\mathbf{BA} + \\mathbf{B}^2)\\)",
+   "\\(-2\\mathbf{AB}\\)",
+   "\\(-2\\mathbf{BA}\\)",
+   "none of the answers"
+  ],
+  "a": 1,
+  "e": "Expand carefully — order matters because \\(\\mathbf{AB} \\ne \\mathbf{BA}\\) in general:<br>1. \\((\\mathbf{A}-\\mathbf{B})(\\mathbf{A}+\\mathbf{B}) = \\mathbf{A}^2 + \\mathbf{AB} - \\mathbf{BA} - \\mathbf{B}^2\\)<br>2. \\((\\mathbf{A}+\\mathbf{B})^2 = \\mathbf{A}^2 + \\mathbf{AB} + \\mathbf{BA} + \\mathbf{B}^2\\)<br>3. Difference \\(= -2\\mathbf{BA} - 2\\mathbf{B}^2 = -2(\\mathbf{BA} + \\mathbf{B}^2)\\)",
+  "from": "Old exams (KAUST test bank) p.40 Q6",
+  "their_id": "la-162",
+  "note": null
+ },
+ {
+  "id": "la2-s-163",
+  "ch": "la2",
+  "sub": "2.2",
+  "q": "The product \\(\\begin{bmatrix} 1 & 1 & 0 \\\\ 1 & 0 & 2 \\\\ 0 & 2 & -3 \\end{bmatrix} \\cdot (1, 1, 1)\\) is equal to:",
+  "o": [
+   "\\((1, 3, -3)\\)",
+   "\\((2, 1, -1)\\)",
+   "\\((2, 1, 2)\\)",
+   "\\((2, 3, -1)\\)"
+  ],
+  "a": 3,
+  "e": "Multiplying by \\((1,1,1)\\) adds up each row:<br>1. \\(1 + 1 + 0 = 2\\)<br>2. \\(1 + 0 + 2 = 3\\)<br>3. \\(0 + 2 - 3 = -1\\)",
+  "from": "KAUST qualifying exam Q4 (from the review PDF)",
+  "their_id": "la-163",
+  "note": null
+ },
+ {
+  "id": "la2-s-164",
+  "ch": "la2",
+  "sub": "2.2",
+  "q": "If \\(\\mathbf{A}\\) is a \\(2 \\times 3\\) matrix and \\(\\mathbf{B}\\) is a \\(3 \\times 4\\) matrix, what is the size of the product \\(\\mathbf{AB}\\)?",
+  "o": [
+   "\\(3 \\times 3\\)",
+   "\\(2 \\times 4\\)",
+   "\\(4 \\times 2\\)",
+   "Undefined"
+  ],
+  "a": 1,
+  "e": "\\((2 \\times \\underline{3})(\\underline{3} \\times 4)\\): inner sizes match, and the result takes the outer sizes, \\(2 \\times 4\\).",
+  "from": "SEVENTEEN test bank (LA) Q22",
+  "their_id": "la-164",
+  "note": null
+ },
+ {
+  "id": "la2-s-170",
+  "ch": "la2",
+  "sub": "2.2",
+  "q": "What is the result of multiplying a \\(3 \\times 2\\) matrix by a \\(2 \\times 4\\) matrix?",
+  "o": [
+   "\\(3 \\times 2\\)",
+   "\\(2 \\times 4\\)",
+   "\\(3 \\times 4\\)",
+   "Error"
+  ],
+  "a": 2,
+  "e": "\\((3 \\times \\underline{2})(\\underline{2} \\times 4)\\): inner sizes match (2 = 2), result is \\(3 \\times 4\\).",
+  "from": "Collections questions Q65",
+  "their_id": "la-170",
+  "note": null
+ },
+ {
+  "id": "la2-s-171",
+  "ch": "la2",
+  "sub": "2.2",
+  "q": "What is the determinant of a singular matrix?",
+  "o": [
+   "1",
+   "0",
+   "Negative",
+   "Undefined"
+  ],
+  "a": 1,
+  "e": "A matrix is singular (not invertible) exactly when \\(\\det\\mathbf{A} = 0\\); the inverse formula would divide by zero.",
+  "from": "Collections questions Q66",
+  "their_id": "la-171",
+  "note": null
+ },
+ {
+  "id": "la2-s-172",
+  "ch": "la2",
+  "sub": "2.2",
+  "q": "If the determinant of a matrix is non-zero, the matrix is:",
+  "o": [
+   "Singular",
+   "Invertible",
+   "Zero matrix",
+   "Identity matrix"
+  ],
+  "a": 1,
+  "e": "\\(\\det\\mathbf{A} \\ne 0\\) ⇔ \\(\\mathbf{A}\\) is invertible (non-singular). It need not be the identity — e.g. \\(\\begin{bmatrix} 2 & 0 \\\\ 0 & 5 \\end{bmatrix}\\).",
+  "from": "Collections questions Q88",
+  "their_id": "la-172",
+  "note": null
+ },
+ {
+  "id": "la2-s-173",
+  "ch": "la2",
+  "sub": "2.2",
+  "q": "Which matrix operation is generally NOT commutative (\\(\\mathbf{AB} \\ne \\mathbf{BA}\\))?",
+  "o": [
+   "Matrix Addition",
+   "Matrix Multiplication",
+   "Scalar Multiplication",
+   "None"
+  ],
+  "a": 1,
+  "e": "\\(\\mathbf{A} + \\mathbf{B} = \\mathbf{B} + \\mathbf{A}\\) and \\(c\\mathbf{A} = \\mathbf{A}c\\) always, but \\(\\mathbf{AB}\\) and \\(\\mathbf{BA}\\) usually differ (and one may not even be defined).",
+  "from": "Collections questions Q105",
+  "their_id": "la-173",
+  "note": null
+ },
+ {
+  "id": "la2-s-174",
+  "ch": "la2",
+  "sub": "2.2",
+  "q": "What is the inverse of a matrix \\(\\mathbf{A}\\) denoted as?",
+  "o": [
+   "\\(\\mathbf{A}^{\\mathsf T}\\)",
+   "\\(\\mathbf{A}^{-1}\\)",
+   "\\(|\\mathbf{A}|\\)",
+   "\\(1/\\mathbf{A}\\)"
+  ],
+  "a": 1,
+  "e": "The inverse is written \\(\\mathbf{A}^{-1}\\) (with \\(\\mathbf{A}\\mathbf{A}^{-1} = \\mathbf{I}\\)). \\(\\mathbf{A}^{\\mathsf T}\\) is the transpose, \\(|\\mathbf{A}|\\) the determinant, and \\(1/\\mathbf{A}\\) is not used for matrices.",
+  "from": "Collections questions Q119",
+  "their_id": "la-174",
+  "note": null
+ },
+ {
+  "id": "la2-s-175",
+  "ch": "la2",
+  "sub": "2.2",
+  "q": "What is the shape of \\(\\mathbf{A} \\times \\mathbf{B}\\) if \\(\\mathbf{A}\\) is \\(4 \\times 2\\) and \\(\\mathbf{B}\\) is \\(2 \\times 5\\)?",
+  "o": [
+   "<code>(5, 4)</code>",
+   "<code>(4, 5)</code>",
+   "<code>(4, 2)</code>",
+   "<code>(2, 2)</code>"
+  ],
+  "a": 1,
+  "e": "\\((4 \\times \\underline{2})(\\underline{2} \\times 5)\\): inner 2s match; result is \\(4 \\times 5\\).",
+  "from": "Review PDF (slides-matched), LA Q3",
+  "their_id": "la-175",
+  "note": null
+ },
+ {
+  "id": "la2-s-176",
+  "ch": "la2",
+  "sub": "2.2",
+  "q": "What is the inverse of the matrix <code>[[1,1],[1,0]]</code>?",
+  "o": [
+   "<code>[[0,1],[1,1]]</code>",
+   "Does not exist",
+   "<code>[[1,-1],[-1,1]]</code>",
+   "<code>[[0,1],[1,-1]]</code>"
+  ],
+  "a": 3,
+  "e": "1. \\(\\det = 1\\cdot0 - 1\\cdot1 = -1 \\ne 0\\), so the inverse exists.<br>2. \\(\\mathbf{A}^{-1} = \\dfrac{1}{-1}\\begin{bmatrix} 0 & -1 \\\\ -1 & 1 \\end{bmatrix} = \\begin{bmatrix} 0 & 1 \\\\ 1 & -1 \\end{bmatrix}\\)<br>Check: \\(\\begin{bmatrix} 1 & 1 \\\\ 1 & 0 \\end{bmatrix}\\begin{bmatrix} 0 & 1 \\\\ 1 & -1 \\end{bmatrix} = \\mathbf{I}\\) ✓",
+  "from": "Review PDF (slides-matched), LA Q4",
+  "their_id": "la-176",
+  "note": null
+ },
+ {
+  "id": "la2-s-177",
+  "ch": "la2",
+  "sub": "2.2",
+  "q": "What is \\((\\mathbf{A}^{\\mathsf T})^{-1}\\) if \\(\\mathbf{A}\\) is invertible?",
+  "o": [
+   "\\(\\mathbf{A}^{-1}\\)",
+   "\\((\\mathbf{A}^{-1})^{\\mathsf T}\\)",
+   "\\(\\mathbf{A}\\)",
+   "\\(\\mathbf{A}^{\\mathsf T}\\)"
+  ],
+  "a": 1,
+  "e": "Transpose and inverse can be swapped: \\(\\mathbf{A}^{\\mathsf T}(\\mathbf{A}^{-1})^{\\mathsf T} = (\\mathbf{A}^{-1}\\mathbf{A})^{\\mathsf T} = \\mathbf{I}^{\\mathsf T} = \\mathbf{I}\\), so \\((\\mathbf{A}^{\\mathsf T})^{-1} = (\\mathbf{A}^{-1})^{\\mathsf T}\\).",
+  "from": "Review PDF (slides-matched), LA Q5",
+  "their_id": "la-177",
+  "note": null
+ },
+ {
+  "id": "la2-s-178",
+  "ch": "la2",
+  "sub": "2.2",
+  "q": "A machine learning model uses transformation matrix \\(\\mathbf{T} =\\) <code>[[1,2],[2,4]]</code> to map input features. Why might this cause numerical instability?",
+  "o": [
+   "The matrix has large values",
+   "The matrix is singular (det = 0)",
+   "The trace is too large",
+   "The matrix is not symmetric"
+  ],
+  "a": 1,
+  "e": "\\(\\det\\mathbf{T} = 1\\cdot4 - 2\\cdot2 = 0\\): the second row is twice the first, so \\(\\mathbf{T}\\) squashes the plane onto a line and has no inverse. Any computation that needs to undo \\(\\mathbf{T}\\) becomes unstable. (It is actually symmetric.)",
+  "from": "Review PDF (slides-matched), LA Q6",
+  "their_id": "la-178",
+  "note": null
+ },
+ {
+  "id": "la2-s-457",
+  "ch": "la2",
+  "sub": "2.2",
+  "q": "For a matrix \\(\\mathbf{A} = \\begin{bmatrix} 2 & 1 \\\\ 1 & 2 \\end{bmatrix}\\), what is the determinant?",
+  "o": [
+   "1",
+   "2",
+   "3",
+   "4"
+  ],
+  "a": 2,
+  "e": "\\(\\det\\mathbf{A} = ad - bc = 2 \\cdot 2 - 1 \\cdot 1 = 3\\).",
+  "from": "KA AI Mock Placement Exam Q34",
+  "their_id": "la-457",
+  "note": null
+ },
+ {
+  "id": "la2-s-458",
+  "ch": "la2",
+  "sub": "2.2",
+  "q": "For a matrix \\(\\mathbf{A} = \\begin{bmatrix} 1 & 2 & 3 \\\\ 0 & 1 & 4 \\\\ 0 & 0 & 1 \\end{bmatrix}\\), what is \\(\\mathbf{A}^{-1}\\)?",
+  "o": [
+   "\\(\\begin{bmatrix} 1 & -2 & 5 \\\\ 0 & 1 & -4 \\\\ 0 & 0 & 1 \\end{bmatrix}\\)",
+   "\\(\\begin{bmatrix} 1 & 2 & -5 \\\\ 0 & 1 & 4 \\\\ 0 & 0 & 1 \\end{bmatrix}\\)",
+   "\\(\\begin{bmatrix} 1 & -2 & -5 \\\\ 0 & 1 & -4 \\\\ 0 & 0 & 1 \\end{bmatrix}\\)",
+   "\\(\\begin{bmatrix} 1 & 2 & 3 \\\\ 0 & 1 & 4 \\\\ 0 & 0 & 1 \\end{bmatrix}\\)"
+  ],
+  "a": 0,
+  "e": "Check by multiplying: row 1 of \\(\\mathbf{A}\\) times column 3 of option A is \\(1(5) + 2(-4) + 3(1) = 0\\), and every other entry of \\(\\mathbf{AA}^{-1}\\) also matches \\(\\mathbf{I}\\). Option C fails there: \\(-5 - 8 + 3 = -10 \\ne 0\\).",
+  "from": "KA AI Mock Placement Exam Q60",
+  "their_id": "la-458",
+  "note": null
+ },
+ {
+  "id": "la3-s-50",
+  "ch": "la3",
+  "sub": "3.1",
+  "q": "In 3D space, each of the equations \\(x_1 + x_2 = 1\\) and \\(x_2 + x_3 = 2\\) describes a plane. Their common solutions \\((t - 1, 2 - t, t)\\), \\(t \\in \\mathbb{R}\\), form which set?",
+  "o": [
+   "all of \\(\\mathbb{R}^3\\)",
+   "a single point",
+   "a line",
+   "a plane"
+  ],
+  "a": 2,
+  "e": "The solutions have one free parameter \\(t\\): \\((t-1, 2-t, t) = (-1, 2, 0) + t(1, -1, 1)\\). A point plus multiples of one direction vector is a <b>line</b> — the intersection of two non-parallel planes.",
+  "from": "p68",
+  "their_id": "la-050",
+  "note": null
+ },
+ {
+  "id": "la3-s-51",
+  "ch": "la3",
+  "sub": "3.1",
+  "q": "Let \\(\\mathbf{A} = \\begin{bmatrix} 1 & 2 & -1 \\\\ 0 & 3 & 1 \\end{bmatrix}\\) and \\(\\mathbf{x} = (2, 1, 4)\\). For which \\(\\mathbf{b}\\) is \\(\\mathbf{x}\\) a solution of \\(\\mathbf{A}\\mathbf{x} = \\mathbf{b}\\)?",
+  "o": [
+   "\\(\\mathbf{b} = (2, 4)\\)",
+   "\\(\\mathbf{b} = (0, 7)\\)",
+   "\\(\\mathbf{b} = (8, 7)\\)",
+   "\\(\\mathbf{b} = (7, 0)\\)"
+  ],
+  "a": 1,
+  "e": "Just compute \\(\\mathbf{A}\\mathbf{x}\\):<br>1. Row 1: \\(1(2) + 2(1) + (-1)(4) = 0\\)<br>2. Row 2: \\(0(2) + 3(1) + 1(4) = 7\\)<br>So \\(\\mathbf{b} = (0, 7)\\).",
+  "from": "p69",
+  "their_id": "la-051",
+  "note": null
+ },
+ {
+  "id": "la3-s-54",
+  "ch": "la3",
+  "sub": "3.1",
+  "q": "A system \\(\\mathbf{A}\\mathbf{x} = \\mathbf{b}\\) has a \\(2 \\times 5\\) matrix \\(\\mathbf{A}\\). How is it classified?",
+  "o": [
+   "overdetermined: 2 equations in 5 unknowns",
+   "underdetermined: 2 equations in 5 unknowns",
+   "underdetermined: 5 equations in 2 unknowns",
+   "overdetermined: 5 equations in 2 unknowns"
+  ],
+  "a": 1,
+  "e": "Rows = equations (2), columns = unknowns (5). Fewer equations than unknowns ⇒ <b>underdetermined</b> (wide matrix). Overdetermined is the opposite: more equations than unknowns (tall matrix).",
+  "from": "p72",
+  "their_id": "la-054",
+  "note": null
+ },
+ {
+  "id": "la3-s-58",
+  "ch": "la3",
+  "sub": "3.1",
+  "q": "Let \\(\\mathbf{A} = \\begin{bmatrix} -1 & -1 & 2 \\\\ 2 & 1 & 3 \\end{bmatrix}\\) and \\(\\mathbf{b} = \\begin{bmatrix} 1 \\\\ 1 \\end{bmatrix}\\). Which \\(\\mathbf{x}\\) is a solution of \\(\\mathbf{A}\\mathbf{x} = \\mathbf{b}\\)?",
+  "o": [
+   "\\(\\mathbf{x} = (0, 1, 1)\\)",
+   "\\(\\mathbf{x} = (2, -3, 0)\\)",
+   "\\(\\mathbf{x} = (1, 0, 1)\\)",
+   "\\(\\mathbf{x} = (1, 1, 1)\\)"
+  ],
+  "a": 1,
+  "e": "Test each option in both rows. For \\((2, -3, 0)\\):<br>1. Row 1: \\(-2 + 3 + 0 = 1\\) ✓<br>2. Row 2: \\(4 - 3 + 0 = 1\\) ✓<br>The others fail: \\((0,1,1) \\to (1, 4)\\), \\((1,0,1) \\to (1, 5)\\), \\((1,1,1) \\to (0, 6)\\).",
+  "from": "p76",
+  "their_id": "la-058",
+  "note": null
+ },
+ {
+  "id": "la3-s-66",
+  "ch": "la3",
+  "sub": "3.2 & 3.3",
+  "q": "What is Gaussian elimination?",
+  "o": [
+   "Using row operations to turn \\(\\mathbf{b}\\) into the zero vector, then reading off \\(\\mathbf{x}\\)",
+   "Multiplying both sides by \\(\\mathbf{A}^{\\mathsf T}\\) so that the matrix becomes symmetric",
+   "Using column operations to turn \\(\\mathbf{A}\\) into the identity matrix",
+   "Using row operations to turn \\(\\mathbf{A}\\) into an upper triangular \\(\\mathbf{U}\\)"
+  ],
+  "a": 3,
+  "e": "Gaussian elimination applies <b>row</b> operations to \\([\\mathbf{A} \\mid \\mathbf{b}]\\) to reach upper-triangular (echelon) form \\(\\mathbf{U}\\), then solves by back substitution. Row operations keep the solution set; column operations would change the unknowns.",
+  "from": "p84",
+  "their_id": "la-066",
+  "note": null
+ },
+ {
+  "id": "la3-s-69",
+  "ch": "la3",
+  "sub": "3.2 & 3.3",
+  "q": "In the same matrix \\(\\left[\\begin{array}{ccc|c} 1 & 2 & 1 & 2 \\\\ 2 & 3 & 1 & 5 \\\\ 6 & 4 & 1 & 8 \\end{array}\\right]\\), apply \\(R_3 \\leftarrow R_3 - 6R_1\\). What is the new row 3?",
+  "o": [
+   "\\([\\,0\\;\\; -8\\;\\; -5 \\mid 8\\,]\\)",
+   "\\([\\,0\\;\\; -8\\;\\; -5 \\mid -4\\,]\\)",
+   "\\([\\,12\\;\\; 16\\;\\; 7 \\mid 20\\,]\\)",
+   "\\([\\,0\\;\\; 8\\;\\; 5 \\mid 4\\,]\\)"
+  ],
+  "a": 1,
+  "e": "\\(6R_1 = [6, 12, 6 \\mid 12]\\), so<br>\\[R_3 - 6R_1 = [6-6,\\; 4-12,\\; 1-6 \\mid 8-12] = [0,\\; -8,\\; -5 \\mid -4]\\]",
+  "from": "p87",
+  "their_id": "la-069",
+  "note": null
+ },
+ {
+  "id": "la3-s-72",
+  "ch": "la3",
+  "sub": "3.2 & 3.3",
+  "q": "The first two rows of an augmented matrix are \\(\\left[\\begin{array}{ccc|c} 1 & 2 & 2 & 2 \\\\ 2 & 4 & 6 & 8 \\end{array}\\right]\\). After the operation \\(R_2 \\leftarrow R_2 - 2R_1\\), what is the new second row?",
+  "o": [
+   "\\([\\,0\\;\\; 0\\;\\; 2 \\mid 8\\,]\\)",
+   "\\([\\,0\\;\\; 0\\;\\; -2 \\mid -4\\,]\\)",
+   "\\([\\,0\\;\\; 0\\;\\; 2 \\mid 4\\,]\\)",
+   "\\([\\,0\\;\\; 0\\;\\; 2 \\mid 6\\,]\\)"
+  ],
+  "a": 2,
+  "e": "\\(R_2 - 2R_1 = [2-2,\\; 4-4,\\; 6-4 \\mid 8-4] = [0,\\; 0,\\; 2 \\mid 4]\\).",
+  "from": "p90",
+  "their_id": "la-072",
+  "note": null
+ },
+ {
+  "id": "la3-s-73",
+  "ch": "la3",
+  "sub": "3.2 & 3.3",
+  "q": "Use back substitution to solve \\(\\left[\\begin{array}{ccc|c} 1 & 1 & 1 & 4 \\\\ 0 & 1 & 0 & 2 \\\\ 0 & 0 & 1 & 1 \\end{array}\\right]\\).",
+  "o": [
+   "\\((x_1, x_2, x_3) = (1, 1, 2)\\)",
+   "\\((x_1, x_2, x_3) = (3, 2, 1)\\)",
+   "\\((x_1, x_2, x_3) = (4, 2, 1)\\)",
+   "\\((x_1, x_2, x_3) = (1, 2, 1)\\)"
+  ],
+  "a": 3,
+  "e": "1. \\(x_3 = 1\\)<br>2. \\(x_2 = 2\\)<br>3. \\(x_1 + x_2 + x_3 = 4 \\Rightarrow x_1 = 4 - 2 - 1 = 1\\)",
+  "from": "p91",
+  "their_id": "la-073",
+  "note": null
+ },
+ {
+  "id": "la3-s-76",
+  "ch": "la3",
+  "sub": "3.2 & 3.3",
+  "q": "Which statement describes the solutions of this system?<br>\\[\\begin{aligned} x_1 + 2x_2 + x_3 &= 1 \\\\ 2x_1 + 4x_2 + 3x_3 &= 3 \\\\ 3x_1 + 6x_2 + 4x_3 &= b \\end{aligned}\\]",
+  "o": [
+   "Infinitely many if \\(b = 4\\); exactly one otherwise",
+   "Exactly one if \\(b = 4\\); no solution otherwise",
+   "Infinitely many if \\(b = 4\\); no solution otherwise",
+   "No solution if \\(b = 4\\); infinitely many otherwise"
+  ],
+  "a": 2,
+  "e": "1. \\(R_2 - 2R_1\\): \\([0\\;0\\;1 \\mid 1]\\);  \\(R_3 - 3R_1\\): \\([0\\;0\\;1 \\mid b-3]\\)<br>2. \\(R_3 - R_2\\): \\([0\\;0\\;0 \\mid b-4]\\)<br>- \\(b = 4\\): consistent, and column 2 has no pivot → \\(x_2\\) free → <b>infinitely many</b>.<br>- \\(b \\ne 4\\): \\(0 = b - 4 \\ne 0\\) → <b>no solution</b>.<br>A unique solution is impossible here because \\(x_2\\) never gets a pivot.",
+  "from": "p94",
+  "their_id": "la-076",
+  "note": null
+ },
+ {
+  "id": "la3-s-78",
+  "ch": "la3",
+  "sub": "3.2 & 3.3",
+  "q": "Each matrix is the row echelon form of a system in \\(x_1, x_2, x_3\\). Which system has *no* solution?",
+  "o": [
+   "\\(\\left[\\begin{array}{ccc|c} 1 & 2 & -1 & 3 \\\\ 0 & 1 & 4 & 2 \\\\ 0 & 0 & 0 & 7 \\end{array}\\right]\\)",
+   "\\(\\left[\\begin{array}{ccc|c} 1 & 2 & -1 & 3 \\\\ 0 & 1 & 4 & 2 \\\\ 0 & 0 & 0 & 0 \\end{array}\\right]\\)",
+   "\\(\\left[\\begin{array}{ccc|c} 1 & 2 & -1 & 0 \\\\ 0 & 1 & 4 & 0 \\\\ 0 & 0 & 0 & 0 \\end{array}\\right]\\)",
+   "\\(\\left[\\begin{array}{ccc|c} 1 & 2 & -1 & 3 \\\\ 0 & 1 & 4 & 2 \\\\ 0 & 0 & 7 & 0 \\end{array}\\right]\\)"
+  ],
+  "a": 0,
+  "e": "A system is inconsistent when a row reads \\([0\\;0\\;0 \\mid c]\\) with \\(c \\ne 0\\), i.e. \\(0 = c\\). The first matrix has \\(0 = 7\\) ✗. B and C have a zero row \\(0 = 0\\) (infinitely many solutions), and D has three pivots (exactly one solution).",
+  "from": "p96",
+  "their_id": "la-078",
+  "note": null
+ },
+ {
+  "id": "la3-s-79",
+  "ch": "la3",
+  "sub": "3.2 & 3.3",
+  "q": "During elimination you swap two rows of the augmented matrix. Which statement is correct?",
+  "o": [
+   "The swap is applied to the coefficients only, not the right-hand side",
+   "The solutions do not change; the equations are only reordered",
+   "The values of the two matching variables are swapped",
+   "A system with solutions can become one with no solution"
+  ],
+  "a": 1,
+  "e": "Each row is one whole equation (coefficients <b>and</b> right-hand side). Swapping rows just lists the same equations in another order, so the solution set is unchanged. All three elementary row operations preserve solutions.",
+  "from": "p97",
+  "their_id": "la-079",
+  "note": null
+ },
+ {
+  "id": "la3-s-179",
+  "ch": "la3",
+  "sub": "3.1",
+  "q": "Let \\(\\mathbf{x} = \\begin{bmatrix} x_1 \\\\ x_2 \\\\ x_3 \\end{bmatrix}\\) and \\(\\mathbf{b} = \\begin{bmatrix} -x_1 + x_2 \\\\ -x_2 + x_3 \\end{bmatrix}\\), then the matrix \\(\\mathbf{A}\\) that gives \\(\\mathbf{A}\\mathbf{x} = \\mathbf{b}\\) is:",
+  "o": [
+   "\\(\\mathbf{A} = \\begin{bmatrix} 1 & -1 & 0 \\\\ 0 & 1 & -1 \\end{bmatrix}\\)",
+   "\\(\\mathbf{A} = \\begin{bmatrix} 0 & -1 & 1 \\\\ -1 & 1 & 0 \\end{bmatrix}\\)",
+   "\\(\\mathbf{A} = \\begin{bmatrix} -1 & 1 & 0 \\\\ 0 & -1 & 1 \\end{bmatrix}\\)",
+   "\\(\\mathbf{A} = \\begin{bmatrix} 0 & 1 & -1 \\\\ 1 & -1 & 0 \\end{bmatrix}\\)",
+   "None of the answers"
+  ],
+  "a": 2,
+  "e": "Each row of \\(\\mathbf{A}\\) holds the coefficients of \\(x_1, x_2, x_3\\) in one entry of \\(\\mathbf{b}\\):<br>1. \\(-x_1 + x_2 + 0x_3\\) → row \\((-1, 1, 0)\\)<br>2. \\(0x_1 - x_2 + x_3\\) → row \\((0, -1, 1)\\)",
+  "from": "Old exams (KAUST test bank) p.12",
+  "their_id": "la-179",
+  "note": null
+ },
+ {
+  "id": "la3-s-181",
+  "ch": "la3",
+  "sub": "3.1",
+  "q": "The system \\(x + y = 1\\), \\(x - y = 5\\) has a unique solution:",
+  "o": [
+   "\\(x = -3,\\; y = 2\\)",
+   "\\(x = 3,\\; y = -2\\)",
+   "\\(x = -2,\\; y = 3\\)",
+   "\\(x = 2,\\; y = -3\\)"
+  ],
+  "a": 1,
+  "e": "1. Add the equations: \\(2x = 6 \\Rightarrow x = 3\\)<br>2. Substitute: \\(3 + y = 1 \\Rightarrow y = -2\\)<br>Check: \\(3 - (-2) = 5\\) ✓",
+  "from": "KAUST qualifying exam Q3 (from the review PDF)",
+  "their_id": "la-181",
+  "note": null
+ },
+ {
+  "id": "la3-s-182",
+  "ch": "la3",
+  "sub": "3.1",
+  "q": "Which of the following is a linear equation in the variables \\(x_1, x_2, x_3\\)?",
+  "o": [
+   "\\(x_1^2 + 2x_2 - x_3 = 4\\)",
+   "\\(2x_1 - 5x_2 + x_3 = 7\\)",
+   "\\(x_1 \\cdot x_2 + x_3 = 1\\)",
+   "\\(\\sin(x_1) + x_2 = 0\\)"
+  ],
+  "a": 1,
+  "e": "A linear equation has each variable to the first power, multiplied only by constants, and no products of variables. Only \\(2x_1 - 5x_2 + x_3 = 7\\) qualifies; the others contain \\(x_1^2\\), \\(x_1x_2\\) or \\(\\sin(x_1)\\).",
+  "from": "SEVENTEEN test bank (LA) Q29",
+  "their_id": "la-182",
+  "note": null
+ },
+ {
+  "id": "la3-s-184",
+  "ch": "la3",
+  "sub": "3.1",
+  "q": "How many solutions does the system \\(\\{\\, x - y = -1 \\;;\\; 2x - 2y = -2 \\,\\}\\) have?",
+  "o": [
+   "No solution (inconsistent)",
+   "A unique solution",
+   "Infinitely many solutions",
+   "Exactly two solutions"
+  ],
+  "a": 2,
+  "e": "The second equation is exactly \\(2\\times\\) the first, so both describe the <b>same line</b>. Every point on it is a solution: infinitely many. (A linear system never has exactly two solutions.)",
+  "from": "SEVENTEEN test bank (LA) Q32",
+  "their_id": "la-184",
+  "note": null
+ },
+ {
+  "id": "la3-s-185",
+  "ch": "la3",
+  "sub": "3.1",
+  "q": "A linear system \\(\\mathbf{A}\\mathbf{x} = \\mathbf{b}\\) has more equations than unknowns (\\(m \\gt  n\\), tall matrix) and no exact solution. This system is called:",
+  "o": [
+   "Underdetermined and consistent",
+   "Overdetermined and inconsistent",
+   "Square and nonsingular",
+   "Homogeneous and consistent"
+  ],
+  "a": 1,
+  "e": "More equations than unknowns = <b>overdetermined</b>. Having no solution = <b>inconsistent</b>. This is exactly the situation where least squares is used.",
+  "from": "SEVENTEEN test bank (LA) Q35",
+  "their_id": "la-185",
+  "note": null
+ },
+ {
+  "id": "la3-s-186",
+  "ch": "la3",
+  "sub": "3.1",
+  "q": "In a system of linear equations, what determines the number of solutions?",
+  "o": [
+   "Neither coefficients nor constants matter",
+   "Only the constants after equality matter",
+   "Both the coefficients and the constants matter",
+   "Only the coefficients of the variables matter"
+  ],
+  "a": 2,
+  "e": "The coefficients fix the shape of the lines/planes, and the constants fix where they sit. Example: \\(x + y = 1\\) with \\(x + y = 2\\) has no solution, but \\(x + y = 1\\) with \\(x + y = 1\\) has infinitely many — same coefficients, different constants.",
+  "from": "Review PDF (slides-matched), LA Q7",
+  "their_id": "la-186",
+  "note": null
+ },
+ {
+  "id": "la3-s-187",
+  "ch": "la3",
+  "sub": "3.2 & 3.3",
+  "q": "If we perform the Gaussian Elimination on \\(\\mathbf{A} = \\begin{bmatrix} 1 & -6 & -4 \\\\ 2 & -10 & -9 \\\\ -1 & 6 & 5 \\end{bmatrix}\\), we get",
+  "o": [
+   "\\(\\mathbf{U} = \\begin{bmatrix} 1 & -6 & -4 \\\\ 0 & 2 & -1 \\\\ 0 & 0 & 1 \\end{bmatrix}\\)",
+   "\\(\\mathbf{U} = \\begin{bmatrix} 1 & -6 & -4 \\\\ 0 & 1 & -2 \\\\ 0 & 0 & 1 \\end{bmatrix}\\)",
+   "\\(\\mathbf{U} = \\begin{bmatrix} 1 & -6 & -4 \\\\ 0 & 1 & -2 \\\\ 0 & 0 & 2 \\end{bmatrix}\\)",
+   "\\(\\mathbf{U} = \\begin{bmatrix} 1 & -6 & -4 \\\\ 0 & 2 & -1 \\\\ 0 & 0 & 2 \\end{bmatrix}\\)",
+   "none of the answers"
+  ],
+  "a": 0,
+  "e": "1. \\(R_2 - 2R_1\\): \\((2-2,\\; -10+12,\\; -9+8) = (0, 2, -1)\\)<br>2. \\(R_3 + R_1\\): \\((-1+1,\\; 6-6,\\; 5-4) = (0, 0, 1)\\)<br>Row 3 already has 0 in column 2, so \\(\\mathbf{U}\\) is reached.",
+  "from": "Old exams (KAUST test bank) p.17",
+  "their_id": "la-187",
+  "note": null
+ },
+ {
+  "id": "la3-s-188",
+  "ch": "la3",
+  "sub": "3.2 & 3.3",
+  "q": "Which of the following is NOT a valid elementary row operation in Gaussian elimination?",
+  "o": [
+   "Swapping two rows",
+   "Multiplying a row by a nonzero constant",
+   "Adding a multiple of one row to another row",
+   "Adding a nonzero constant to every entry in a row"
+  ],
+  "a": 3,
+  "e": "The three valid operations (swap, scale by nonzero, add a multiple of another row) keep the solution set unchanged. Adding a constant to every entry changes the equation itself, e.g. \\(x + y = 2\\) becomes \\((x+1) + \\dots\\) — not allowed.",
+  "from": "SEVENTEEN test bank (LA) Q33",
+  "their_id": "la-188",
+  "note": null
+ },
+ {
+  "id": "la3-s-189",
+  "ch": "la3",
+  "sub": "3.2 & 3.3",
+  "q": "After Gaussian elimination, a system reduces to \\(\\begin{bmatrix} 1 & 2 & 1 \\\\ 0 & -1 & -1 \\\\ 0 & 0 & 1 \\end{bmatrix} \\begin{bmatrix} x_1 \\\\ x_2 \\\\ x_3 \\end{bmatrix} = \\begin{bmatrix} 2 \\\\ 1 \\\\ -4 \\end{bmatrix}\\). Using back substitution, what is \\(x_2\\)?",
+  "o": [
+   "\\(-4\\)",
+   "\\(3\\)",
+   "\\(-3\\)",
+   "\\(5\\)"
+  ],
+  "a": 1,
+  "e": "1. Row 3: \\(x_3 = -4\\)<br>2. Row 2: \\(-x_2 - x_3 = 1 \\Rightarrow -x_2 + 4 = 1 \\Rightarrow x_2 = 3\\)",
+  "from": "SEVENTEEN test bank (LA) Q34",
+  "their_id": "la-189",
+  "note": null
+ },
+ {
+  "id": "la3-s-190",
+  "ch": "la3",
+  "sub": "3.2 & 3.3",
+  "q": "The following systems of equations will only have one solution which is the zero solution when:<br>\\[\\begin{cases} x + 2y + 3z + 4w = 0 \\\\ 5z + 6w = 0 \\\\ az + 6w = 0 \\\\ y + 7z + 8w = 0 \\end{cases}\\]",
+  "o": [
+   "\\(a = 0\\)",
+   "\\(a = 5\\)",
+   "\\(a \\ne 5\\)",
+   "\\(a \\ne 0\\)",
+   "None of the answers."
+  ],
+  "a": 2,
+  "e": "A homogeneous system has only the zero solution when it has a pivot in every column. The first and last equations give pivots for \\(x\\) and \\(y\\); \\(z, w\\) are decided by<br>\\[\\begin{bmatrix} 5 & 6 \\\\ a & 6 \\end{bmatrix}, \\quad \\det = 30 - 6a.\\]<br>This is nonzero exactly when \\(a \\ne 5\\). If \\(a = 5\\) the two equations coincide and a free variable appears.",
+  "from": "Old exams (KAUST test bank) p.14",
+  "their_id": "la-190",
+  "note": null
+ },
+ {
+  "id": "la3-s-191",
+  "ch": "la3",
+  "sub": "3.2 & 3.3",
+  "q": "The value(s) of \\(a\\) for which the system having the following augmented matrix has a solution is (are):<br>\\[\\left(\\begin{array}{ccc|c} 1 & -2 & 3 & a+2 \\\\ 0 & a-3 & 4 & 4 \\\\ 0 & 0 & 1 & a-1 \\\\ 0 & 0 & 0 & a(a-3) \\end{array}\\right)\\]",
+  "o": [
+   "\\(a = 3\\)",
+   "\\(a = 3\\) and \\(a = 0\\)",
+   "\\(a = -3\\)",
+   "\\(a = 0\\)",
+   "none of the answers"
+  ],
+  "a": 3,
+  "e": "1. The last row says \\(0 = a(a-3)\\), so we need \\(a = 0\\) or \\(a = 3\\).<br>2. Check \\(a = 3\\): row 2 becomes \\(4x_3 = 4\\), so \\(x_3 = 1\\), but row 3 says \\(x_3 = a - 1 = 2\\) — contradiction, no solution.<br>3. Check \\(a = 0\\): row 2 is \\(-3x_2 + 4x_3 = 4\\) with \\(x_3 = -1\\) — consistent.<br>So only \\(a = 0\\).",
+  "from": "Old exams (KAUST test bank) p.39 Q3",
+  "their_id": "la-191",
+  "note": null
+ },
+ {
+  "id": "la4-s-83",
+  "ch": "la4",
+  "sub": "4.1",
+  "q": "For \\(\\mathbf{A}_3 = \\begin{bmatrix} 1 & 2 & 5 \\\\ 1 & 2 & 5 \\\\ 1 & 2 & 5 \\end{bmatrix}\\), the vector \\(\\mathbf{x} = (2, -1, 0)\\) solves \\(\\mathbf{A}_3\\mathbf{x} = \\mathbf{0}\\). What does this tell you?",
+  "o": [
+   "The system \\(\\mathbf{A}_3\\mathbf{x} = \\mathbf{0}\\) has exactly one solution",
+   "The columns of \\(\\mathbf{A}_3\\) are linearly dependent",
+   "The first column is twice the second: \\(\\mathbf{a}_1 = 2\\mathbf{a}_2\\)",
+   "The columns are independent, since a solution exists"
+  ],
+  "a": 1,
+  "e": "\\(\\mathbf{A}_3\\mathbf{x} = 2\\mathbf{a}_1 - 1\\mathbf{a}_2 + 0\\mathbf{a}_3 = \\mathbf{0}\\) is a <b>nontrivial</b> combination equal to zero, so the columns are dependent. It actually says \\(\\mathbf{a}_2 = 2\\mathbf{a}_1\\) (not \\(\\mathbf{a}_1 = 2\\mathbf{a}_2\\)). Since \\(\\mathbf{x} = \\mathbf{0}\\) is also a solution, the solution is not unique.",
+  "from": "p101",
+  "their_id": "la-083",
+  "note": null
+ },
+ {
+  "id": "la4-s-85",
+  "ch": "la4",
+  "sub": "4.1",
+  "q": "Are the vectors \\((1, 2, 3)\\) and \\((0, 0, 0)\\) linearly independent?",
+  "o": [
+   "No: \\(0(1,2,3) + 1(0,0,0) = \\mathbf{0}\\) is nontrivial",
+   "Yes: only \\(c_1 = c_2 = 0\\) gives the zero vector",
+   "Yes: \\((1,2,3)\\) is not a multiple of \\((0,0,0)\\)",
+   "Yes: \\((1,2,3)\\) is not the zero vector"
+  ],
+  "a": 0,
+  "e": "Independent means only \\(c_1 = c_2 = 0\\) gives \\(\\mathbf{0}\\). Here \\(c_1 = 0, c_2 = 1\\) (not all zero) also gives \\(\\mathbf{0}\\). <b>Any set containing the zero vector is dependent.</b> (Note \\((0,0,0) = 0\\cdot(1,2,3)\\).)",
+  "from": "p103",
+  "their_id": "la-085",
+  "note": null
+ },
+ {
+  "id": "la4-s-89",
+  "ch": "la4",
+  "sub": "4.1",
+  "q": "The vectors \\((1, 0, 2)\\) and \\((0, 1, 3)\\) are linearly independent. Do they form a basis of \\(\\mathbb{R}^3\\)?",
+  "o": [
+   "Yes: every vector in \\(\\mathbb{R}^3\\) is a combination of them",
+   "Yes: they are independent, which is all a basis needs",
+   "No: a basis of \\(\\mathbb{R}^3\\) must contain \\((1, 0, 0)\\)",
+   "No: every basis of \\(\\mathbb{R}^3\\) has exactly three vectors"
+  ],
+  "a": 3,
+  "e": "\\(\\dim \\mathbb{R}^3 = 3\\), so a basis needs exactly 3 vectors. Two independent vectors span only a plane, e.g. \\((0,0,1)\\) is not a combination of them (\\(c_1 = 0, c_2 = 0\\) from the first two entries, but then the third is \\(0 \\ne 1\\)).",
+  "from": "p107",
+  "their_id": "la-089",
+  "note": null
+ },
+ {
+  "id": "la4-s-90",
+  "ch": "la4",
+  "sub": "4.2",
+  "q": "Let \\(\\mathbf{b} = \\begin{bmatrix} 5 \\\\ -1 \\\\ 2 \\end{bmatrix}\\). What are the projections of \\(\\mathbf{b}\\) onto the \\(x\\)-axis and onto the \\(yz\\)-plane, in that order?",
+  "o": [
+   "\\(\\begin{bmatrix} 0 \\\\ -1 \\\\ 2 \\end{bmatrix}\\) and \\(\\begin{bmatrix} 5 \\\\ 0 \\\\ 0 \\end{bmatrix}\\)",
+   "\\(\\begin{bmatrix} 5 \\\\ 0 \\\\ 0 \\end{bmatrix}\\) and \\(\\begin{bmatrix} 0 \\\\ -1 \\\\ 2 \\end{bmatrix}\\)",
+   "\\(\\begin{bmatrix} 1 \\\\ 0 \\\\ 0 \\end{bmatrix}\\) and \\(\\begin{bmatrix} 0 \\\\ -1 \\\\ 2 \\end{bmatrix}\\)",
+   "\\(\\begin{bmatrix} 5 \\\\ 0 \\\\ 0 \\end{bmatrix}\\) and \\(\\begin{bmatrix} 5 \\\\ -1 \\\\ 2 \\end{bmatrix}\\)"
+  ],
+  "a": 1,
+  "e": "Projecting onto a coordinate axis/plane keeps the matching coordinates and sets the others to 0.<br>1. \\(x\\)-axis: keep \\(x\\) → \\((5, 0, 0)\\)<br>2. \\(yz\\)-plane: keep \\(y, z\\) → \\((0, -1, 2)\\)<br>The two pieces add back to \\(\\mathbf{b}\\).",
+  "from": "p108",
+  "their_id": "la-090",
+  "note": null
+ },
+ {
+  "id": "la4-s-92",
+  "ch": "la4",
+  "sub": "4.2",
+  "q": "The lecture writes “\\(\\mathbf{a}\\) and \\(\\mathbf{e}\\) are orthogonal” as a product of matrices, where \\(\\mathbf{a}\\) and \\(\\mathbf{e}\\) are column vectors in \\(\\mathbb{R}^n\\). Which product is it?",
+  "o": [
+   "\\(\\mathbf{a}\\mathbf{e} = 0\\), an \\(n \\times 1\\) column times an \\(n \\times 1\\) column",
+   "\\(\\mathbf{a}\\mathbf{e}^{\\mathsf T} = \\mathbf{0}\\), an \\(n \\times 1\\) column times a \\(1 \\times n\\) row",
+   "\\(\\mathbf{b}^{\\mathsf T}\\mathbf{e} = 0\\), a \\(1 \\times n\\) row times an \\(n \\times 1\\) column",
+   "\\(\\mathbf{a}^{\\mathsf T}\\mathbf{e} = 0\\), a \\(1 \\times n\\) row times an \\(n \\times 1\\) column"
+  ],
+  "a": 3,
+  "e": "Orthogonal means dot product zero: \\(\\mathbf{a}\\cdot\\mathbf{e} = \\mathbf{a}^{\\mathsf T}\\mathbf{e} = 0\\), a \\((1\\times n)(n\\times1) = 1\\times1\\) number. \\(\\mathbf{a}\\mathbf{e}\\) is undefined, \\(\\mathbf{a}\\mathbf{e}^{\\mathsf T}\\) is an \\(n\\times n\\) outer product, and \\(\\mathbf{b}^{\\mathsf T}\\mathbf{e}\\) involves the wrong vector.",
+  "from": "p110",
+  "their_id": "la-092",
+  "note": null
+ },
+ {
+  "id": "la4-s-96",
+  "ch": "la4",
+  "sub": "4.2",
+  "q": "Suppose the angle between \\(\\mathbf{a}\\) and \\(\\mathbf{b}\\) is greater than \\(90^\\circ\\). What happens when \\(\\mathbf{b}\\) is projected onto the line through \\(\\mathbf{a}\\)?",
+  "o": [
+   "The projection is undefined, because \\(\\mathbf{a}^{\\mathsf T}\\mathbf{b}\\) is negative",
+   "\\(\\hat{x} = 0\\), so the projection \\(\\mathbf{p}\\) is the zero vector",
+   "\\(\\hat{x} \\lt  0\\), so \\(\\mathbf{p}\\) is on the line but points opposite to \\(\\mathbf{a}\\)",
+   "\\(\\hat{x} \\gt  0\\) always, so \\(\\mathbf{p}\\) points in the same direction as \\(\\mathbf{a}\\)"
+  ],
+  "a": 2,
+  "e": "Angle \\(\\gt  90^\\circ\\) ⇒ \\(\\cos\\theta \\lt  0\\) ⇒ \\(\\mathbf{a}^{\\mathsf T}\\mathbf{b} \\lt  0\\). Since \\(\\mathbf{a}^{\\mathsf T}\\mathbf{a} \\gt  0\\), \\(\\hat{x} \\lt  0\\) and \\(\\mathbf{p} = \\hat{x}\\mathbf{a}\\) points opposite to \\(\\mathbf{a}\\) (still on the line). \\(\\hat{x} = 0\\) happens only at exactly \\(90^\\circ\\).",
+  "from": "p114",
+  "their_id": "la-096",
+  "note": null
+ },
+ {
+  "id": "la4-s-98",
+  "ch": "la4",
+  "sub": "4.2",
+  "q": "Which statement about the transpose of \\(\\mathbf{P} = \\dfrac{\\mathbf{a}\\mathbf{a}^{\\mathsf T}}{\\mathbf{a}^{\\mathsf T}\\mathbf{a}}\\) is true?",
+  "o": [
+   "\\(\\mathbf{P}^{\\mathsf T} = \\mathbf{P}^{-1}\\), because transposing undoes the projection",
+   "\\(\\mathbf{P}^{\\mathsf T} = \\mathbf{P}\\), because \\((\\mathbf{a}\\mathbf{a}^{\\mathsf T})^{\\mathsf T} = \\mathbf{a}\\mathbf{a}^{\\mathsf T}\\)",
+   "\\(\\mathbf{P}^{\\mathsf T} = -\\mathbf{P}\\), because transposing reverses the direction of \\(\\mathbf{a}\\)",
+   "\\(\\mathbf{P}^{\\mathsf T} = \\mathbf{I} - \\mathbf{P}\\), because transposing swaps \\(\\mathbf{p}\\) and \\(\\mathbf{e}\\)"
+  ],
+  "a": 1,
+  "e": "\\((\\mathbf{a}\\mathbf{a}^{\\mathsf T})^{\\mathsf T} = (\\mathbf{a}^{\\mathsf T})^{\\mathsf T}\\mathbf{a}^{\\mathsf T} = \\mathbf{a}\\mathbf{a}^{\\mathsf T}\\), and the denominator is a number. So \\(\\mathbf{P}\\) is <b>symmetric</b>. (A projection onto a line is not invertible, so \\(\\mathbf{P}^{-1}\\) doesn't exist.)",
+  "from": "p116",
+  "their_id": "la-098",
+  "note": null
+ },
+ {
+  "id": "la4-s-99",
+  "ch": "la4",
+  "sub": "4.2",
+  "q": "What is the projection matrix \\(\\mathbf{P}\\) onto the line through \\(\\mathbf{a} = \\begin{bmatrix} 1 \\\\ 1 \\end{bmatrix}\\)?",
+  "o": [
+   "\\(\\dfrac{1}{\\sqrt2}\\begin{bmatrix} 1 & 1 \\\\ 1 & 1 \\end{bmatrix}\\)",
+   "\\(\\begin{bmatrix} 1 & 1 \\\\ 1 & 1 \\end{bmatrix}\\)",
+   "\\(\\dfrac{1}{2}\\begin{bmatrix} 1 & 1 \\\\ 1 & 1 \\end{bmatrix}\\)",
+   "\\(\\dfrac{1}{2}\\begin{bmatrix} 1 & -1 \\\\ -1 & 1 \\end{bmatrix}\\)"
+  ],
+  "a": 2,
+  "e": "1. \\(\\mathbf{a}\\mathbf{a}^{\\mathsf T} = \\begin{bmatrix} 1 & 1 \\\\ 1 & 1 \\end{bmatrix}\\)<br>2. \\(\\mathbf{a}^{\\mathsf T}\\mathbf{a} = 1 + 1 = 2\\) (not \\(\\sqrt2\\) — that is \\(\\|\\mathbf{a}\\|\\))<br>3. \\(\\mathbf{P} = \\tfrac12\\begin{bmatrix} 1 & 1 \\\\ 1 & 1 \\end{bmatrix}\\)<br>Check: \\(\\mathbf{P}\\mathbf{a} = \\mathbf{a}\\) ✓. Option D projects onto the perpendicular line.",
+  "from": "p117",
+  "their_id": "la-099",
+  "note": null
+ },
+ {
+  "id": "la4-s-100",
+  "ch": "la4",
+  "sub": "4.3",
+  "q": "For which matrices \\(\\mathbf{A}\\) is \\(\\mathbf{A}^{\\mathsf T}\\mathbf{A}\\) guaranteed to be invertible?",
+  "o": [
+   "When \\(\\mathbf{A}\\) has more rows than columns",
+   "When the columns of \\(\\mathbf{A}\\) are independent",
+   "When \\(\\mathbf{b}\\) is in the column space of \\(\\mathbf{A}\\)",
+   "When \\(\\mathbf{A}\\) is a square matrix"
+  ],
+  "a": 1,
+  "e": "\\(\\mathbf{A}^{\\mathsf T}\\mathbf{A}\\mathbf{x} = \\mathbf{0} \\Rightarrow \\mathbf{x}^{\\mathsf T}\\mathbf{A}^{\\mathsf T}\\mathbf{A}\\mathbf{x} = \\|\\mathbf{A}\\mathbf{x}\\|^2 = 0 \\Rightarrow \\mathbf{A}\\mathbf{x} = \\mathbf{0}\\). If the columns are independent, then \\(\\mathbf{x} = \\mathbf{0}\\), so \\(\\mathbf{A}^{\\mathsf T}\\mathbf{A}\\) is invertible. A tall or square matrix can still have dependent columns.",
+  "from": "p118",
+  "their_id": "la-100",
+  "note": null
+ },
+ {
+  "id": "la4-s-101",
+  "ch": "la4",
+  "sub": "4.3",
+  "q": "Let \\(\\mathbf{A} = \\begin{bmatrix} 1 & 0 \\\\ 0 & 1 \\\\ 1 & 1 \\end{bmatrix}\\) and \\(\\mathbf{b} = \\begin{bmatrix} 3 \\\\ 0 \\\\ 0 \\end{bmatrix}\\), with \\(\\hat{\\mathbf{x}} = \\begin{bmatrix} 2 \\\\ -1 \\end{bmatrix}\\). What is the projection \\(\\mathbf{p}\\)?",
+  "o": [
+   "\\(\\begin{bmatrix} -1 \\\\ 2 \\\\ 1 \\end{bmatrix}\\)",
+   "\\(\\begin{bmatrix} 2 \\\\ 1 \\\\ 3 \\end{bmatrix}\\)",
+   "\\(\\begin{bmatrix} 1 \\\\ 1 \\\\ -1 \\end{bmatrix}\\)",
+   "\\(\\begin{bmatrix} 2 \\\\ -1 \\\\ 1 \\end{bmatrix}\\)"
+  ],
+  "a": 3,
+  "e": "\\(\\mathbf{p} = \\mathbf{A}\\hat{\\mathbf{x}} = 2\\begin{bmatrix} 1 \\\\ 0 \\\\ 1 \\end{bmatrix} - 1\\begin{bmatrix} 0 \\\\ 1 \\\\ 1 \\end{bmatrix} = \\begin{bmatrix} 2 \\\\ -1 \\\\ 1 \\end{bmatrix}\\)<br>Check: \\(\\mathbf{e} = \\mathbf{b} - \\mathbf{p} = (1, 1, -1)\\) is perpendicular to both columns ✓.",
+  "from": "p119",
+  "their_id": "la-101",
+  "note": null
+ },
+ {
+  "id": "la4-s-103",
+  "ch": "la4",
+  "sub": "4.3",
+  "q": "Let \\(\\mathbf{P} = \\dfrac16\\begin{bmatrix} 5 & 2 & -1 \\\\ 2 & 2 & 2 \\\\ -1 & 2 & 5 \\end{bmatrix}\\) and \\(\\mathbf{e} = \\begin{bmatrix} 1 \\\\ -2 \\\\ 1 \\end{bmatrix}\\), the error vector of the lecture example. What is \\(\\mathbf{P}\\mathbf{e}\\)?",
+  "o": [
+   "\\(\\begin{bmatrix} 0 \\\\ 0 \\\\ 0 \\end{bmatrix}\\)",
+   "\\(\\begin{bmatrix} 1 \\\\ -2 \\\\ 1 \\end{bmatrix}\\)",
+   "\\(\\begin{bmatrix} 5 \\\\ 2 \\\\ -1 \\end{bmatrix}\\)",
+   "\\(\\begin{bmatrix} 6 \\\\ -12 \\\\ 6 \\end{bmatrix}\\)"
+  ],
+  "a": 0,
+  "e": "The error is perpendicular to the column space, so projecting it gives \\(\\mathbf{0}\\). Direct check:<br>1. Row 1: \\(5 - 4 - 1 = 0\\)<br>2. Row 2: \\(2 - 4 + 2 = 0\\)<br>3. Row 3: \\(-1 - 4 + 5 = 0\\)",
+  "from": "p121",
+  "their_id": "la-103",
+  "note": null
+ },
+ {
+  "id": "la4-s-107",
+  "ch": "la4",
+  "sub": "4.3",
+  "q": "Why is it enough to check \\(\\mathbf{a}_1^{\\mathsf T}\\mathbf{e} = 0\\) and \\(\\mathbf{a}_2^{\\mathsf T}\\mathbf{e} = 0\\) to know that \\(\\mathbf{e}\\) is perpendicular to every vector in the plane?",
+  "o": [
+   "Because \\(\\mathbf{e}\\) has only two components, one for each column of the matrix \\(\\mathbf{A}\\)",
+   "Because \\(\\mathbf{a}_1\\) and \\(\\mathbf{a}_2\\) are perpendicular, so together they fix every direction in the plane",
+   "It is not enough; \\(\\mathbf{e}\\) must also be checked against \\(\\mathbf{b}\\) and against \\(\\mathbf{p}\\)",
+   "Any vector in the plane is \\(c_1\\mathbf{a}_1 + c_2\\mathbf{a}_2\\), and \\((c_1\\mathbf{a}_1 + c_2\\mathbf{a}_2)^{\\mathsf T}\\mathbf{e} = 0\\)"
+  ],
+  "a": 3,
+  "e": "By linearity: \\((c_1\\mathbf{a}_1 + c_2\\mathbf{a}_2)^{\\mathsf T}\\mathbf{e} = c_1(\\mathbf{a}_1^{\\mathsf T}\\mathbf{e}) + c_2(\\mathbf{a}_2^{\\mathsf T}\\mathbf{e}) = 0 + 0 = 0\\). \\(\\mathbf{a}_1, \\mathbf{a}_2\\) need not be perpendicular to each other.",
+  "from": "p125",
+  "their_id": "la-107",
+  "note": null
+ },
+ {
+  "id": "la4-s-109",
+  "ch": "la4",
+  "sub": "4.3",
+  "q": "Solve the normal equations \\(\\begin{bmatrix} 3 & 3 \\\\ 3 & 5 \\end{bmatrix}\\hat{\\mathbf{x}} = \\begin{bmatrix} 6 \\\\ 0 \\end{bmatrix}\\). What is \\(\\hat{\\mathbf{x}}\\)?",
+  "o": [
+   "\\(\\begin{bmatrix} 3 \\\\ -3 \\end{bmatrix}\\)",
+   "\\(\\begin{bmatrix} 30 \\\\ -18 \\end{bmatrix}\\)",
+   "\\(\\begin{bmatrix} 5 \\\\ -3 \\end{bmatrix}\\)",
+   "\\(\\begin{bmatrix} 5 \\\\ 3 \\end{bmatrix}\\)"
+  ],
+  "a": 2,
+  "e": "1. \\(R_2 - R_1\\): \\(2\\hat{x}_2 = -6 \\Rightarrow \\hat{x}_2 = -3\\)<br>2. \\(3\\hat{x}_1 + 3(-3) = 6 \\Rightarrow \\hat{x}_1 = 5\\)<br>Check: \\(3(5) + 5(-3) = 0\\) ✓",
+  "from": "p127",
+  "their_id": "la-109",
+  "note": null
+ },
+ {
+  "id": "la4-s-193",
+  "ch": "la4",
+  "sub": "4.1",
+  "q": "Consider the system:<br>\\[\\begin{cases} x_1 + 3x_2 - 2x_3 = 0 \\\\ 2x_1 + x_2 + x_3 = 0 \\\\ x_1 - x_2 + 2x_3 = 0 \\end{cases}\\]<br>Let \\(\\mathbf{A}\\) be the matrix obtained when we write the system as \\(\\mathbf{A}\\mathbf{x} = \\mathbf{0}\\), then the \\(\\text{Col}(\\mathbf{A})\\) is:",
+  "o": [
+   "a plane passing through the origin",
+   "a line passing through the origin",
+   "the origin",
+   "\\(\\mathbb{R}^3\\)",
+   "none of the answers"
+  ],
+  "a": 0,
+  "e": "\\(\\mathbf{A}\\) has columns \\(\\mathbf{a}_1 = (1,2,1)\\), \\(\\mathbf{a}_2 = (3,1,-1)\\), \\(\\mathbf{a}_3 = (-2,1,2)\\).<br>1. \\(\\mathbf{a}_1, \\mathbf{a}_2\\) are not parallel, so rank \\(\\ge 2\\).<br>2. \\(\\mathbf{a}_3 = \\mathbf{a}_1 - \\mathbf{a}_2\\) (check: \\((1-3,\\; 2-1,\\; 1+1) = (-2, 1, 2)\\)), so rank \\(= 2\\).<br>Two independent columns in \\(\\mathbb{R}^3\\) span a <b>plane through the origin</b>.",
+  "from": "Old exams (KAUST test bank) p.40 Q5",
+  "their_id": "la-193",
+  "note": null
+ },
+ {
+  "id": "la4-s-194",
+  "ch": "la4",
+  "sub": "4.1",
+  "q": "When is the system \\(\\mathbf{A}\\mathbf{x} = \\mathbf{b}\\) solvable (consistent)?",
+  "o": [
+   "Always, for any matrix \\(\\mathbf{A}\\) and vector \\(\\mathbf{b}\\)",
+   "Exactly when \\(\\mathbf{b}\\) lies in the column space \\(\\text{Col}(\\mathbf{A})\\)",
+   "Only when \\(\\mathbf{A}\\) is a square invertible matrix",
+   "Exactly when \\(\\mathbf{b} = \\mathbf{0}\\)"
+  ],
+  "a": 1,
+  "e": "\\(\\mathbf{A}\\mathbf{x} = x_1\\mathbf{a}_1 + \\dots + x_n\\mathbf{a}_n\\) is a combination of the columns. A solution exists exactly when \\(\\mathbf{b}\\) is such a combination, i.e. \\(\\mathbf{b} \\in \\text{Col}(\\mathbf{A})\\). \\(\\mathbf{A}\\) need not be square.",
+  "from": "SEVENTEEN test bank (LA) Q36",
+  "their_id": "la-194",
+  "note": null
+ },
+ {
+  "id": "la4-s-195",
+  "ch": "la4",
+  "sub": "4.1",
+  "q": "A set of vectors \\(\\{\\mathbf{v}_1, \\mathbf{v}_2, \\dots, \\mathbf{v}_k\\}\\) is linearly independent if:",
+  "o": [
+   "\\(c_1\\mathbf{v}_1 + \\dots + c_k\\mathbf{v}_k = \\mathbf{0}\\) holds only when \\(c_1 = \\dots = c_k = 0\\)",
+   "None of the vectors is the zero vector, even if one is a multiple of another",
+   "All vectors have the exact same Euclidean norm",
+   "The vectors are pairwise orthogonal"
+  ],
+  "a": 0,
+  "e": "That is the definition: only the trivial combination gives \\(\\mathbf{0}\\). Orthogonal nonzero vectors are independent, but independent vectors need not be orthogonal (e.g. \\((1,0)\\) and \\((1,1)\\)).",
+  "from": "SEVENTEEN test bank (LA) Q37",
+  "their_id": "la-195",
+  "note": null
+ },
+ {
+  "id": "la4-s-197",
+  "ch": "la4",
+  "sub": "4.1",
+  "q": "What is the rank of the upper triangular matrix \\(\\mathbf{A} = \\begin{bmatrix} 1 & 2 & 3 \\\\ 0 & 4 & 5 \\\\ 0 & 0 & 6 \\end{bmatrix}\\)?",
+  "o": [
+   "\\(1\\)",
+   "\\(2\\)",
+   "\\(3\\)",
+   "\\(6\\)"
+  ],
+  "a": 2,
+  "e": "It is already in echelon form with three nonzero pivots (\\(1, 4, 6\\)), so rank \\(= 3\\). Rank can never exceed the number of rows or columns (3 here).",
+  "from": "SEVENTEEN test bank (LA) Q39",
+  "their_id": "la-197",
+  "note": null
+ },
+ {
+  "id": "la4-s-198",
+  "ch": "la4",
+  "sub": "4.1",
+  "q": "Two vectors are linearly dependent if:",
+  "o": [
+   "Their dot product is zero",
+   "One is a scalar multiple of the other",
+   "They are perpendicular",
+   "They have length 1"
+  ],
+  "a": 1,
+  "e": "For <b>two</b> vectors, dependence means they lie on the same line: one is a scalar multiple of the other. A zero dot product means perpendicular, which actually makes nonzero vectors independent.",
+  "from": "Collections questions Q144",
+  "their_id": "la-198",
+  "note": null
+ },
+ {
+  "id": "la4-s-199",
+  "ch": "la4",
+  "sub": "4.1",
+  "q": "What does it mean for a set of vectors to span a space?",
+  "o": [
+   "The vectors form a basis for the space",
+   "The vectors are all orthogonal to each other",
+   "Every vector in the space can be written as a linear combination of the given vectors",
+   "The vectors are all unit vectors"
+  ],
+  "a": 2,
+  "e": "The span is the set of all combinations \\(c_1\\mathbf{v}_1 + c_2\\mathbf{v}_2 + \\cdots\\). \"Spans the space\" means this set covers every vector. A basis needs independence too, so spanning alone is not a basis.",
+  "from": "Review PDF (slides-matched), LA Q9",
+  "their_id": "la-199",
+  "note": null
+ },
+ {
+  "id": "la4-s-200",
+  "ch": "la4",
+  "sub": "4.1",
+  "q": "Which set is linearly dependent?",
+  "o": [
+   "<code>{ (1,0,0), (0,1,0) }</code>",
+   "<code>{ (1,2), (3,4) }</code>",
+   "<code>{ (5,0), (0,5) }</code>",
+   "<code>{ (2,4), (1,2) }</code>"
+  ],
+  "a": 3,
+  "e": "\\((2,4) = 2\\cdot(1,2)\\), so \\(1\\cdot(2,4) - 2\\cdot(1,2) = \\mathbf{0}\\) is a nontrivial combination → dependent. In the other sets, neither vector is a multiple of the other.",
+  "from": "Review PDF (slides-matched), LA Q11",
+  "their_id": "la-200",
+  "note": null
+ },
+ {
+  "id": "la4-s-201",
+  "ch": "la4",
+  "sub": "4.1",
+  "q": "Suppose we know that a set of vectors spans a vector space. What additional property must they have to be called a basis of that vector space?",
+  "o": [
+   "They must be orthogonal to each other",
+   "They must come from the standard coordinate system",
+   "They must all have unit length",
+   "They must be linearly independent"
+  ],
+  "a": 3,
+  "e": "Basis = spanning <b>and</b> linearly independent (no redundant vectors). Orthogonality or unit length is not required — e.g. \\((1,0), (1,1)\\) is a basis of \\(\\mathbb{R}^2\\).",
+  "from": "Review PDF (slides-matched), LA Q12",
+  "their_id": "la-201",
+  "note": null
+ },
+ {
+  "id": "la4-s-202",
+  "ch": "la4",
+  "sub": "4.1",
+  "q": "Suppose we have the vector (1,0) in a plane. What other vectors must we add to span the entire plane?",
+  "o": [
+   "Only (0,1)",
+   "No additional vector is needed",
+   "Any vector with length 1",
+   "Any vector that is not a scalar multiple of (1,0)"
+  ],
+  "a": 3,
+  "e": "\\((1,0)\\) alone spans only a line. Any second vector pointing off that line — i.e. not a multiple of \\((1,0)\\), such as \\((0,1)\\) or \\((3,2)\\) — together with \\((1,0)\\) spans the whole plane.",
+  "from": "Review PDF (slides-matched), LA Q13",
+  "their_id": "la-202",
+  "note": null
+ },
+ {
+  "id": "la4-s-203",
+  "ch": "la4",
+  "sub": "4.1",
+  "q": "What is the column space of the matrix <code>[[1,2],[3,4]]</code> (rank = 2)?",
+  "o": [
+   "Cannot determine",
+   "\\(\\mathbb{R}^2\\)",
+   "\\(\\mathbb{R}^1\\)",
+   "All (a, b) where a = 3b"
+  ],
+  "a": 1,
+  "e": "\\(\\det = 1\\cdot4 - 2\\cdot3 = -2 \\ne 0\\), so the two columns are independent. Two independent vectors in \\(\\mathbb{R}^2\\) span all of \\(\\mathbb{R}^2\\).",
+  "from": "Review PDF (slides-matched), LA Q14",
+  "their_id": "la-203",
+  "note": null
+ },
+ {
+  "id": "la4-s-204",
+  "ch": "la4",
+  "sub": "4.1",
+  "q": "After row reduction, a feature matrix becomes <code>[[1,0,2],[0,1,-1],[0,0,0]]</code>. What does this indicate about the original features?",
+  "o": [
+   "All features are independent",
+   "The rank is 3",
+   "The matrix is invertible",
+   "One feature is a linear combination of the others"
+  ],
+  "a": 3,
+  "e": "Only two pivots → rank 2, not 3, so the matrix is not invertible. The third column has no pivot: column 3 \\(= 2\\cdot\\)(column 1) \\(-\\) (column 2), a redundant feature.",
+  "from": "Review PDF (slides-matched), LA Q15",
+  "their_id": "la-204",
+  "note": null
+ },
+ {
+  "id": "la4-s-205",
+  "ch": "la4",
+  "sub": "4.2",
+  "q": "The projection \\(\\mathbf{p}\\) of \\(\\mathbf{b} = (2, 0, -1)\\) onto \\(\\mathbf{a} = (1, 1, 0)\\) is:",
+  "o": [
+   "\\(\\mathbf{p} = \\tfrac12\\mathbf{a}\\)",
+   "\\(\\mathbf{p} = 2\\mathbf{a}\\)",
+   "\\(\\mathbf{p} = \\mathbf{a}\\)",
+   "\\(\\mathbf{p} = \\tfrac52\\mathbf{a}\\)"
+  ],
+  "a": 2,
+  "e": "1. \\(\\mathbf{a}^{\\mathsf T}\\mathbf{b} = 2 + 0 + 0 = 2\\)<br>2. \\(\\mathbf{a}^{\\mathsf T}\\mathbf{a} = 1 + 1 + 0 = 2\\)<br>3. \\(\\mathbf{p} = \\dfrac{\\mathbf{a}^{\\mathsf T}\\mathbf{b}}{\\mathbf{a}^{\\mathsf T}\\mathbf{a}}\\,\\mathbf{a} = \\dfrac22\\,\\mathbf{a} = \\mathbf{a}\\)",
+  "from": "KAUST qualifying exam Q2 (from the review PDF)",
+  "their_id": "la-205",
+  "note": null
+ },
+ {
+  "id": "la4-s-206",
+  "ch": "la4",
+  "sub": "4.2",
+  "q": "What is the orthogonal projection of \\(\\mathbf{b} = [2, 3, 4]^{\\mathsf T}\\) onto the \\(xy\\)-plane?",
+  "o": [
+   "\\([0, 0, 4]^{\\mathsf T}\\)",
+   "\\([2, 3, 0]^{\\mathsf T}\\)",
+   "\\([2, 0, 4]^{\\mathsf T}\\)",
+   "\\([0, 3, 4]^{\\mathsf T}\\)"
+  ],
+  "a": 1,
+  "e": "Projecting onto the \\(xy\\)-plane keeps \\(x\\) and \\(y\\) and sets \\(z = 0\\): \\([2, 3, 0]^{\\mathsf T}\\). The error \\([0, 0, 4]^{\\mathsf T}\\) is perpendicular to the plane.",
+  "from": "SEVENTEEN test bank (LA) Q40",
+  "their_id": "la-206",
+  "note": null
+ },
+ {
+  "id": "la4-s-207",
+  "ch": "la4",
+  "sub": "4.2",
+  "q": "Using the line projection formula \\(\\mathbf{p} = \\dfrac{\\mathbf{a}^{\\mathsf T}\\mathbf{b}}{\\mathbf{a}^{\\mathsf T}\\mathbf{a}}\\,\\mathbf{a}\\), what is the projection \\(\\mathbf{p}\\) of \\(\\mathbf{b} = [3, 1]^{\\mathsf T}\\) onto the line spanned by \\(\\mathbf{a} = [1, 1]^{\\mathsf T}\\)?",
+  "o": [
+   "\\([1, 1]^{\\mathsf T}\\)",
+   "\\([2, 2]^{\\mathsf T}\\)",
+   "\\([3, 3]^{\\mathsf T}\\)",
+   "\\([1.5, 0.5]^{\\mathsf T}\\)"
+  ],
+  "a": 1,
+  "e": "1. \\(\\mathbf{a}^{\\mathsf T}\\mathbf{b} = 3 + 1 = 4\\), \\(\\;\\mathbf{a}^{\\mathsf T}\\mathbf{a} = 2\\)<br>2. \\(\\mathbf{p} = \\tfrac42\\,\\mathbf{a} = 2[1, 1]^{\\mathsf T} = [2, 2]^{\\mathsf T}\\)<br>Check: \\(\\mathbf{e} = [1, -1]^{\\mathsf T}\\) is perpendicular to \\(\\mathbf{a}\\) ✓",
+  "from": "SEVENTEEN test bank (LA) Q41",
+  "their_id": "la-207",
+  "note": null
+ },
+ {
+  "id": "la4-s-208",
+  "ch": "la4",
+  "sub": "4.3",
+  "q": "The system with \\(\\mathbf{A} =\\) <code>[[-1,0],[0,-1],[0,0]]</code>, \\(\\mathbf{b} = (1, 2, 1)\\) has no solution. Then \\(\\hat{\\mathbf{x}}\\) (least squares) \\(=\\)",
+  "o": [
+   "\\((1, 2)\\)",
+   "\\((2, 1)\\)",
+   "\\((-1, -2)\\)",
+   "\\((-2, -1)\\)"
+  ],
+  "a": 2,
+  "e": "Solve the normal equations \\(\\mathbf{A}^{\\mathsf T}\\mathbf{A}\\hat{\\mathbf{x}} = \\mathbf{A}^{\\mathsf T}\\mathbf{b}\\):<br>1. \\(\\mathbf{A}^{\\mathsf T}\\mathbf{A} = \\mathbf{I}_2\\)<br>2. \\(\\mathbf{A}^{\\mathsf T}\\mathbf{b} = (-1, -2)\\)<br>3. \\(\\hat{\\mathbf{x}} = (-1, -2)\\). Then \\(\\mathbf{A}\\hat{\\mathbf{x}} = (1, 2, 0)\\), the closest point to \\(\\mathbf{b}\\); the error \\((0, 0, 1)\\) cannot be removed.",
+  "from": "KAUST qualifying exam Q5 (from the review PDF)",
+  "their_id": "la-208",
+  "note": null
+ },
+ {
+  "id": "la4-s-209",
+  "ch": "la4",
+  "sub": "4.3",
+  "q": "When projecting a vector \\(\\mathbf{b}\\) onto a subspace \\(\\text{Col}(\\mathbf{A})\\) to get \\(\\mathbf{p} = \\mathbf{A}\\hat{\\mathbf{x}}\\), the error vector \\(\\mathbf{e} = \\mathbf{b} - \\mathbf{A}\\hat{\\mathbf{x}}\\) is:",
+  "o": [
+   "Parallel to every column of \\(\\mathbf{A}\\)",
+   "Orthogonal (perpendicular) to every column of \\(\\mathbf{A}\\)",
+   "Always equal to the zero vector",
+   "Equal to \\(\\mathbf{A}^{\\mathsf T}\\mathbf{b}\\)"
+  ],
+  "a": 1,
+  "e": "The best approximation leaves an error perpendicular to the whole subspace: \\(\\mathbf{A}^{\\mathsf T}\\mathbf{e} = \\mathbf{0}\\), i.e. \\(\\mathbf{a}_i^{\\mathsf T}\\mathbf{e} = 0\\) for every column. That condition is exactly where the normal equations come from. \\(\\mathbf{e} = \\mathbf{0}\\) only if \\(\\mathbf{b}\\) is already in \\(\\text{Col}(\\mathbf{A})\\).",
+  "from": "SEVENTEEN test bank (LA) Q42",
+  "their_id": "la-209",
+  "note": null
+ },
+ {
+  "id": "la4-s-459",
+  "ch": "la4",
+  "sub": "4.1",
+  "q": "A feature matrix after row reduction is \\(\\begin{bmatrix} 1 & 2 & 0 \\\\ 0 & 0 & 1 \\\\ 0 & 0 & 0 \\end{bmatrix}\\). What is the rank?",
+  "o": [
+   "1",
+   "2",
+   "3",
+   "0"
+  ],
+  "a": 1,
+  "e": "Rank = number of pivots (nonzero rows) in echelon form: pivots in columns 1 and 3 → rank 2. Column 2 is twice column 1.",
+  "from": "KA AI Mock Placement Exam Q41",
+  "their_id": "la-459",
+  "note": null
+ },
+ {
+  "id": "la5-s-110",
+  "ch": "la5",
+  "sub": "5.1",
+  "q": "\\(\\mathbf{A}\\) is \\(5 \\times 2\\) and \\(\\mathbf{b}\\) is in \\(\\mathbb{R}^5\\). What are the sizes of \\(\\mathbf{A}^{\\mathsf T}\\mathbf{A}\\) and \\(\\mathbf{A}^{\\mathsf T}\\mathbf{b}\\)?",
+  "o": [
+   "\\(2 \\times 2\\) and \\(5 \\times 1\\)",
+   "\\(5 \\times 5\\) and \\(5 \\times 1\\)",
+   "\\(5 \\times 5\\) and \\(2 \\times 1\\)",
+   "\\(2 \\times 2\\) and \\(2 \\times 1\\)"
+  ],
+  "a": 3,
+  "e": "1. \\(\\mathbf{A}^{\\mathsf T}\\mathbf{A}\\): \\((2\\times5)(5\\times2) = 2\\times2\\)<br>2. \\(\\mathbf{A}^{\\mathsf T}\\mathbf{b}\\): \\((2\\times5)(5\\times1) = 2\\times1\\)<br>So the normal equations are a small \\(2\\times2\\) system for \\(\\hat{\\mathbf{x}} \\in \\mathbb{R}^2\\).",
+  "from": "p128",
+  "their_id": "la-110",
+  "note": null
+ },
+ {
+  "id": "la5-s-111",
+  "ch": "la5",
+  "sub": "5.1",
+  "q": "The data are \\((2, 1), (2, 3), (2, 4)\\), all measured at \\(t = 2\\), so \\(\\mathbf{A}^{\\mathsf T}\\mathbf{A} = \\begin{bmatrix} 3 & 6 \\\\ 6 & 12 \\end{bmatrix}\\). What happens when we try to fit \\(y = C + Dt\\) by least squares?",
+  "o": [
+   "\\(\\mathbf{A}^{\\mathsf T}\\mathbf{A}\\) is invertible, so there is one best line, and it is horizontal",
+   "The columns of \\(\\mathbf{A}\\) are dependent, \\(\\mathbf{A}^{\\mathsf T}\\mathbf{A}\\) is singular, and no line is the unique best fit",
+   "The system \\(\\mathbf{A}\\mathbf{x} = \\mathbf{b}\\) is consistent, so the error vector is zero",
+   "The columns of \\(\\mathbf{A}\\) are independent, because the \\(y\\)-values 1, 3, 4 are different"
+  ],
+  "a": 1,
+  "e": "\\(\\mathbf{A} = \\begin{bmatrix} 1 & 2 \\\\ 1 & 2 \\\\ 1 & 2 \\end{bmatrix}\\): column 2 \\(= 2\\times\\) column 1, so the columns are dependent. \\(\\det(\\mathbf{A}^{\\mathsf T}\\mathbf{A}) = 36 - 36 = 0\\) (singular). Every line through \\((2, \\tfrac83)\\) fits equally well, so there is no unique best line. The \\(y\\)-values don't affect \\(\\mathbf{A}\\).",
+  "from": "p129",
+  "their_id": "la-111",
+  "note": null
+ },
+ {
+  "id": "la5-s-114",
+  "ch": "la5",
+  "sub": "5.1",
+  "q": "For a line fit, each entry of \\(\\mathbf{p} = \\mathbf{A}\\hat{\\mathbf{x}}\\) equals which quantity?",
+  "o": [
+   "\\(y_i - \\hat{y}_i\\), the error at \\(t_i\\)",
+   "\\(\\hat{C}t_i + \\hat{D}\\), the height of the fitted line at \\(t_i\\)",
+   "\\(y_i\\), the measured value at \\(t_i\\)",
+   "\\(\\hat{C} + \\hat{D}t_i\\), the height of the fitted line at \\(t_i\\)"
+  ],
+  "a": 3,
+  "e": "Row \\(i\\) of \\(\\mathbf{A}\\) is \\([1\\;\\; t_i]\\), so \\((\\mathbf{A}\\hat{\\mathbf{x}})_i = \\hat C + \\hat D t_i = \\hat y_i\\), the fitted value. Option B swaps the roles of \\(\\hat C\\) and \\(\\hat D\\); the error is \\(\\mathbf{e}\\), not \\(\\mathbf{p}\\).",
+  "from": "p132",
+  "their_id": "la-114",
+  "note": null
+ },
+ {
+  "id": "la5-s-116",
+  "ch": "la5",
+  "sub": "5.1",
+  "q": "Projecting \\(\\mathbf{b}\\) onto \\(\\text{Col}(\\mathbf{A})\\) gives the vector \\(\\mathbf{p}\\). Why does the system \\(\\mathbf{A}\\mathbf{x} = \\mathbf{p}\\) always have a solution?",
+  "o": [
+   "Because \\(\\mathbf{p}\\) is perpendicular to \\(\\text{Col}(\\mathbf{A})\\)",
+   "Because projecting makes \\(\\mathbf{A}\\) a square matrix",
+   "Because \\(\\mathbf{p}\\) is always equal to \\(\\mathbf{b}\\)",
+   "Because \\(\\mathbf{p}\\) lies in \\(\\text{Col}(\\mathbf{A})\\)"
+  ],
+  "a": 3,
+  "e": "\\(\\mathbf{A}\\mathbf{x} = \\mathbf{y}\\) is solvable exactly when \\(\\mathbf{y} \\in \\text{Col}(\\mathbf{A})\\). A projection onto \\(\\text{Col}(\\mathbf{A})\\) lands in \\(\\text{Col}(\\mathbf{A})\\) by construction (\\(\\mathbf{p} = \\mathbf{A}\\hat{\\mathbf{x}}\\)). It's the error \\(\\mathbf{e}\\) that is perpendicular.",
+  "from": "p134",
+  "their_id": "la-116",
+  "note": null
+ },
+ {
+  "id": "la5-s-117",
+  "ch": "la5",
+  "sub": "5.1",
+  "q": "For the data \\((0, 1), (1, 2), (2, 2)\\), what value does the least-squares line predict at \\(t = 3\\)?",
+  "o": [
+   "\\(\\frac52\\)",
+   "\\(\\frac{13}{6}\\)",
+   "\\(\\frac83\\)",
+   "\\(4\\)"
+  ],
+  "a": 2,
+  "e": "The least-squares line for these data is \\(\\hat y = \\tfrac76 + \\tfrac12 t\\) (normal equations \\(3\\hat C + 3\\hat D = 5\\), \\(3\\hat C + 5\\hat D = 6\\)).<br>At \\(t = 3\\): \\(\\tfrac76 + \\tfrac32 = \\tfrac76 + \\tfrac96 = \\tfrac{16}{6} = \\tfrac83\\).",
+  "from": "p135",
+  "their_id": "la-117",
+  "note": null
+ },
+ {
+  "id": "la5-s-119",
+  "ch": "la5",
+  "sub": "5.1",
+  "q": "For the data \\((0, 1), (1, 2), (2, 2)\\), the least-squares line is \\(\\hat{y} = \\frac76 + \\frac12 t\\). What is the error vector \\(\\mathbf{e} = \\mathbf{b} - \\mathbf{A}\\hat{\\mathbf{x}}\\)?",
+  "o": [
+   "\\(\\left(\\frac16, -\\frac13, \\frac16\\right)\\)",
+   "\\(\\left(-\\frac16, \\frac13, \\frac16\\right)\\)",
+   "\\((0, 0, 0)\\)",
+   "\\(\\left(-\\frac16, \\frac13, -\\frac16\\right)\\)"
+  ],
+  "a": 3,
+  "e": "1. Fitted values: \\(\\hat y(0) = \\tfrac76\\), \\(\\hat y(1) = \\tfrac53\\), \\(\\hat y(2) = \\tfrac{13}6\\)<br>2. \\(\\mathbf{e} = \\left(1 - \\tfrac76,\\; 2 - \\tfrac53,\\; 2 - \\tfrac{13}6\\right) = \\left(-\\tfrac16, \\tfrac13, -\\tfrac16\\right)\\)<br>Check: entries sum to 0 and \\(0(-\\tfrac16) + 1(\\tfrac13) + 2(-\\tfrac16) = 0\\), so \\(\\mathbf{e} \\perp\\) both columns ✓.",
+  "from": "p137",
+  "their_id": "la-119",
+  "note": null
+ },
+ {
+  "id": "la5-s-127",
+  "ch": "la5",
+  "sub": "5.2",
+  "q": "In the matrix \\(\\mathbf{A}\\) for a degree-\\(p\\) polynomial fit, what does the last column contain?",
+  "o": [
+   "\\(t_i^p\\) for each data point",
+   "\\(y_i^p\\) for each data point",
+   "The constant \\(p\\) in every row",
+   "\\(pt_i\\) for each data point"
+  ],
+  "a": 0,
+  "e": "For \\(y = c_0 + c_1t + \\cdots + c_pt^p\\), row \\(i\\) of \\(\\mathbf{A}\\) is \\([1\\;\\; t_i\\;\\; t_i^2\\;\\; \\cdots\\;\\; t_i^p]\\). The last column holds \\(t_i^p\\). The \\(y_i\\) go in \\(\\mathbf{b}\\), not in \\(\\mathbf{A}\\).",
+  "from": "p145",
+  "their_id": "la-127",
+  "note": null
+ },
+ {
+  "id": "la5-s-128",
+  "ch": "la5",
+  "sub": "5.2",
+  "q": "How much should we trust the emissions line's prediction for the year 2100?",
+  "o": [
+   "Little: it assumes the 1950–2000 trend continues for another century",
+   "More than for 1975, because later years follow the trend more closely",
+   "Fully: least squares minimizes the error, so every prediction is accurate",
+   "Fully: the line was fitted to real data, so it is exact for any year"
+  ],
+  "a": 0,
+  "e": "2100 is far outside the data range (1950–2000). This is <b>extrapolation</b>: the model assumes the old linear trend continues unchanged, which may not be true. Least squares only gives the best line for the data it saw; 1975 is inside the range (interpolation) and is more reliable.",
+  "from": "p146",
+  "their_id": "la-128",
+  "note": null
+ },
+ {
+  "id": "la5-s-211",
+  "ch": "la5",
+  "sub": "5.1",
+  "q": "We want to fit a straight line \\(y = C + Dt\\) to the points \\((0, 1)\\), \\((1, 2)\\), and \\((2, 2)\\) using least squares. What is the design matrix \\(\\mathbf{A}\\)?",
+  "o": [
+   "\\(\\begin{bmatrix} 0 & 1 \\\\ 1 & 2 \\\\ 2 & 2 \\end{bmatrix}\\)",
+   "\\(\\begin{bmatrix} 1 & 0 \\\\ 1 & 1 \\\\ 1 & 2 \\end{bmatrix}\\)",
+   "\\(\\begin{bmatrix} 1 & 1 & 1 \\\\ 0 & 1 & 2 \\end{bmatrix}\\)",
+   "\\(\\begin{bmatrix} 1 & 0 & 0 \\\\ 1 & 1 & 1 \\\\ 1 & 2 & 4 \\end{bmatrix}\\)"
+  ],
+  "a": 1,
+  "e": "Each point gives one row \\([1\\;\\; t_i]\\) multiplying \\((C, D)\\): \\(C + D t_i = y_i\\). With \\(t = 0, 1, 2\\) the rows are \\([1\\;0], [1\\;1], [1\\;2]\\). The \\(y\\)-values go into \\(\\mathbf{b}\\); option C is \\(\\mathbf{A}^{\\mathsf T}\\) and option D is for a quadratic fit.",
+  "from": "SEVENTEEN test bank (LA) Q44",
+  "their_id": "la-211",
+  "note": null
+ },
+ {
+  "id": "la5-s-212",
+  "ch": "la5",
+  "sub": "5.2",
+  "q": "For a quadratic polynomial fit \\(y = C + Dt + Et^2\\) with \\(m\\) data points, what is the shape of the design matrix \\(\\mathbf{A}\\)?",
+  "o": [
+   "\\(m \\times 2\\)",
+   "\\(m \\times 3\\)",
+   "\\(3 \\times m\\)",
+   "\\(m \\times m\\)"
+  ],
+  "a": 1,
+  "e": "One row per data point (\\(m\\) rows) and one column per unknown coefficient \\(C, D, E\\) (3 columns): rows \\([1\\;\\; t_i\\;\\; t_i^2]\\), so \\(m \\times 3\\).",
+  "from": "SEVENTEEN test bank (LA) Q45",
+  "their_id": "la-212",
+  "note": null
+ }
+]

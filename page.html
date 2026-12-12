@@ -460,15 +460,16 @@ table.mini th { background: var(--paper); font-weight: 500; }
     ex: { name: "12 December exam", unit: "Part", units: "parts", Units: "Parts" }
   };
   var TYPE_LABEL = { mcq: "Multiple choice", tf: "True / False", short: "Written" };
-  var ALL_SRCS = ["assess", "past", "ai", "shot", "recall"];
-  var SRC_LABEL = { assess: "Assessment", past: "Past paper", ai: "AI-made", shot: "Exam screenshot", recall: "Recalled" };
-  var SRC_CHIP = { assess: "Assessments", past: "Past paper", ai: "AI-made", shot: "Screenshots", recall: "Recalled" };
-  var SRC_SHORT = { assess: "assessment", past: "past paper", ai: "AI-made", shot: "from screenshots", recall: "recalled" };
-  function srcsOf(course) { return course === "ex" ? ["shot", "recall"] : ["assess", "past", "ai"]; }
+  var ALL_SRCS = ["assess", "past", "ai", "sqb", "shot", "recall"];
+  var SRC_LABEL = { assess: "Assessment", past: "Past paper", ai: "AI-made", sqb: "Study Question Bank", shot: "Exam screenshot", recall: "Recalled" };
+  var SRC_CHIP = { assess: "Assessments", past: "Past paper", ai: "AI-made", sqb: "Study Question Bank", shot: "Screenshots", recall: "Recalled" };
+  var SRC_SHORT = { assess: "assessment", past: "past paper", ai: "AI-made", sqb: "Study Question Bank", shot: "from screenshots", recall: "recalled" };
+  function srcsOf(course) { return course === "ex" ? ["shot", "recall"] : ["assess", "past", "ai", "sqb"]; }
   if (!COURSES[saved.course]) saved.course = "py";
   saved.types = saved.types.filter(function (t) { return TYPE_LABEL[t]; });
   if (!saved.types.length) saved.types = ["mcq", "tf", "short"];
   saved.srcs = (saved.srcs || []).filter(function (s) { return SRC_LABEL[s]; });
+  if (!saved.sqbSrc) { if (saved.srcs.indexOf("sqb") < 0) saved.srcs.push("sqb"); saved.sqbSrc = true; }   // the new source starts switched on
   if (!saved.exSrcs) { ["shot", "recall"].forEach(function (s) { if (saved.srcs.indexOf(s) < 0) saved.srcs.push(s); }); saved.exSrcs = true; }
   if (!srcsOf("py").some(function (s) { return saved.srcs.indexOf(s) >= 0; })) saved.srcs = saved.srcs.concat(srcsOf("py"));
   if (!srcsOf("ex").some(function (s) { return saved.srcs.indexOf(s) >= 0; })) saved.srcs = saved.srcs.concat(srcsOf("ex"));
@@ -620,7 +621,7 @@ table.mini th { background: var(--paper); font-weight: 500; }
           '<p>Each question is solved and explained. Some were copied exactly from screenshots of the exam; the others were recalled by a student afterwards, so their idea is real but the numbers and options were written for practice. The source filter below turns each group on or off.</p>'
         : '<h1>Practice every ' + C.name + ' assessment question, ' + C.unit.toLowerCase() + ' by ' + C.unit.toLowerCase() + '.</h1>' +
           '<p>Each question is solved and explained, with the ' + (py ? 'lecture' : 'module and section') + ' it comes from. Pick a ' + C.unit.toLowerCase() +
-          ', answer one question at a time, and use Next to move on. AI-made practice questions and a few past-paper questions sit next to the assessments; the source filter below turns each group on or off.</p>') +
+          ', answer one question at a time, and use Next to move on. AI-made practice questions, a few past-paper questions and questions from the Study Question Bank sit next to the assessments; the source filter below turns each group on or off.</p>') +
       '<div class="stats"><span><b>' + cq.length + '</b> questions</span><span>' + SRCS.map(function (s) { return '<b>' + n[s] + '</b> ' + SRC_SHORT[s]; }).join(" · ") + '</span><span><b>' + st.done + '</b> answered · <b>' + st.ok + '</b> correct</span></div></section>';
 
     h += '<section class="controls" aria-label="Practice settings">' +
@@ -875,7 +876,7 @@ table.mini th { background: var(--paper); font-weight: 500; }
     var list = poolFor(key), C = COURSES[saved.course];   // follows the type and source filters, in course order
     var from = ALL_SRCS.filter(function (s) { return list.some(function (q) { return q.src === s; }); })
       .map(function (s) { return { assess: "the lecture assessments", past: "the KAUST 2025 past paper", ai: "AI-made practice questions",
-        shot: "screenshots of the 12 December exam", recall: "questions recalled from the 12 December exam" }[s]; });
+        sqb: "the Study Question Bank", shot: "screenshots of the 12 December exam", recall: "questions recalled from the 12 December exam" }[s]; });
     var sections = [
       { t: "mcq", title: "Choose the correct answer" },
       { t: "tf", title: "Mark each statement True or False" },

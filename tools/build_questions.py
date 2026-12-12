@@ -11,12 +11,13 @@ Sources
   tools/src/past.txt          selected past questions                        (=== <ch> <sub> #n pg=P key=x)
   tools/src/expl/past.txt     their explanations                             (=== #n)
   tools/src/ai/<ch>.txt       AI-made questions, explanation included        (=== <sub> #n t=.. d=.. [key=x])
+  tools/src/sqb/questions.json  questions taken from github.com/Os17re/Study-Question-Bank that were not here yet
   tools/src/exam/dec12.txt    the 12 December exam                           (=== <ch> #n pg=P src=.. key=x)
 
 Schema of one question (the OS site's fields, extended):
   id, ch, tp, t, q, o, a, e, from   as in the OS site; from is a list of {s, qn, pg}
   course  "py" | "la" | "ex" (the 12 December exam)
-  src     "assess" | "past" | "ai" | "shot" | "recall" (exam: from a screenshot / recalled afterwards)
+  src     "assess" | "past" | "ai" | "shot" | "recall" | "sqb" (exam: from a screenshot / recalled afterwards)
   sub     LA section such as "4.2" (null for Python)
   ref     lecture / section reference, shown in place of the OS site's slide reference (sl)
   d       difficulty of an AI-made question: "easy" | "medium" | "hard"
@@ -199,7 +200,19 @@ def build():
                 q["a"] = d["ans"]
             questions.append(q)
 
-    # 4. the 12 December exam
+    # 4. questions from the Study Question Bank (github.com/Os17re/Study-Question-Bank) that this bank did not have
+    sources["SQB"] = {"id": "SQB", "label": "Study Question Bank", "file": "github.com/Os17re/Study-Question-Bank"}
+    for r in json.loads((SRC / "sqb" / "questions.json").read_text(encoding="utf-8")):
+        ch, sub = r["ch"], r["sub"]
+        q = {"id": r["id"], "course": ch[:2], "ch": ch, "sub": sub, "src": "sqb",
+             "tp": PY[ch] if ch.startswith("py") else f"{sub} {LA[ch][1][sub]}",
+             "ref": ref_of(ch, sub), "t": kind(r["o"]), "q": r["q"], "e": r["e"], "a": r["a"],
+             "from": [{"s": "SQB", "qn": r["from"], "pg": None}]}
+        if q["t"] == "mcq": q["o"] = r["o"]
+        if r["note"]: q["note"] = r["note"]
+        questions.append(q)
+
+    # 5. the 12 December exam
     sources["X12"] = {"id": "X12", "label": "12 December exam (solved)", "file": EXAM_FILE}
     for head, d in blocks(SRC / "exam" / "dec12.txt"):
         m = re.match(r"(ex\d) #(\d+) pg=(\d+) src=(shot|recall) key=(\w)$", head)
