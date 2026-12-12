@@ -363,6 +363,18 @@ table.mini th { background: var(--paper); font-weight: 500; }
 .mockrow button[aria-pressed="false"] { text-decoration: line-through; }
 
 .tag.src { background: var(--paper); }
+/* Study Question Bank: white text with a blue glow */
+.tag.src-sqb {
+  color: #fff; background: #1d6fe0; border-color: #a8d8ff;
+  text-shadow: 0 0 6px rgba(255, 255, 255, .85);
+  box-shadow: 0 0 6px rgba(120, 190, 255, .9), 0 0 16px rgba(60, 150, 255, .55);
+  animation: sqbGlow 2.4s ease-in-out infinite;
+}
+@keyframes sqbGlow {
+  50% { box-shadow: 0 0 10px rgba(150, 210, 255, 1), 0 0 26px rgba(60, 150, 255, .75); }
+}
+@media (prefers-reduced-motion: reduce) { .tag.src-sqb { animation: none; } }
+@media print { .tag.src-sqb { box-shadow: none; text-shadow: none; animation: none; } }
 .tag.d-easy { color: var(--ok); border-color: currentColor; }
 .tag.d-medium { color: var(--accent); border-color: currentColor; }
 .tag.d-hard { color: var(--bad); border-color: currentColor; }
@@ -783,7 +795,7 @@ table.mini th { background: var(--paper); font-weight: 500; }
     navbar.hidden = false;
     var h = '<section class="qhead"><div class="row"><span class="pos">' + (S.idx + 1) + ' / ' + n + '</span>' +
       '<h2>' + esc(chTitle(S.chapter)) + '</h2></div>' +
-      '<div class="row"><span class="tag">' + TYPE_LABEL[q.t] + '</span><span class="tag src">' + SRC_LABEL[q.src] + '</span>' +
+      '<div class="row"><span class="tag">' + TYPE_LABEL[q.t] + '</span><span class="tag src src-' + q.src + '">' + SRC_LABEL[q.src] + '</span>' +
       (q.d ? '<span class="tag d-' + q.d + '" title="Difficulty of this AI-made question">' + q.d + '</span>' : '') +
       (showTp ? '<span class="tag">' + esc(q.tp) + '</span>' : '') + '</div>' +
       '<div class="frames-wrap"><div class="frames" role="list" aria-label="Questions in this set">' +

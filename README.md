@@ -6,7 +6,7 @@
 | Lecture assessments | 237 | 350 |
 | Selected 2025 past-paper questions | 5 | 2 |
 | AI-made practice questions | 80 | 110 |
-| From the [Study Question Bank](https://github.com/Os17re/Study-Question-Bank) | 151 | 115 |
+| From the [Study Question Bank](https://github.com/Os17re/Study-Question-Bank) | 149 | 114 |
 
 - **12 December exam:** the 43 solved questions from the 12 December exam (19 copied from screenshots, 24 recalled afterwards), sorted into Python (21), Linear Algebra (11), Calculus (6) and Statistics & Probability (5). Open it with the third button at the top of the home page.
 - Switch between the courses at the top of the home page.
